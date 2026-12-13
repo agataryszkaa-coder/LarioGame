@@ -84,6 +84,9 @@ namespace CleanWaters.UI
 
         public void ShowTime(bool show) => timeGroup.SetActive(show);
 
+        /// <summary>The "3 / 10" counter (hidden in the practice area, where there is no total).</summary>
+        public void ShowCounter(bool show) => counterText.transform.parent.gameObject.SetActive(show);
+
         public void ShowDoneButton(bool show) => doneButton.gameObject.SetActive(show);
 
         /// <summary>Update the calm time bar. Text only changes once per second (no garbage every frame).</summary>

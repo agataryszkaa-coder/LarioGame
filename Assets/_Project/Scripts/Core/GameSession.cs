@@ -145,6 +145,34 @@ namespace CleanWaters.Core
 
         public static bool HasFlag(string flag) => Data.flags.Contains(flag);
 
+        // ------------------------------------------------------------------ practice area (tutorial)
+
+        public const int PracticeFirstItemCoins = 50;
+        public const int PracticePaidItems = 5;
+
+        public static int PracticeItemsPaid => Data.practiceItemsPaid;
+
+        /// <summary>
+        /// Coins for an item collected in the practice area (GDD "Coins and prices"):
+        /// the very first item gives 50, the next 4 their normal value, after that nothing
+        /// (so nobody can farm coins in the tutorial).
+        /// </summary>
+        public static int PracticeCoins(int alreadyPaid, int normalCoins)
+        {
+            if (alreadyPaid <= 0) return PracticeFirstItemCoins;
+            return alreadyPaid < PracticePaidItems ? normalCoins : 0;
+        }
+
+        /// <summary>Pay for one practice item and remember it. Returns the coins given.</summary>
+        public static int PayPracticeItem(int normalCoins)
+        {
+            int coins = PracticeCoins(Data.practiceItemsPaid, normalCoins);
+            if (Data.practiceItemsPaid < PracticePaidItems) Data.practiceItemsPaid++;
+            if (coins > 0) AddCoins(coins); // raises Changed
+            else Changed?.Invoke();
+            return coins;
+        }
+
         static bool AddOnce(List<string> list, string value)
         {
             if (list.Contains(value)) return false;

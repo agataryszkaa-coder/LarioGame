@@ -247,6 +247,38 @@ namespace CleanWaters.Tests
             }
         }
 
+        // ------------------------------------------------------------------ practice area (Phase 6)
+
+        [Test]
+        public void Practice_First50_ThenFourAtNormalValue_ThenNothing()
+        {
+            int[] paid = new int[7];
+            for (int i = 0; i < paid.Length; i++) paid[i] = GameSession.PayPracticeItem(10);
+            CollectionAssert.AreEqual(new[] { 50, 10, 10, 10, 10, 0, 0 }, paid);
+            Assert.AreEqual(90, GameSession.Coins, "GDD: the tutorial gives 90 coins in total");
+            Assert.AreEqual(GameSession.PracticePaidItems, GameSession.PracticeItemsPaid);
+        }
+
+        [Test]
+        public void Practice_PaidItems_AreSaved()
+        {
+            GameSession.PayPracticeItem(10);
+            GameSession.PayPracticeItem(10);
+            Assert.IsTrue(SaveFile.Save(path, GameSession.Data));
+            GameSession.Load(SaveFile.Load(path));
+            Assert.AreEqual(2, GameSession.PracticeItemsPaid);
+            Assert.AreEqual(10, GameSession.PayPracticeItem(10), "the first-item bonus is not paid twice");
+        }
+
+        [Test]
+        public void BuildSettings_StartWithTheIntroScene()
+        {
+            var scenes = UnityEditor.EditorBuildSettings.scenes;
+            Assert.Greater(scenes.Length, 1);
+            StringAssert.EndsWith("/Intro.unity", scenes[0].path, "the headset starts the first scene in the list");
+            Assert.IsTrue(scenes[0].enabled);
+        }
+
         [Test]
         public void BuilderConfig_HasFourLevelsInOrder_AndThreeCharacters()
         {

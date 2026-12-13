@@ -45,6 +45,8 @@ namespace CleanWaters.Level
         [SerializeField] ScreenFader fader;
         [Tooltip("Characters + Lake map buttons: hidden while the level runs, shown at the end.")]
         [SerializeField] KayakMenus menus;
+        [Tooltip("The lake breathes: ripple ring + wind + soft vibration (on the kayak).")]
+        [SerializeField] LarioEffect lario;
 
         [Header("Level scene")]
         [SerializeField] SortingStation station;
@@ -274,8 +276,8 @@ namespace CleanWaters.Level
             for (int i = 1; i < lines.Length; i++) Say(lines[i]);
             yield return WaitForNarrator();
 
-            // Lario echo: soft vibration rising and fading (Phase 7 adds wind, ripples, sound).
-            yield return LarioPulse(level.larioHapticStrength, level.larioSeconds);
+            // Lario echo: the same effect as in the intro, a little stronger each level.
+            if (lario != null) yield return lario.Play(level.larioHapticStrength, level.larioSeconds);
             Say(level.larioLine);
             yield return WaitForNarrator();
 
@@ -361,17 +363,6 @@ namespace CleanWaters.Level
             var n = Narrator;
             if (n == null) yield break;
             while (n != null && (n.IsSpeaking || n.QueuedCount > 0)) yield return null;
-        }
-
-        static IEnumerator LarioPulse(float strength, float seconds)
-        {
-            const float step = 0.1f;
-            for (float t = 0f; t < seconds; t += step)
-            {
-                float k = Mathf.Sin(t / seconds * Mathf.PI); // rise, then fade
-                Haptics.PulseBoth(strength * k, step + 0.02f);
-                yield return new WaitForSeconds(step);
-            }
         }
     }
 }

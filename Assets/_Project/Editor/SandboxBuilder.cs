@@ -118,8 +118,20 @@ namespace CleanWaters.EditorTools
                 BuildLeccoScene(levelScene, mats, kayakPrefab, trashTypes);
             }
 
+            // 4. Start + tutorial (Phase 6): the first scene of the game.
+            {
+                var introScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                var mats = new Materials();
+                var trashTypes = AssetDatabase.FindAssets("t:TrashType", new[] { TrashDataDir })
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<TrashType>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .ToArray();
+                var kayakPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabsDir + "/Kayak.prefab");
+                BuildIntroScene(introScene, mats, kayakPrefab, trashTypes);
+            }
+
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene(IntroScenePath, true), // first = what the headset starts with
                 new EditorBuildSettingsScene(ScenesDir + "/Level1_Lecco.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Kayak.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Szymon.unity", true),
@@ -166,6 +178,7 @@ namespace CleanWaters.EditorTools
             public readonly Material binMultileggero, binVetro, binIndifferenziato, binRaee, dock, building, roof, treasure, tray;
             public readonly Material minimapDot, minimapKayak;
             public readonly Material mapGround, mapWater, mapMountain, mapArea, mapOutline, cloud, padlock, rune, bob, ada;
+            public readonly Material gullWhite, gullGrey, beak, statue, waterDull, skyGrey, larioRing, tutorialCircle;
 
             public Materials()
             {
@@ -214,6 +227,16 @@ namespace CleanWaters.EditorTools
                 rune = Lit("Character_Rune", new Color(0.95f, 0.55f, 0.2f));
                 bob = Lit("Character_Bob", new Color(0.45f, 0.32f, 0.2f));
                 ada = Lit("Character_Ada", new Color(0.62f, 0.66f, 0.7f));
+
+                // Phase 6: start + tutorial.
+                gullWhite = Lit("Gull_White", new Color(0.96f, 0.96f, 0.95f));
+                gullGrey = Lit("Gull_Grey", new Color(0.55f, 0.58f, 0.62f));
+                beak = Lit("Gull_Beak", new Color(1f, 0.7f, 0.1f));
+                statue = Lit("Statue_Stone", new Color(0.62f, 0.6f, 0.55f));
+                waterDull = Lit("Water_Dull", new Color(0.22f, 0.32f, 0.33f), smoothness: 0.5f); // GDD: "the water dull"
+                skyGrey = GreySky("Sky_Grey");
+                larioRing = FadingLine("Lario_Ring");
+                tutorialCircle = FadingLine("Tutorial_Circle");
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -236,6 +259,33 @@ namespace CleanWaters.EditorTools
                 // Particles/Unlit uses vertex colours, so LineRenderer start/end colours work.
                 var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Particles/Unlit");
                 m.SetColor("_BaseColor", Color.white);
+                return m;
+            }
+
+            /// <summary>Cloudy grey sky for the polluted start (GDD Scene 1: "the sky is grey").</summary>
+            static Material GreySky(string name)
+            {
+                var m = LoadOrCreateMaterial(name, "Skybox/Procedural");
+                m.SetColor("_SkyTint", new Color(0.45f, 0.47f, 0.5f));
+                m.SetColor("_GroundColor", new Color(0.3f, 0.32f, 0.33f));
+                m.SetFloat("_AtmosphereThickness", 0.55f);
+                m.SetFloat("_Exposure", 0.85f);
+                m.SetFloat("_SunSize", 0.02f);
+                return m;
+            }
+
+            /// <summary>Line material that can fade (transparent, vertex colours).</summary>
+            static Material FadingLine(string name)
+            {
+                var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Particles/Unlit");
+                m.SetColor("_BaseColor", Color.white);
+                m.SetFloat("_Surface", 1f); // transparent
+                m.SetFloat("_Blend", 0f);   // alpha
+                m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_ZWrite", 0f);
+                m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
                 return m;
             }
 
@@ -503,6 +553,9 @@ namespace CleanWaters.EditorTools
 
             // --- Sebastian: subtitles on the kayak + the narrator
             BuildNarrator(kayak.transform, dialogue);
+
+            // --- Phase 6: Lario effect, controller hints, Sebastian's perch (before the Overlay layers are set)
+            BuildKayakIntroParts(kayak.transform, leftController, rightController, mats);
 
             // --- Phase 5: lake map, characters screen, bow buttons, character stats
             BuildKayakMeta(kayak.transform, camera.GetComponent<Camera>(), mover, ui, mats);

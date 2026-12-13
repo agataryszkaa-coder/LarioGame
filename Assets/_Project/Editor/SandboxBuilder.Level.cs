@@ -131,6 +131,7 @@ namespace CleanWaters.EditorTools
             SetField(flow, "station", station);
             SetField(flow, "treasure", treasure);
             SetField(flow, "menus", kayakGo.GetComponent<KayakMenus>());
+            SetField(flow, "lario", kayakGo.GetComponent<LarioEffect>());
 
             EditorSceneManager.SaveScene(scene, ScenesDir + "/Level1_Lecco.unity");
         }

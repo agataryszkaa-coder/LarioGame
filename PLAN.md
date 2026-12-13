@@ -497,6 +497,15 @@ block Phases 0–3.
 - Character bars: speed multiplier = 1 + 0.06 per step (max 1.3 at 6/6). Mini-map radius = 12 m + 7 m per step.
   The numbers live in `GameConfig`, so tune them after playtests.
 
+**Decided by A in Phase 6 (change if the team disagrees):**
+- The start is **one Unity scene**, `Intro` (GDD Scene 0 + 1 + 2), and it is also the practice area. Returning
+  players skip from the language panel straight to practice, with the menus open.
+- **Skip = hold B for 1.5 s**, because a short press of B already repeats the instruction (design rule).
+- Step 6 does not wait for the 4 items: step 7 (menu buttons) follows right after Sebastian's line ("optional" in the GDD).
+- Practice coins: the first 5 items collected in the practice area are paid (first one 50), counted in the save,
+  so skipping the tutorial still lets you earn them, and replaying never pays twice.
+- Head look-around: at least 5 s **and** 60° of head turning, or 12 s at most (for players who keep still).
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

@@ -161,3 +161,4 @@ UI_CHAR_BOB,UI,"Bob","Bob",
 UI_CHAR_BOB_KIND,UI,"Nutria","Nutria",Open question Q3: nutria or grebe?
 UI_CHAR_ADA,UI,"Ada","Ada",
 UI_CHAR_ADA_KIND,UI,"Airone cenerino","Grey heron",
+UI_SKIP_HOLD,UI,"Tieni premuto B per saltare","Hold B to skip",Intro and tutorial: hold B (a short press repeats the instruction)

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Intro.unity
+    guid: 5aa30e4da06718799ac8d3cdbb86c41f
+  - enabled: 1
     path: Assets/_Project/Scenes/Level1_Lecco.unity
     guid: f2c47f060323ae81092c834b04a33137
   - enabled: 1

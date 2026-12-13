@@ -19,6 +19,8 @@ namespace CleanWaters.Core
         public string language = "it";
         public int coins;
         public string selectedCharacter = "";
+        /// <summary>Items already paid in the practice area (only the first 5 give coins, GDD "Coins and prices").</summary>
+        public int practiceItemsPaid;
 
         public List<LevelProgress> levels = new List<LevelProgress>();
         public List<CharacterProgress> characters = new List<CharacterProgress>();

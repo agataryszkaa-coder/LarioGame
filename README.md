@@ -55,6 +55,22 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
   The numbers per bar step are in `GameConfig`. Placeholder models are in `Prefabs/Characters/` for E.
 - New levels: `Data/Levels/Level_*.asset` (all 4 exist for the map). A level's `sceneName` must be in Build Settings.
 
+## Start and tutorial (Phase 6)
+- `Assets/_Project/Scenes/Intro.unity` is the **first scene** of the game (top of Build Settings): the headset starts here.
+- **Scene 0**: fade in, the language panel (Italiano / English), the narrator says both. Point + trigger. The choice is saved.
+- **Scene 1**: the lake is grey and still and the kayak does not move. After about 5 s of looking around, the logo rises
+  in front of you, a gull cry plays, and Sebastian (greybox gull) lands on the bow and gives the mission.
+  Then the **Lario hint** plays (ripple ring + soft vibration), and he hops onto the San Nicolò statue.
+- **Scene 2, the tutorial** (`Intro/Tutorial.cs`, 7 steps: goal → line → wait → next):
+  circle ahead → circle right → circle left → first bottle (point + trigger) → card + 50 coins →
+  4 more items + the mini-map → the Characters / Lake map buttons. Glowing dots on the controllers show the
+  grip (step 1) or the trigger (step 4). If the player does nothing for 20 s, Sebastian repeats the instruction.
+- **Skip**: hold **B** for 1.5 s (a short press of B still repeats the instruction). A bar on the deck shows it filling.
+- **Practice**: after the tutorial (or a skip), the area stays open for free practice: trash comes back slowly.
+  Coins: the very first item gives 50, the next 4 their normal value, then nothing (no farming).
+- **Returning players** (tutorial done) go from the language panel straight to practice, with the menus open.
+- `LarioEffect` (on the kayak) is the one reusable Lario moment: the intro and every won level use it.
+
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
   Edit it in Google Sheets / LibreOffice and export as CSV (UTF-8). Rows whose id starts with `#` are comments.
@@ -69,16 +85,19 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 ## Editor menu: Clean Waters → Setup
 - **Apply Project Settings**: Android/Quest player settings, OpenXR features (Meta Quest + Touch controller profile on Android, Touch profile on Windows), 72 Hz physics, Project Validation "Fix All".
 - **Build Greybox Content**: (re)creates materials, trash types + placeholder prefabs, the `Kayak` prefab (with HUD,
-  cards, recap board, fade, mini-map, lake map, characters screen), `Level1_Lecco` and both sandbox scenes.
+  cards, recap board, fade, mini-map, lake map, characters screen, Lario effect, controller hints), `Intro`,
+  `Level1_Lecco` and both sandbox scenes, and sets the Build Settings scene list (`Intro` first).
   Settings, trash, level and character data assets are only created if missing (your tuning is safe).
   **Prefabs and these scenes are overwritten** — P: when you start dressing Lecco, save it under a new name first.
 
 ## Testing without a headset (Linux)
-- Press ▶ in `Level1_Lecco` (full level) or `Sandbox_Kayak` (free paddling). With no headset the **XR Interaction Simulator** spawns automatically (fake hands on mouse + keyboard).
+- Press ▶ in `Intro` (the start of the game: language, intro, tutorial), `Level1_Lecco` (full level) or `Sandbox_Kayak` (free paddling).
+  To see the intro and tutorial as a new player again: *Clean Waters → Save → Delete Save* first. With no headset the **XR Interaction Simulator** spawns automatically (fake hands on mouse + keyboard).
   On Linux, XR start-up is skipped on purpose (OpenXR has no Linux editor runtime).
 - Desk keys for the kayak (the simulator uses most letters): **F1** stroke left, **F2** stroke right, **F3** both,
   **F4** back stroke left, **F5** toggle simple mode (thumbstick).
-  Dialogue: **F6** repeat instruction (= B/Y), **F7** switch language IT/EN, **F8** restart the intro.
+  Dialogue: **F6** repeat instruction (= B/Y). In `Sandbox_Kayak` only: **F7** switch language IT/EN, **F8** restart the intro.
+  In `Intro`: hold **F7** to skip the intro and tutorial (= hold B).
   **F9**: +100 coins (editor and development builds only, to test the shop).
 - Automated checks (EditMode: CSV/voice names, outcome rule; PlayMode: paddle, trash, narrator, whole Lecco level sped up):
   *Window → General → Test Runner → EditMode / PlayMode → Run All*, or headless (Unity must be closed):
@@ -90,7 +109,7 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 - Hold **both grips**: hold the paddle. Dip a blade and pull back to move. Paddling left turns right.
 - Release a grip: aim line from that hand. Point at an outlined (yellow) item, **trigger** = pull it into the kayak.
 - Simple mode (tick `simpleMode` in `KayakSettings`): left stick drives.
-- **B or Y**: Sebastian repeats the current instruction.
+- **B or Y**: Sebastian repeats the current instruction. **Hold B**: skip the intro and tutorial.
 - Buttons (Done, Retry, Continue, card X, Characters, Lake map, map areas): point + **trigger**.
 - Sorting dock: **grip** near the item on the table to pick it up, let go over a bin. Or point at a bin + **trigger**.
 
