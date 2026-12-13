@@ -15,11 +15,27 @@ VR kayak game for Meta Quest built with Unity.
 - Unity project = the repository root (made from the Unity **VR template**: URP + OpenXR + XR Interaction Toolkit 3.5).
 - All our own work lives in `Assets/_Project/` (Scripts, Data, Prefabs, Scenes, Materials, Tests…).
 - Scenes:
+  - `Assets/_Project/Scenes/Level1_Lecco.unity`: **the first real level** (Phase 4, greybox), first in Build Settings.
   - `Assets/_Project/Scenes/Sandbox_Kayak.unity`: lake, kayak, paddle, 10 trash items (Phases 1–2).
   - `Assets/_Project/Scenes/Sandbox_Szymon.unity`: hello cube (Phase 0).
 - Tuning lives in ScriptableObjects, **not** on components:
   `Assets/_Project/Data/KayakSettings.asset`, `TrashSettings.asset`, and `Data/Trash/Trash_*.asset`
   (one per trash kind, from the GDD Trash catalogue). Changes made to these while playing are kept.
+  Level numbers and Sebastian's line IDs per level: `Data/Levels/Level_Lecco.asset`.
+
+## How a level runs (Phase 4)
+Arrival (fade in, Sebastian) → **Collect** (5 min, calm time bar, *Done* button on the deck) → fade to the
+**sorting dock** → **Sorting** (one item at a time on the table; grab it and drop it in a bin, or point at a bin +
+trigger; wrong bin = it comes back + a hint, after 2 wrong tries the right bin glows) → **Outcome** →
+**Treasure** (won only) → **Recap board** (Retry / Continue).
+
+Outcome rule (team decision, `OutcomeCalculator`):
+- collect score = collected ÷ target, sort score = items right **on the first try** ÷ collected;
+- **Clean** if both ≥ 80 %, **Polluted** if either < 50 %, otherwise **Partial**. Clean or Partial = won;
+- not won → the next try needs one item less (never below half). Coins are always kept.
+
+HUD on the deck: counter, time, coins. Mini-map on the bow (yellow dots = trash). Trash card on the right the first
+time a kind is collected. Placeholder icons are named `Icon (D)` for D to replace.
 
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
@@ -34,16 +50,18 @@ VR kayak game for Meta Quest built with Unity.
 
 ## Editor menu: Clean Waters → Setup
 - **Apply Project Settings**: Android/Quest player settings, OpenXR features (Meta Quest + Touch controller profile on Android, Touch profile on Windows), 72 Hz physics, Project Validation "Fix All".
-- **Build Sandbox Content**: (re)creates materials, trash types + placeholder prefabs, the `Kayak` prefab and both sandbox scenes.
-  Settings and trash data assets are only created if missing (your tuning is safe). **Prefabs and sandbox scenes are overwritten.**
+- **Build Greybox Content**: (re)creates materials, trash types + placeholder prefabs, the `Kayak` prefab (with HUD,
+  cards, recap board, fade, mini-map), `Level1_Lecco` and both sandbox scenes.
+  Settings, trash and level data assets are only created if missing (your tuning is safe).
+  **Prefabs and these scenes are overwritten** — P: when you start dressing Lecco, save it under a new name first.
 
 ## Testing without a headset (Linux)
-- Press ▶ in `Sandbox_Kayak`. With no headset the **XR Interaction Simulator** spawns automatically (fake hands on mouse + keyboard).
+- Press ▶ in `Level1_Lecco` (full level) or `Sandbox_Kayak` (free paddling). With no headset the **XR Interaction Simulator** spawns automatically (fake hands on mouse + keyboard).
   On Linux, XR start-up is skipped on purpose (OpenXR has no Linux editor runtime).
 - Desk keys for the kayak (the simulator uses most letters): **F1** stroke left, **F2** stroke right, **F3** both,
   **F4** back stroke left, **F5** toggle simple mode (thumbstick).
   Dialogue: **F6** repeat instruction (= B/Y), **F7** switch language IT/EN, **F8** restart the intro.
-- Automated checks (EditMode: CSV/voice names; PlayMode: paddle, trash, narrator):
+- Automated checks (EditMode: CSV/voice names, outcome rule; PlayMode: paddle, trash, narrator, whole Lecco level sped up):
   *Window → General → Test Runner → EditMode / PlayMode → Run All*, or headless (Unity must be closed):
   ```
   Unity -batchmode -nographics -projectPath . -runTests -testPlatform PlayMode -testResults results.xml
@@ -54,6 +72,8 @@ VR kayak game for Meta Quest built with Unity.
 - Release a grip: aim line from that hand. Point at an outlined (yellow) item, **trigger** = pull it into the kayak.
 - Simple mode (tick `simpleMode` in `KayakSettings`): left stick drives.
 - **B or Y**: Sebastian repeats the current instruction.
+- Buttons (Done, Retry, Continue, card X): point + **trigger**.
+- Sorting dock: **grip** near the item on the table to pick it up, let go over a bin. Or point at a bin + **trigger**.
 
 ## Testing on Meta Quest (macOS)
 - Deploy and test on the headset using **Build And Run** (APK over USB-C) and **Meta Quest Developer Hub (MQDH)**.

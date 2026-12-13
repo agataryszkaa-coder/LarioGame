@@ -31,11 +31,12 @@ namespace CleanWaters.EditorTools
     /// Settings and TrashType assets are only created when missing, so tuning is never lost.
     /// Prefabs and scenes ARE overwritten: edit them by hand only after you stop using this builder.
     /// </summary>
-    public static class SandboxBuilder
+    public static partial class SandboxBuilder
     {
         const string Root = "Assets/_Project";
         const string DataDir = Root + "/Data";
         const string TrashDataDir = DataDir + "/Trash";
+        const string LevelsDataDir = DataDir + "/Levels";
         const string MaterialsDir = Root + "/Materials";
         const string PrefabsDir = Root + "/Prefabs";
         const string TrashPrefabsDir = PrefabsDir + "/Trash";
@@ -52,12 +53,16 @@ namespace CleanWaters.EditorTools
 
         public const string TrashLayerName = "Trash";
         const int TrashLayerIndex = 6;
+        const int PointableLayerIndex = 7;   // world buttons, sorting bins
+        const int MinimapLayerIndex = 8;     // icons only the mini-map camera sees
 
-        [MenuItem("Clean Waters/Setup/Build Sandbox Content")]
+        [MenuItem("Clean Waters/Setup/Build Greybox Content")]
         public static void BuildAll()
         {
             EnsureFolders();
-            EnsureTrashLayer();
+            EnsureLayer(TrashLayerIndex, TrashLayerName);
+            EnsureLayer(PointableLayerIndex, "Pointable");
+            EnsureLayer(MinimapLayerIndex, "MinimapIcons");
 
             // 1. Assets that must exist before anything references them.
             {
@@ -67,6 +72,8 @@ namespace CleanWaters.EditorTools
                 LoadOrCreate<NarratorSettings>(DataDir + "/NarratorSettings.asset");
                 EnsureDialogueDatabase();
                 BuildTrashTypes(mats, trashSettings);
+                EnsureLevelData();
+                EnsureMinimapTexture();
                 AssetDatabase.SaveAssets();
             }
 
@@ -93,8 +100,20 @@ namespace CleanWaters.EditorTools
                 BuildKayakScene(scene, mats, kayakPrefab, trashTypes);
             }
 
+            // 3. Level 1 (Phase 4), again after a scene switch.
+            {
+                var levelScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                var mats = new Materials();
+                var trashTypes = AssetDatabase.FindAssets("t:TrashType", new[] { TrashDataDir })
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<TrashType>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .ToArray();
+                var kayakPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabsDir + "/Kayak.prefab");
+                BuildLeccoScene(levelScene, mats, kayakPrefab, trashTypes);
+            }
+
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene(ScenesDir + "/Level1_Lecco.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Kayak.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Szymon.unity", true),
             };
@@ -107,7 +126,7 @@ namespace CleanWaters.EditorTools
 
         static void EnsureFolders()
         {
-            foreach (var dir in new[] { DataDir, TrashDataDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, ScenesDir,
+            foreach (var dir in new[] { DataDir, TrashDataDir, LevelsDataDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, ScenesDir,
                          LocalizationDir, Root + "/Audio", Root + "/Audio/Voice", VoiceItDir, VoiceEnDir })
             {
                 if (AssetDatabase.IsValidFolder(dir)) continue;
@@ -116,18 +135,18 @@ namespace CleanWaters.EditorTools
             }
         }
 
-        static void EnsureTrashLayer()
+        static void EnsureLayer(int index, string name)
         {
             var tagManager = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
             var layers = tagManager.FindProperty("layers");
-            var slot = layers.GetArrayElementAtIndex(TrashLayerIndex);
-            if (slot.stringValue == TrashLayerName) return;
+            var slot = layers.GetArrayElementAtIndex(index);
+            if (slot.stringValue == name) return;
             if (!string.IsNullOrEmpty(slot.stringValue))
             {
-                Debug.LogError($"[SandboxBuilder] Layer {TrashLayerIndex} is already '{slot.stringValue}'.");
+                Debug.LogError($"[SandboxBuilder] Layer {index} is already '{slot.stringValue}', wanted '{name}'.");
                 return;
             }
-            slot.stringValue = TrashLayerName;
+            slot.stringValue = name;
             tagManager.ApplyModifiedProperties();
         }
 
@@ -137,6 +156,8 @@ namespace CleanWaters.EditorTools
         {
             public readonly Material water, mountain, hull, bowMarker, seat, paddleShaft, paddleBlade, buoy, focus, aimLine, cube, ground;
             public readonly Material plastic, bag, sunglasses, glass, jar, ceramic, phone, hairdryer;
+            public readonly Material binMultileggero, binVetro, binIndifferenziato, binRaee, dock, building, roof, treasure, tray;
+            public readonly Material minimapDot, minimapKayak;
 
             public Materials()
             {
@@ -161,6 +182,19 @@ namespace CleanWaters.EditorTools
                 ceramic = Lit("Trash_CeramicMug", new Color(0.95f, 0.93f, 0.85f));
                 phone = Lit("Trash_OldPhone", new Color(0.25f, 0.25f, 0.3f));
                 hairdryer = Lit("Trash_Hairdryer", new Color(0.85f, 0.35f, 0.55f));
+
+                // Bin colours follow the Lecco system (GDD "Sorting station"); words + icons make them colour-blind safe.
+                binMultileggero = Lit("Bin_Multileggero", new Color(0.55f, 0.4f, 0.7f));
+                binVetro = Lit("Bin_Vetro", new Color(0.15f, 0.4f, 0.85f));
+                binIndifferenziato = Lit("Bin_Indifferenziato", new Color(0.8f, 0.15f, 0.15f));
+                binRaee = Lit("Bin_RAEE", new Color(0.35f, 0.4f, 0.35f));
+                dock = Lit("Dock", new Color(0.5f, 0.36f, 0.22f));
+                building = Lit("Building", new Color(0.9f, 0.8f, 0.6f));
+                roof = Lit("Roof", new Color(0.7f, 0.3f, 0.2f));
+                treasure = Lit("Treasure_Boat", new Color(0.45f, 0.3f, 0.15f));
+                tray = Unlit("SortingTray", new Color(1f, 1f, 0.8f));
+                minimapDot = Unlit("Minimap_Dot", new Color(1f, 0.85f, 0.1f));
+                minimapKayak = Unlit("Minimap_Kayak", Color.white);
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -329,6 +363,11 @@ namespace CleanWaters.EditorTools
             SetField(item, "focusMaterial", mats.focus);
 
             SetLayerRecursive(root, TrashLayerIndex);
+
+            // Mini-map dot: only the mini-map camera sees this layer.
+            var icon = Visual(PrimitiveType.Sphere, "Minimap Dot", root.transform, new Vector3(0f, 2f, 0f), new Vector3(1.6f, 0.1f, 1.6f), mats.minimapDot);
+            icon.layer = MinimapLayerIndex;
+            SetField(item, "minimapIcon", icon);
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{TrashPrefabsDir}/Trash_{d.file}.prefab");
             Object.DestroyImmediate(root);
             return prefab;
@@ -436,11 +475,12 @@ namespace CleanWaters.EditorTools
             SetField(focus, "settings", trashSettings);
             SetField(focus, "center", kayak.transform);
 
-            BuildPicker(kayak.transform, "Picker Left", Hand.Left, leftController, "XRI Left Interaction", cargo, trashSettings, mats);
-            BuildPicker(kayak.transform, "Picker Right", Hand.Right, rightController, "XRI Right Interaction", cargo, trashSettings, mats);
+            BuildPointer(kayak.transform, "Pointer Left", Hand.Left, leftController, "XRI Left Interaction", cargo, trashSettings, mats);
+            BuildPointer(kayak.transform, "Pointer Right", Hand.Right, rightController, "XRI Right Interaction", cargo, trashSettings, mats);
+            kayak.AddComponent<TrashRewards>();
 
-            // --- debug counter on the deck
-            BuildDebugCounter(kayak.transform);
+            // --- Phase 4: HUD, trash cards, recap board, fade, mini-map
+            BuildKayakUi(kayak.transform, camera.GetComponent<Camera>(), mats);
 
             // --- Sebastian: subtitles on the kayak + the narrator (moves to the GameManager in Phase 5)
             BuildNarrator(kayak.transform, dialogue);
@@ -539,7 +579,7 @@ namespace CleanWaters.EditorTools
             return slots;
         }
 
-        static void BuildPicker(Transform kayak, string name, Hand hand, Transform controller, string interactionMap,
+        static void BuildPointer(Transform kayak, string name, Hand hand, Transform controller, string interactionMap,
             KayakCargo cargo, TrashSettings trashSettings, Materials mats)
         {
             var go = new GameObject(name);
@@ -554,7 +594,7 @@ namespace CleanWaters.EditorTools
             line.numCapVertices = 2;
             line.enabled = false;
 
-            var picker = go.AddComponent<TrashPicker>();
+            var picker = go.AddComponent<HandPointer>();
             SetEnum(picker, "hand", (int)hand);
             SetField(picker, "settings", trashSettings);
             SetField(picker, "cargo", cargo);
@@ -563,28 +603,8 @@ namespace CleanWaters.EditorTools
             SetAction(picker, "trigger", interactionMap + "/Activate");
             SetField(picker, "line", line);
             var so = new SerializedObject(picker);
-            so.FindProperty("trashLayers").intValue = 1 << TrashLayerIndex;
+            so.FindProperty("pointLayers").intValue = (1 << TrashLayerIndex) | (1 << PointableLayerIndex);
             so.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        static void BuildDebugCounter(Transform kayak)
-        {
-            var go = new GameObject("Debug Counter");
-            go.transform.SetParent(kayak, false);
-            go.transform.localPosition = new Vector3(0f, 0.4f, 0.9f);
-            go.transform.localRotation = Quaternion.Euler(25f, 0f, 0f);
-
-            var text = go.AddComponent<TextMeshPro>();
-            text.text = "0 / 0";
-            text.fontSize = 1.2f;
-            text.alignment = TextAlignmentOptions.Center;
-            text.color = Color.white;
-            text.outlineWidth = 0.2f;
-            text.outlineColor = Color.black;
-            text.rectTransform.sizeDelta = new Vector2(0.8f, 0.3f);
-
-            var counter = go.AddComponent<TrashCounterDebug>();
-            SetField(counter, "label", text);
         }
 
         // ---------------------------------------------------------------- dialogue (Phase 3)
@@ -675,27 +695,7 @@ namespace CleanWaters.EditorTools
             AddSun();
             AddSimulatorSpawner();
 
-            var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            water.name = "Water";
-            water.layer = LayerMask.NameToLayer("Water");
-            water.transform.position = new Vector3(0f, Lake.WaterHeight, 0f);
-            water.transform.localScale = new Vector3(20f, 1f, 20f); // 200 × 200 m
-            water.GetComponent<Renderer>().sharedMaterial = mats.water;
-            Object.DestroyImmediate(water.GetComponent<Collider>());
-
-            // "Mountains" far away so you can see that you move.
-            var mountains = new GameObject("Mountains").transform;
-            var rng = new System.Random(7);
-            for (int i = 0; i < 14; i++)
-            {
-                float angle = i / 14f * Mathf.PI * 2f;
-                float dist = 85f + (float)rng.NextDouble() * 15f;
-                float h = 20f + (float)rng.NextDouble() * 35f;
-                float w = 18f + (float)rng.NextDouble() * 20f;
-                var m = Visual(PrimitiveType.Cube, $"Mountain {i + 1}", mountains,
-                    new Vector3(Mathf.Sin(angle) * dist, h * 0.5f - 2f, Mathf.Cos(angle) * dist), new Vector3(w, h, w), mats.mountain);
-                m.transform.rotation = Quaternion.Euler(0f, angle * Mathf.Rad2Deg + 45f, 0f);
-            }
+            AddLakeAndMountains(mats);
 
             // Phase 1 check: "paddle to a cube 30 m away and back".
             Visual(PrimitiveType.Cylinder, "Buoy 30m", null, new Vector3(0f, 0.3f, 30f), new Vector3(0.8f, 0.6f, 0.8f), mats.buoy);
@@ -728,6 +728,32 @@ namespace CleanWaters.EditorTools
                 var pos = center + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 1.2f;
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(items[i].prefab, parent);
                 go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, a * 97f % 360f, 0f));
+            }
+        }
+
+        /// <summary>200 × 200 m flat water at the water height, ringed by grey "mountains".</summary>
+        static void AddLakeAndMountains(Materials mats)
+        {
+            var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            water.name = "Water";
+            water.layer = LayerMask.NameToLayer("Water");
+            water.transform.position = new Vector3(0f, Lake.WaterHeight, 0f);
+            water.transform.localScale = new Vector3(20f, 1f, 20f); // 200 × 200 m
+            water.GetComponent<Renderer>().sharedMaterial = mats.water;
+            Object.DestroyImmediate(water.GetComponent<Collider>());
+
+            // "Mountains" far away so you can see that you move.
+            var mountains = new GameObject("Mountains").transform;
+            var rng = new System.Random(7);
+            for (int i = 0; i < 14; i++)
+            {
+                float angle = i / 14f * Mathf.PI * 2f;
+                float dist = 85f + (float)rng.NextDouble() * 15f;
+                float h = 20f + (float)rng.NextDouble() * 35f;
+                float w = 18f + (float)rng.NextDouble() * 20f;
+                var m = Visual(PrimitiveType.Cube, $"Mountain {i + 1}", mountains,
+                    new Vector3(Mathf.Sin(angle) * dist, h * 0.5f - 2f, Mathf.Cos(angle) * dist), new Vector3(w, h, w), mats.mountain);
+                m.transform.rotation = Quaternion.Euler(0f, angle * Mathf.Rad2Deg + 45f, 0f);
             }
         }
 

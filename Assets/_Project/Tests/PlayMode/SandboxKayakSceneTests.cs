@@ -4,7 +4,7 @@ using CleanWaters.Kayak;
 using CleanWaters.Trash;
 using CleanWaters.UI;
 using NUnit.Framework;
-using TMPro;
+using CleanWaters.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -14,7 +14,7 @@ namespace CleanWaters.Tests
     /// <summary>
     /// Loads the real Sandbox_Kayak scene and checks that the pieces are wired together:
     /// trash floats, autofocus outlines near items, picking lands items in the kayak,
-    /// the event fires and the debug counter updates.
+    /// the event fires and the HUD counter updates.
     /// </summary>
     public class SandboxKayakSceneTests
     {
@@ -29,6 +29,7 @@ namespace CleanWaters.Tests
         {
             // No headset in CI/Linux: XR start-up may log errors we don't care about here.
             LogAssert.ignoreFailingMessages = true;
+            GameSession.ResetAll();
 
             yield return SceneManager.LoadSceneAsync(SceneName, LoadSceneMode.Single);
             yield return null;
@@ -116,8 +117,7 @@ namespace CleanWaters.Tests
             Assert.AreEqual(before - 1, TrashItem.Floating.Count);
             Assert.IsTrue(item.transform.IsChildOf(kayak.transform), "stored item moves with the kayak");
 
-            var label = Object.FindFirstObjectByType<TrashCounterDebug>().GetComponent<TMP_Text>();
-            Assert.AreEqual("1 / 10", label.text);
+            Assert.AreEqual("1 / 10", Object.FindFirstObjectByType<LevelHud>().CounterText);
         }
 
         [UnityTest]
@@ -144,8 +144,7 @@ namespace CleanWaters.Tests
             yield return new WaitForSeconds(1f);
 
             Assert.AreEqual(10, cargo.Count);
-            var label = Object.FindFirstObjectByType<TrashCounterDebug>().GetComponent<TMP_Text>();
-            Assert.AreEqual("10 / 10", label.text);
+            Assert.AreEqual("10 / 10", Object.FindFirstObjectByType<LevelHud>().CounterText);
         }
     }
 }

@@ -88,8 +88,53 @@ namespace CleanWaters.Kayak
             hasSimpleDrive = false;
         }
 
+        /// <summary>True while the boat is held still (sorting dock, cutscenes).</summary>
+        public bool IsFrozen => body.isKinematic;
+
+        /// <summary>Hold the boat still (no pushes, no drift) or release it.</summary>
+        public void SetFrozen(bool frozen)
+        {
+            if (frozen)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+            body.isKinematic = frozen;
+            pendingForce = Vector3.zero;
+            pendingTorqueY = 0f;
+        }
+
+        /// <summary>
+        /// Jump to a new spot. Only do this while the screen is black (fade), never in view:
+        /// moving the player's view without them paddling makes people sick.
+        /// </summary>
+        public void TeleportTo(Vector3 position, Quaternion rotation)
+        {
+            position.y = transform.position.y;
+            float yaw = rotation.eulerAngles.y;
+            rotation = Quaternion.Euler(0f, yaw, 0f);
+
+            if (!body.isKinematic)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+            body.position = position;
+            body.rotation = rotation;
+            transform.SetPositionAndRotation(position, rotation);
+            pendingForce = Vector3.zero;
+            pendingTorqueY = 0f;
+        }
+
         void FixedUpdate()
         {
+            if (body.isKinematic)
+            {
+                pendingForce = Vector3.zero;
+                pendingTorqueY = 0f;
+                return;
+            }
+
             // Re-applied every step so tuning the settings asset in Play mode takes effect at once.
             ApplyBodySettings();
 

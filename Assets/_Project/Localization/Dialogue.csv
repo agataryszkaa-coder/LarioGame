@@ -26,7 +26,20 @@ SEB_MAP_01,Sebastian,"Quattro giorni, quattro paesi. Si comincia da Lecco. Casa 
 # Every level,,,,
 SEB_FAIL_01,Sebastian,"Il lago è ancora sporco. Tranquillità: l'ultimo volontario non ci ha nemmeno riprovato. Tu sì, vero?","The lake is still dirty. Relax: the last volunteer didn't even try again. You will, right?",
 SEB_FAIL_TARGET_01,Sebastian,"Questa volta ne bastano {0}.","This time, {0} are enough.",{0} = new target
-SEB_SORT_WRONG_CERAMIC_01,Sebastian,"Allora, la ceramica non va nel vetro, riprova.","Well, ceramics is not glass, is it? Try again.",Wrong-bin hint example
+SEB_ALLDONE_01,Sebastian,"Tutto raccolto! Andiamo al molo.","All collected! Let's go to the dock.",A wrote, P to review
+SEB_TIMEUP_01,Sebastian,"Tempo scaduto. Niente panico: andiamo al molo.","Time's up. No panic: let's go to the dock.",A wrote, P to review
+SEB_GOTODOCK_01,Sebastian,"Va bene, andiamo al molo.","All right, let's go to the dock.",A wrote, P to review (Done button)
+SEB_SORT_INTRO_01,Sebastian,"Ora dividiamo i rifiuti. Prendi un oggetto e mettilo nel bidone giusto.","Now let's sort the trash. Grab an item and put it in the right bin.",A wrote, P to review
+SEB_SORT_INTRO_01_REPEAT,Sebastian,"Prendi. Metti nel bidone giusto.","Grab it. Put it in the right bin.",A wrote, P to review
+SEB_SORT_WRONG_PLASTIC_BOTTLE,Sebastian,"Una bottiglia di plastica è un imballaggio. Riprova.","A plastic bottle is packaging. Try again.",A wrote, P to review
+SEB_SORT_WRONG_PLASTIC_BAG,Sebastian,"Anche il sacchetto è un imballaggio di plastica. Riprova.","The bag is plastic packaging too. Try again.",A wrote, P to review
+SEB_SORT_WRONG_GLASS_BOTTLE,Sebastian,"Il vetro va con il vetro. Riprova.","Glass goes with glass. Try again.",A wrote, P to review
+SEB_SORT_WRONG_GLASS_JAR,Sebastian,"Un barattolo di vetro, senza coperchio. Dove va il vetro?","A glass jar, without its lid. Where does glass go?",A wrote, P to review
+SEB_SORT_WRONG_SUNGLASSES,Sebastian,"Gli occhiali non sono un imballaggio. Riprova.","Sunglasses are not packaging. Try again.",A wrote, P to review
+SEB_SORT_WRONG_CERAMIC_MUG,Sebastian,"Allora, la ceramica non va nel vetro, riprova.","Well, ceramics is not glass, is it? Try again.",Wrong-bin hint example (GDD)
+SEB_SORT_WRONG_OLD_PHONE,Sebastian,"È un oggetto elettronico. Non va in nessun sacco. Riprova.","It's electronic. It doesn't go in any bag. Try again.",A wrote, P to review
+SEB_SORT_WRONG_OLD_HAIRDRYER,Sebastian,"Anche rotto, è elettronico. Non va in nessun sacco. Riprova.","Even broken, it's electronic. It doesn't go in any bag. Try again.",A wrote, P to review
+SEB_SORT_WRONG_GENERIC,Sebastian,"Quasi. Prova un altro bidone.","Almost. Try another bin.",A wrote, P to review
 SEB_SUMMARY_01,Sebastian,"Hai evitato al lago fino a {0} anni di inquinamento.","You saved the lake from up to {0} years of pollution.",{0} = biggest years number
 # Level 1: Lecco,,,,
 SEB_L1_START_01,Sebastian,"Eccoci a Lecco. Giorno uno.","Here we are in Lecco. Day one.",
@@ -106,3 +119,18 @@ CARD_SUNGLASSES,Narrator,"Occhiali da sole: plastica e lenti insieme, non si pos
 CARD_CERAMIC_MUG,Narrator,"Tazza di ceramica: non va nel vetro! Rovina il vetro riciclato.","Ceramic mug: it doesn't go in glass! It spoils recycled glass.",
 CARD_OLD_PHONE,Narrator,"Vecchio telefono con cuffie: contiene metalli preziosi e sostanze nocive. Va portato al centro di raccolta.","Old phone with headphones: it contains precious metals and harmful substances. It goes to the collection centre.",
 CARD_OLD_HAIRDRYER,Narrator,"Vecchio asciugacapelli: anche rotto, è pieno di metalli e fili che si possono recuperare. Va al centro di raccolta.","Old hairdryer: even broken, it's full of metal and wires that can be recovered. It goes to the collection centre.",
+# UI labels (shown on buttons and boards; not spoken),,,,
+UI_DONE,UI,"Finito","Done",HUD button: stop collecting early
+UI_RETRY,UI,"Riprova","Try again",
+UI_CONTINUE,UI,"Continua","Continue",
+UI_MAP,UI,"Mappa","Map",
+UI_OUTCOME_CLEAN,UI,"Lago pulito!","Clean lake!",
+UI_OUTCOME_PARTIAL,UI,"Lago in parte pulito","Partly restored lake",
+UI_OUTCOME_POLLUTED,UI,"Il lago è ancora sporco","The lake is still dirty",
+UI_RECAP_COLLECTED,UI,"Rifiuti raccolti: {0} / {1}","Trash collected: {0} / {1}",
+UI_RECAP_SORTED,UI,"Giusti al primo colpo: {0}%","Right first time: {0}%",
+UI_RECAP_COINS,UI,"Monete: +{0}","Coins: +{0}",
+UI_BIN_MULTILEGGERO,UI,"Multileggero","Packaging",Purple/grey bag
+UI_BIN_VETRO,UI,"Vetro","Glass",Blue bin
+UI_BIN_INDIFFERENZIATO,UI,"Indifferenziato","General waste",Red bag
+UI_BIN_RAEE,UI,"RAEE","Electronics",Crate

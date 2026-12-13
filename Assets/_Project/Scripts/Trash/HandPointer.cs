@@ -6,13 +6,13 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs;
 namespace CleanWaters.Trash
 {
     /// <summary>
-    /// One per hand. When that hand's grip is released, an aim line appears.
-    /// Point at an outlined item and click the trigger once: the item flies into the kayak
-    /// (GDD "Recommended pickup: option 2").
-    /// The picker only hands the item to <see cref="KayakCargo"/>; it knows nothing about
-    /// counters or coins.
+    /// One per hand. When that hand's grip is released, an aim line appears (GDD pickup option 2).
+    /// One trigger click on what the line points at:
+    ///  - an outlined floating trash item → it flies into the kayak (via <see cref="KayakCargo"/>)
+    ///  - anything with an <see cref="IPointerTarget"/> (world buttons, sorting bins) → it is clicked.
+    /// The pointer knows nothing about counters, coins or menus.
     /// </summary>
-    public class TrashPicker : MonoBehaviour
+    public class HandPointer : MonoBehaviour
     {
         [SerializeField] Hand hand;
         [SerializeField] TrashSettings settings;
@@ -31,13 +31,17 @@ namespace CleanWaters.Trash
 
         [Header("Aim line")]
         [SerializeField] LineRenderer line;
-        [SerializeField] LayerMask trashLayers = ~0;
+        [Tooltip("Layers the line can hit: Trash and Pointable.")]
+        [SerializeField] LayerMask pointLayers = ~0;
         [SerializeField] Color idleColor = new Color(1f, 1f, 1f, 0.5f);
         [SerializeField] Color targetColor = new Color(1f, 0.85f, 0.1f, 1f);
         [SerializeField] float idleWidth = 0.006f;
         [SerializeField] float targetWidth = 0.012f;
 
-        public TrashItem Target { get; private set; }
+        public Hand Hand => hand;
+        public TrashItem TrashTarget { get; private set; }
+        public IPointerTarget UiTarget { get; private set; }
+        bool HasTarget => TrashTarget != null || UiTarget != null;
 
         /// <summary>Raised when this hand sends an item flying (before it lands).</summary>
         public event System.Action<TrashItem> Picked;
@@ -53,7 +57,8 @@ namespace CleanWaters.Trash
             grip.DisableDirectAction();
             trigger.DisableDirectAction();
             if (line != null) line.enabled = false;
-            Target = null;
+            TrashTarget = null;
+            SetUiTarget(null);
         }
 
         void Update()
@@ -62,43 +67,76 @@ namespace CleanWaters.Trash
             if (line != null) line.enabled = aiming;
             if (!aiming)
             {
-                Target = null;
+                TrashTarget = null;
+                SetUiTarget(null);
                 return;
             }
 
             Vector3 start = rayOrigin.position;
             Vector3 dir = rayOrigin.forward;
+            Vector3 end = FindTarget(start, dir);
+
+            DrawLine(start, end, HasTarget);
+
+            if (HasTarget && trigger.action != null && trigger.action.WasPressedThisFrame())
+                Click();
+        }
+
+        Vector3 FindTarget(Vector3 start, Vector3 dir)
+        {
+            TrashItem trash = null;
+            IPointerTarget ui = null;
             Vector3 end = start + dir * settings.maxPointDistance;
-            Target = null;
 
             if (Physics.SphereCast(start, settings.pointRadius, dir, out RaycastHit hit,
-                    settings.maxPointDistance, trashLayers, QueryTriggerInteraction.Collide))
+                    settings.maxPointDistance, pointLayers, QueryTriggerInteraction.Collide))
             {
+                end = start + dir * hit.distance;
+
                 var item = hit.collider.GetComponentInParent<TrashItem>();
                 if (item != null && item.CanBePicked && (item.IsFocused || !settings.requireFocusToPick))
                 {
-                    Target = item;
+                    trash = item;
                     end = item.transform.position;
                 }
-                else
+                else if (item == null)
                 {
-                    end = start + dir * hit.distance;
+                    var target = hit.collider.GetComponentInParent<IPointerTarget>();
+                    if (target != null && target.IsPointable)
+                        ui = target;
                 }
             }
 
-            DrawLine(start, end, Target != null);
-
-            if (Target != null && trigger.action != null && trigger.action.WasPressedThisFrame())
-                Pick(Target);
+            TrashTarget = trash;
+            SetUiTarget(ui);
+            return end;
         }
 
-        void Pick(TrashItem item)
+        void SetUiTarget(IPointerTarget target)
         {
-            if (!cargo.TryCollect(item)) return;
-            Haptics.Pulse(hand, settings.pickHapticAmplitude, settings.pickHapticDuration);
+            if (ReferenceEquals(target, UiTarget)) return;
+            if (UiTarget != null && !(UiTarget is Object o && o == null))
+                UiTarget.OnPointerExit(hand);
+            UiTarget = target;
+            UiTarget?.OnPointerEnter(hand);
+        }
+
+        void Click()
+        {
             PlayerActivity.Report();
-            Picked?.Invoke(item);
-            Target = null;
+
+            if (TrashTarget != null)
+            {
+                var item = TrashTarget;
+                if (!cargo.TryCollect(item)) return;
+                Haptics.Pulse(hand, settings.pickHapticAmplitude, settings.pickHapticDuration);
+                Picked?.Invoke(item);
+                TrashTarget = null;
+                return;
+            }
+
+            Haptics.Pulse(hand, settings.pickHapticAmplitude * 0.6f, settings.pickHapticDuration);
+            UiTarget.OnPointerClick(hand);
         }
 
         void DrawLine(Vector3 start, Vector3 end, bool hasTarget)

@@ -482,6 +482,15 @@ Message bottles, lost paddles + golden skin, night lake.
 These change the code, so please answer them **before Phase 4**. None of them
 block Phases 0–3.
 
+**Decided (Phase 4):**
+- Q1: sorting accuracy counts **first-try** correct answers only.
+- Q2 + retry rule: *collect score* = collected ÷ **target** (target = all items on the
+  first try, minus 1 per failed try, never below half). *Sort score* = first-try correct ÷ collected.
+  **Clean** = both ≥ 80 %, **Polluted** = either < 50 %, otherwise **Partial**.
+  **Won (treasure + next level) = Clean or Partial.** Code: `Level/OutcomeCalculator.cs`.
+- Q6: mini-map lies **on the bow**.
+- Still open: Q3 (Bob nutria/grebe line), Q4 (auto-paddle button), Q5 (snap turn).
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

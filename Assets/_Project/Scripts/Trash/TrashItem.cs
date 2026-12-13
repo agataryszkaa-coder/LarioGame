@@ -7,14 +7,18 @@ namespace CleanWaters.Trash
     /// <summary>
     /// A piece of trash on the lake. Bobs on the water (cheap sine wave, no physics),
     /// shows an outline when focused, and flies into the kayak when picked.
+    /// At the sorting dock it is presented, held, and finally sorted into a bin.
     /// </summary>
     public class TrashItem : MonoBehaviour
     {
         public enum State
         {
-            Floating,
-            Flying,
-            Stored,
+            Floating,  // on the lake, can be picked
+            Flying,    // moving somewhere (into the kayak, to the dock table, into a bin)
+            Stored,    // in the back of the kayak
+            Presented, // on the sorting table, waiting to be grabbed
+            Held,      // in the player's hand at the dock
+            Sorted,    // in the right bin, done
         }
 
         [SerializeField] TrashType type;
@@ -24,6 +28,8 @@ namespace CleanWaters.Trash
         [SerializeField] Renderer[] renderers;
         [Tooltip("Material used while focused (bright, high contrast). Greybox outline: we pick the final method later.")]
         [SerializeField] Material focusMaterial;
+        [Tooltip("Dot shown on the mini-map while the item floats.")]
+        [SerializeField] GameObject minimapIcon;
 
         static readonly List<TrashItem> floatingItems = new List<TrashItem>();
 
@@ -50,7 +56,9 @@ namespace CleanWaters.Trash
         Vector3 flightEndScale;
         Quaternion flightStartLocalRotation;
         float flightTime;
+        State flightArriveState;
         System.Action<TrashItem> onLanded;
+        Vector3 baseScale;
 
         void Awake()
         {
@@ -75,6 +83,7 @@ namespace CleanWaters.Trash
             floatingPosition = transform.position;
             floatingPosition.y = Lake.WaterHeight;
             floatingRotation = transform.rotation;
+            baseScale = transform.localScale;
         }
 
         void OnEnable()
@@ -111,25 +120,51 @@ namespace CleanWaters.Trash
         }
 
         /// <summary>
-        /// Start flying into a cargo slot. The item becomes a child of the slot so it
+        /// Picked from the lake: fly into a cargo slot. The item becomes a child of the slot so it
         /// moves with the kayak, and it can no longer be picked.
         /// </summary>
         public void FlyTo(Transform slot, System.Action<TrashItem> landed)
         {
             if (!CanBePicked) return;
 
-            CurrentState = State.Flying;
             floatingItems.Remove(this);
             SetFocused(false);
             SetCollidersEnabled(false);
+            if (minimapIcon != null) minimapIcon.SetActive(false);
+            StartFlight(slot, settings.storedScale, State.Stored, landed);
+        }
 
-            flightTarget = slot;
-            onLanded = landed;
+        /// <summary>
+        /// Sorting dock: move a collected item to a target (table, bin) and enter arriveState.
+        /// scaleFactor is relative to the item's floating size.
+        /// </summary>
+        public void MoveTo(Transform target, float scaleFactor, State arriveState, System.Action<TrashItem> arrived = null)
+        {
+            if (CurrentState == State.Floating) return; // use FlyTo for lake items
+            StartFlight(target, scaleFactor, arriveState, arrived);
+        }
+
+        /// <summary>Put the item in a hand: it follows the hand exactly.</summary>
+        public void Hold(Transform hand)
+        {
+            if (CurrentState != State.Presented) return;
+            transform.SetParent(hand, worldPositionStays: false);
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
+            CurrentState = State.Held;
+        }
+
+        void StartFlight(Transform target, float scaleFactor, State arriveState, System.Action<TrashItem> arrived)
+        {
+            CurrentState = State.Flying;
+            flightTarget = target;
+            flightArriveState = arriveState;
+            onLanded = arrived;
             flightTime = 0f;
             flightStartScale = transform.localScale;
-            flightEndScale = flightStartScale * settings.storedScale;
+            flightEndScale = baseScale * scaleFactor;
 
-            transform.SetParent(slot, worldPositionStays: true);
+            transform.SetParent(target, worldPositionStays: true);
             flightStartLocal = transform.localPosition;
             flightStartLocalRotation = transform.localRotation;
         }
@@ -169,7 +204,7 @@ namespace CleanWaters.Trash
 
         void Land()
         {
-            CurrentState = State.Stored;
+            CurrentState = flightArriveState;
             var callback = onLanded;
             onLanded = null;
             callback?.Invoke(this);

@@ -1,0 +1,44 @@
+using UnityEngine;
+
+namespace CleanWaters.Level
+{
+    /// <summary>
+    /// One level's numbers and line IDs (GDD "How every level runs" + the level pages).
+    /// The trash itself is placed in the level scene by P; the level counts what it finds.
+    /// </summary>
+    [CreateAssetMenu(fileName = "Level_", menuName = "Clean Waters/Level Data")]
+    public class LevelData : ScriptableObject
+    {
+        [Tooltip("Stable ID for saves, e.g. LECCO.")]
+        public string id;
+        public string nameIt;
+        public string nameEn;
+        [Min(1)] public int day = 1;
+
+        [Header("Rank earned (IT / EN)")]
+        public string rankIt;
+        public string rankEn;
+
+        [Header("Timer")]
+        [Tooltip("Seconds. Lecco 300, Varenna 285, Como 270, Colico 255.")]
+        [Min(10f)] public float timeLimit = 300f;
+        [Tooltip("Small bonus for collecting everything before time runs out: coins per 30 s left.")]
+        [Min(0)] public int timeBonusCoinsPer30s = 2;
+
+        [Header("Sebastian (line IDs from Dialogue.csv)")]
+        public string[] startLines;
+        public string midLine;
+        public string oneMinuteLine;
+        public string[] treasureLines;
+        [Tooltip("Said after the Lario moment that follows the treasure.")]
+        public string larioLine;
+        public string[] successLines;
+        public string failHintLine;
+
+        [Header("Lario moment after the treasure (Phase 7 makes the full effect)")]
+        [Range(0f, 1f)] public float larioHapticStrength = 0.25f;
+        [Min(0f)] public float larioSeconds = 2f;
+
+        public string GetName(bool italian) => italian ? nameIt : nameEn;
+    }
+}
