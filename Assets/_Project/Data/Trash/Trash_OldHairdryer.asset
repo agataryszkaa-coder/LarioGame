@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e27b89b5954fd739a8951d57cf649682, type: 3}
+  m_Name: Trash_OldHairdryer
+  m_EditorClassIdentifier: Assembly-CSharp::CleanWaters.Trash.TrashType
+  id: OLD_HAIRDRYER
+  nameIt: Vecchio asciugacapelli
+  nameEn: Old hairdryer
+  bin: 3
+  cardLineId: CARD_OLD_HAIRDRYER
+  cardTextIt: "Anche rotto, \xE8 pieno di metalli e fili che si possono recuperare.
+    Va al centro di raccolta."
+  cardTextEn: Even broken, it's full of metal and wires that can be recovered. It
+    goes to the collection centre.
+  coins: 30
+  countsForSummary: 0
+  yearsForSummary: 0
+  yearsIsMinimum: 0
+  sinks: 0
+  prefab: {fileID: 7077679536032197002, guid: 1ed6b732efe5d3280881069261f0d52a, type: 3}

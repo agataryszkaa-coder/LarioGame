@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beb9e089a36d3a1b58b532af930d7c04, type: 3}
+  m_Name: KayakSettings
+  m_EditorClassIdentifier: Assembly-CSharp::CleanWaters.Kayak.KayakSettings
+  mass: 100
+  linearDamping: 0.35
+  angularDamping: 1.5
+  sidewaysGrip: 6
+  maxSpeed: 3
+  maxTurnSpeed: 30
+  forcePerBladeSpeed: 70
+  minBladeSpeed: 0.15
+  minPushForce: 30
+  maxPushForce: 260
+  bladeReachPastHand: 0.6
+  bladeSpeedSmoothing: 0.4
+  splashHapticAmplitude: 0.35
+  splashHapticDuration: 0.08
+  simpleMode: 0
+  simpleAcceleration: 1.2
+  simpleTurnAcceleration: 60
+  stickDeadZone: 0.15
+  vignetteTurnThreshold: 10
+  vignetteSpeedThreshold: 2.5

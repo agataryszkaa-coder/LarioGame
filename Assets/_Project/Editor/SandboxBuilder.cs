@@ -1,0 +1,717 @@
+using System.IO;
+using System.Linq;
+using CleanWaters.Core;
+using CleanWaters.Kayak;
+using CleanWaters.Trash;
+using CleanWaters.UI;
+using TMPro;
+using Unity.XR.CoreUtils;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Comfort;
+
+namespace CleanWaters.EditorTools
+{
+    /// <summary>
+    /// Builds the greybox content for Phases 0–2 from code, so it can be re-created at any time
+    /// and reviewed as text:
+    ///   - materials, KayakSettings and TrashSettings assets
+    ///   - the 8 TrashType assets from the GDD Trash catalogue, with placeholder prefabs
+    ///   - the Kayak prefab (boat + XR Origin + paddle + pickers + cargo + debug counter)
+    ///   - scenes Sandbox_Szymon (hello cube) and Sandbox_Kayak (lake + 10 trash items)
+    ///
+    /// Menu: Clean Waters → Setup → Build Sandbox Content.
+    /// Batch: -executeMethod CleanWaters.EditorTools.SandboxBuilder.BuildAll
+    ///
+    /// Settings and TrashType assets are only created when missing, so tuning is never lost.
+    /// Prefabs and scenes ARE overwritten: edit them by hand only after you stop using this builder.
+    /// </summary>
+    public static class SandboxBuilder
+    {
+        const string Root = "Assets/_Project";
+        const string DataDir = Root + "/Data";
+        const string TrashDataDir = DataDir + "/Trash";
+        const string MaterialsDir = Root + "/Materials";
+        const string PrefabsDir = Root + "/Prefabs";
+        const string TrashPrefabsDir = PrefabsDir + "/Trash";
+        const string ScenesDir = Root + "/Scenes";
+
+        const string XriSamples = "Assets/Samples/XR Interaction Toolkit/3.5.1";
+        const string XrOriginPrefabPath = XriSamples + "/Starter Assets/Prefabs/XR Origin (XR Rig).prefab";
+        const string VignettePrefabPath = XriSamples + "/Starter Assets/TunnelingVignette/TunnelingVignette.prefab";
+        const string InputActionsPath = XriSamples + "/Starter Assets/XRI Default Input Actions.inputactions";
+        const string SimulatorPrefabPath = XriSamples + "/XR Interaction Simulator/XR Interaction Simulator.prefab";
+
+        public const string TrashLayerName = "Trash";
+        const int TrashLayerIndex = 6;
+
+        [MenuItem("Clean Waters/Setup/Build Sandbox Content")]
+        public static void BuildAll()
+        {
+            EnsureFolders();
+            EnsureTrashLayer();
+
+            // 1. Assets that must exist before anything references them.
+            {
+                var mats = new Materials();
+                var trashSettings = LoadOrCreate<TrashSettings>(DataDir + "/TrashSettings.asset");
+                LoadOrCreate<KayakSettings>(DataDir + "/KayakSettings.asset");
+                BuildTrashTypes(mats, trashSettings);
+                AssetDatabase.SaveAssets();
+            }
+
+            BuildHelloCubeScene();
+
+            // 2. NewScene unloads assets that only C# variables point to, so everything is
+            //    (re)loaded from disk AFTER switching scene.
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            {
+                var mats = new Materials();
+                var kayakSettings = LoadOrCreate<KayakSettings>(DataDir + "/KayakSettings.asset");
+                var trashSettings = LoadOrCreate<TrashSettings>(DataDir + "/TrashSettings.asset");
+                var trashTypes = AssetDatabase.FindAssets("t:TrashType", new[] { TrashDataDir })
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<TrashType>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .ToArray();
+
+                // The kayak prefab is built inside the kayak scene, saved, then placed as an instance.
+                var kayakPrefab = BuildKayakPrefab(mats, kayakSettings, trashSettings);
+                BuildKayakScene(scene, mats, kayakPrefab, trashTypes);
+            }
+
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Kayak.unity", true),
+                new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Szymon.unity", true),
+            };
+
+            AssetDatabase.SaveAssets();
+            Debug.Log("[SandboxBuilder] Done.");
+        }
+
+        // ---------------------------------------------------------------- folders & layers
+
+        static void EnsureFolders()
+        {
+            foreach (var dir in new[] { DataDir, TrashDataDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, ScenesDir })
+            {
+                if (AssetDatabase.IsValidFolder(dir)) continue;
+                var parent = Path.GetDirectoryName(dir)!.Replace('\\', '/');
+                AssetDatabase.CreateFolder(parent, Path.GetFileName(dir));
+            }
+        }
+
+        static void EnsureTrashLayer()
+        {
+            var tagManager = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            var layers = tagManager.FindProperty("layers");
+            var slot = layers.GetArrayElementAtIndex(TrashLayerIndex);
+            if (slot.stringValue == TrashLayerName) return;
+            if (!string.IsNullOrEmpty(slot.stringValue))
+            {
+                Debug.LogError($"[SandboxBuilder] Layer {TrashLayerIndex} is already '{slot.stringValue}'.");
+                return;
+            }
+            slot.stringValue = TrashLayerName;
+            tagManager.ApplyModifiedProperties();
+        }
+
+        // ---------------------------------------------------------------- materials
+
+        class Materials
+        {
+            public readonly Material water, mountain, hull, bowMarker, seat, paddleShaft, paddleBlade, buoy, focus, aimLine, cube, ground;
+            public readonly Material plastic, bag, sunglasses, glass, jar, ceramic, phone, hairdryer;
+
+            public Materials()
+            {
+                water = Lit("Water", new Color(0.18f, 0.42f, 0.62f), smoothness: 0.8f);
+                mountain = Lit("Mountain", new Color(0.45f, 0.47f, 0.5f));
+                ground = Lit("Ground", new Color(0.35f, 0.4f, 0.32f));
+                hull = Lit("KayakHull", new Color(0.95f, 0.55f, 0.15f));
+                bowMarker = Lit("KayakBow", new Color(0.85f, 0.15f, 0.15f));
+                seat = Lit("KayakSeat", new Color(0.2f, 0.2f, 0.22f));
+                paddleShaft = Lit("PaddleShaft", new Color(0.15f, 0.15f, 0.15f));
+                paddleBlade = Lit("PaddleBlade", new Color(1f, 0.85f, 0.2f));
+                buoy = Lit("Buoy", new Color(1f, 0.4f, 0.1f));
+                cube = Lit("HelloCube", new Color(0.6f, 0.6f, 0.6f));
+                focus = Unlit("TrashFocus", new Color(1f, 0.95f, 0.2f));
+                aimLine = Line("AimLine");
+
+                plastic = Lit("Trash_PlasticBottle", new Color(0.55f, 0.8f, 0.95f), smoothness: 0.7f);
+                bag = Lit("Trash_PlasticBag", new Color(0.92f, 0.92f, 0.95f));
+                sunglasses = Lit("Trash_Sunglasses", new Color(0.08f, 0.08f, 0.1f), smoothness: 0.8f);
+                glass = Lit("Trash_GlassBottle", new Color(0.15f, 0.5f, 0.25f), smoothness: 0.9f);
+                jar = Lit("Trash_GlassJar", new Color(0.75f, 0.85f, 0.8f), smoothness: 0.9f);
+                ceramic = Lit("Trash_CeramicMug", new Color(0.95f, 0.93f, 0.85f));
+                phone = Lit("Trash_OldPhone", new Color(0.25f, 0.25f, 0.3f));
+                hairdryer = Lit("Trash_Hairdryer", new Color(0.85f, 0.35f, 0.55f));
+            }
+
+            static Material Lit(string name, Color color, float smoothness = 0.2f)
+            {
+                var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Lit");
+                m.SetColor("_BaseColor", color);
+                m.SetFloat("_Smoothness", smoothness);
+                return m;
+            }
+
+            static Material Unlit(string name, Color color)
+            {
+                var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Unlit");
+                m.SetColor("_BaseColor", color);
+                return m;
+            }
+
+            static Material Line(string name)
+            {
+                // Particles/Unlit uses vertex colours, so LineRenderer start/end colours work.
+                var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Particles/Unlit");
+                m.SetColor("_BaseColor", Color.white);
+                return m;
+            }
+
+            static Material LoadOrCreateMaterial(string name, string shaderName)
+            {
+                string path = $"{MaterialsDir}/{name}.mat";
+                var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (m == null)
+                {
+                    var shader = Shader.Find(shaderName);
+                    if (shader == null)
+                    {
+                        Debug.LogError($"[SandboxBuilder] Shader '{shaderName}' not found.");
+                        shader = Shader.Find("Standard");
+                    }
+                    m = new Material(shader);
+                    AssetDatabase.CreateAsset(m, path);
+                }
+                EditorUtility.SetDirty(m);
+                return m;
+            }
+        }
+
+        // ---------------------------------------------------------------- data
+
+        static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset != null) return asset;
+            if (File.Exists(path))
+                throw new System.InvalidOperationException(
+                    $"[SandboxBuilder] {path} exists but is not a {typeof(T).Name}. Let Unity finish compiling, then run again.");
+            asset = ScriptableObject.CreateInstance<T>();
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
+        }
+
+        struct TrashDef
+        {
+            public string id, file, nameIt, nameEn, cardIt, cardEn;
+            public BinType bin;
+            public int coins, years;
+            public bool counts, yearsIsMin, sinks;
+            public PrimitiveType shape;
+            public Vector3 scale;
+            public Material material;
+        }
+
+        /// <summary>The GDD Trash catalogue (texts, bins, coins, years).</summary>
+        static void BuildTrashTypes(Materials mats, TrashSettings trashSettings)
+        {
+            var defs = new[]
+            {
+                new TrashDef { id = "PLASTIC_BOTTLE", file = "PlasticBottle", nameIt = "Bottiglia di plastica", nameEn = "Plastic bottle",
+                    bin = BinType.Multileggero, coins = 10, years = 450, counts = true,
+                    cardIt = "Si rompe in microplastiche che possono entrare nella catena alimentare.",
+                    cardEn = "Breaks down into microplastics that can enter the food chain.",
+                    shape = PrimitiveType.Capsule, scale = new Vector3(0.09f, 0.13f, 0.09f), material = mats.plastic },
+                new TrashDef { id = "PLASTIC_BAG", file = "PlasticBag", nameIt = "Sacchetto di plastica", nameEn = "Plastic bag",
+                    bin = BinType.Multileggero, coins = 10, years = 20, counts = true,
+                    cardIt = "Pesci e uccelli lo scambiano per cibo.",
+                    cardEn = "Fish and birds mistake it for food.",
+                    shape = PrimitiveType.Sphere, scale = new Vector3(0.32f, 0.06f, 0.26f), material = mats.bag },
+                new TrashDef { id = "GLASS_BOTTLE", file = "GlassBottle", nameIt = "Bottiglia di vetro", nameEn = "Glass bottle",
+                    bin = BinType.Vetro, coins = 20, years = 1000, counts = true, yearsIsMin = true, sinks = true,
+                    cardIt = "Non si rovina quasi mai, ma si ricicla benissimo.",
+                    cardEn = "It almost never breaks down, but it recycles very well.",
+                    shape = PrimitiveType.Cylinder, scale = new Vector3(0.08f, 0.14f, 0.08f), material = mats.glass },
+                new TrashDef { id = "GLASS_JAR", file = "GlassJar", nameIt = "Barattolo di vetro", nameEn = "Glass jar",
+                    bin = BinType.Vetro, coins = 20, years = 1000, counts = true, yearsIsMin = true, sinks = true,
+                    cardIt = "Si ricicla all'infinito, ma solo senza coperchio.",
+                    cardEn = "It can be recycled forever, but only without its lid.",
+                    shape = PrimitiveType.Cylinder, scale = new Vector3(0.11f, 0.07f, 0.11f), material = mats.jar },
+                new TrashDef { id = "SUNGLASSES", file = "Sunglasses", nameIt = "Occhiali da sole", nameEn = "Sunglasses",
+                    bin = BinType.Indifferenziato, coins = 20, years = 450, counts = true,
+                    cardIt = "Plastica e lenti insieme: non si possono riciclare.",
+                    cardEn = "Plastic and lenses together: they can't be recycled.",
+                    shape = PrimitiveType.Cube, scale = new Vector3(0.16f, 0.03f, 0.06f), material = mats.sunglasses },
+                new TrashDef { id = "CERAMIC_MUG", file = "CeramicMug", nameIt = "Tazza di ceramica", nameEn = "Ceramic mug",
+                    bin = BinType.Indifferenziato, coins = 20, years = 1000, counts = true, yearsIsMin = true,
+                    cardIt = "Non va nel vetro! Rovina il vetro riciclato.",
+                    cardEn = "It doesn't go in glass! It spoils recycled glass.",
+                    shape = PrimitiveType.Cylinder, scale = new Vector3(0.1f, 0.06f, 0.1f), material = mats.ceramic },
+                new TrashDef { id = "OLD_PHONE", file = "OldPhone", nameIt = "Vecchio telefono con cuffie", nameEn = "Old phone with headphones",
+                    bin = BinType.RAEE, coins = 30, counts = false,
+                    cardIt = "Contiene metalli preziosi e sostanze nocive. Va portato al centro di raccolta.",
+                    cardEn = "It contains precious metals and harmful substances. It goes to the collection centre.",
+                    shape = PrimitiveType.Cube, scale = new Vector3(0.08f, 0.02f, 0.15f), material = mats.phone },
+                new TrashDef { id = "OLD_HAIRDRYER", file = "OldHairdryer", nameIt = "Vecchio asciugacapelli", nameEn = "Old hairdryer",
+                    bin = BinType.RAEE, coins = 30, counts = false,
+                    cardIt = "Anche rotto, è pieno di metalli e fili che si possono recuperare. Va al centro di raccolta.",
+                    cardEn = "Even broken, it's full of metal and wires that can be recovered. It goes to the collection centre.",
+                    shape = PrimitiveType.Capsule, scale = new Vector3(0.09f, 0.12f, 0.09f), material = mats.hairdryer },
+            };
+
+            for (int i = 0; i < defs.Length; i++)
+            {
+                var d = defs[i];
+                string assetPath = $"{TrashDataDir}/Trash_{d.file}.asset";
+                bool existed = AssetDatabase.LoadAssetAtPath<TrashType>(assetPath) != null;
+                var type = LoadOrCreate<TrashType>(assetPath);
+                if (!existed)
+                {
+                    type.id = d.id;
+                    type.nameIt = d.nameIt;
+                    type.nameEn = d.nameEn;
+                    type.bin = d.bin;
+                    type.cardLineId = "CARD_" + d.id;
+                    type.cardTextIt = d.cardIt;
+                    type.cardTextEn = d.cardEn;
+                    type.coins = d.coins;
+                    type.countsForSummary = d.counts;
+                    type.yearsForSummary = d.years;
+                    type.yearsIsMinimum = d.yearsIsMin;
+                    type.sinks = d.sinks;
+                }
+                type.prefab = BuildTrashPrefab(d, type, mats, trashSettings);
+                EditorUtility.SetDirty(type);
+            }
+        }
+
+        static GameObject BuildTrashPrefab(TrashDef d, TrashType type, Materials mats, TrashSettings trashSettings)
+        {
+            var root = new GameObject("Trash_" + d.file);
+
+            var model = GameObject.CreatePrimitive(d.shape);
+            model.name = "Model";
+            model.transform.SetParent(root.transform, false);
+            model.transform.localScale = d.scale;
+            // Lie bottles/cans on their side: they float flat.
+            if (d.shape == PrimitiveType.Capsule || (d.shape == PrimitiveType.Cylinder && d.scale.y > d.scale.x))
+                model.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            model.GetComponent<Renderer>().sharedMaterial = d.material;
+            Object.DestroyImmediate(model.GetComponent<Collider>());
+
+            // One generous trigger sphere for pointing: small items stay easy to hit.
+            var pickCollider = root.AddComponent<SphereCollider>();
+            pickCollider.isTrigger = true;
+            pickCollider.radius = 0.3f;
+
+            var item = root.AddComponent<TrashItem>();
+            SetField(item, "type", type);
+            SetField(item, "settings", trashSettings);
+            SetField(item, "focusMaterial", mats.focus);
+
+            SetLayerRecursive(root, TrashLayerIndex);
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{TrashPrefabsDir}/Trash_{d.file}.prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        // ---------------------------------------------------------------- Phase 0 scene
+
+        static void BuildHelloCubeScene()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            AddSun();
+            AddSimulatorSpawner();
+
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            floor.name = "Floor";
+            floor.transform.localScale = new Vector3(2f, 1f, 2f);
+            floor.GetComponent<Renderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialsDir + "/Ground.mat");
+
+            var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(XrOriginPrefabPath));
+            rig.transform.position = Vector3.zero;
+
+            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            cube.name = "Hello Cube";
+            cube.transform.position = new Vector3(0f, 1.3f, 2f);
+            cube.transform.localScale = Vector3.one * 0.4f;
+            cube.GetComponent<Renderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialsDir + "/HelloCube.mat");
+
+            EditorSceneManager.SaveScene(scene, ScenesDir + "/Sandbox_Szymon.unity");
+        }
+
+        // ---------------------------------------------------------------- Kayak prefab
+
+        static GameObject BuildKayakPrefab(Materials mats, KayakSettings kayakSettings, TrashSettings trashSettings)
+        {
+            var kayak = new GameObject("Kayak");
+            var body = kayak.AddComponent<Rigidbody>();
+            body.useGravity = false;
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            body.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            body.mass = kayakSettings.mass;
+            body.linearDamping = kayakSettings.linearDamping;
+            body.angularDamping = kayakSettings.angularDamping;
+
+            var hullCollider = kayak.AddComponent<BoxCollider>();
+            hullCollider.center = new Vector3(0f, 0.05f, 0f);
+            hullCollider.size = new Vector3(0.6f, 0.3f, 4f);
+
+            // --- visuals (E's model replaces these later)
+            var hull = Visual(PrimitiveType.Cube, "Hull", kayak.transform, new Vector3(0f, 0.05f, 0f), new Vector3(0.6f, 0.3f, 4f), mats.hull);
+            Visual(PrimitiveType.Cube, "Bow Marker", hull.transform.parent, new Vector3(0f, 0.22f, 1.75f), new Vector3(0.12f, 0.06f, 0.4f), mats.bowMarker);
+            Visual(PrimitiveType.Cube, "Seat", kayak.transform, new Vector3(0f, 0.22f, -0.1f), new Vector3(0.45f, 0.05f, 0.5f), mats.seat);
+
+            // --- player
+            var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(XrOriginPrefabPath));
+            rig.transform.SetParent(kayak.transform, false);
+            rig.transform.localPosition = new Vector3(0f, 0.25f, -0.1f);
+            ConfigureRigForKayak(rig);
+
+            Transform camera = rig.transform.Find("Camera Offset/Main Camera");
+            Transform leftController = rig.transform.Find("Camera Offset/Left Controller");
+            Transform rightController = rig.transform.Find("Camera Offset/Right Controller");
+
+            // --- movement
+            var mover = kayak.AddComponent<KayakMover>();
+            SetField(mover, "settings", kayakSettings);
+
+            var simple = kayak.AddComponent<KayakSimpleInput>();
+            SetField(simple, "kayak", mover);
+            SetAction(simple, "moveStick", "XRI Left Locomotion/Move");
+
+            var keyboard = kayak.AddComponent<KayakKeyboardDebug>();
+            SetField(keyboard, "kayak", mover);
+
+            // --- paddle
+            var paddle = BuildPaddle(kayak.transform, mats, out var shaft, out var leftBlade, out var rightBlade);
+            var rest = new GameObject("Paddle Rest").transform;
+            rest.SetParent(kayak.transform, false);
+            rest.localPosition = new Vector3(0f, 0.24f, 0.55f);
+
+            var paddleController = paddle.AddComponent<PaddleController>();
+            SetField(paddleController, "kayak", mover);
+            SetField(paddleController, "leftHand", leftController);
+            SetField(paddleController, "rightHand", rightController);
+            SetAction(paddleController, "leftGrip", "XRI Left Interaction/Select Value");
+            SetAction(paddleController, "rightGrip", "XRI Right Interaction/Select Value");
+            SetField(paddleController, "paddleRoot", paddle.transform);
+            SetField(paddleController, "shaft", shaft);
+            SetField(paddleController, "leftBlade", leftBlade);
+            SetField(paddleController, "rightBlade", rightBlade);
+            SetField(paddleController, "restPose", rest);
+
+            // --- comfort vignette (child of the head camera)
+            var vignettePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(VignettePrefabPath);
+            var vignetteGo = (GameObject)PrefabUtility.InstantiatePrefab(vignettePrefab, camera);
+            var vignetteController = vignetteGo.GetComponent<TunnelingVignetteController>();
+            var comfort = kayak.AddComponent<KayakComfortVignette>();
+            SetField(comfort, "kayak", mover);
+            SetField(comfort, "vignette", vignetteController);
+
+            // --- trash: cargo, autofocus, pickers
+            var cargo = kayak.AddComponent<KayakCargo>();
+            SetArray(cargo, "slots", BuildCargoSlots(kayak.transform));
+
+            var focus = kayak.AddComponent<TrashAutofocus>();
+            SetField(focus, "settings", trashSettings);
+            SetField(focus, "center", kayak.transform);
+
+            BuildPicker(kayak.transform, "Picker Left", Hand.Left, leftController, "XRI Left Interaction", cargo, trashSettings, mats);
+            BuildPicker(kayak.transform, "Picker Right", Hand.Right, rightController, "XRI Right Interaction", cargo, trashSettings, mats);
+
+            // --- debug counter on the deck
+            BuildDebugCounter(kayak.transform);
+
+            var prefab = PrefabUtility.SaveAsPrefabAsset(kayak, PrefabsDir + "/Kayak.prefab");
+            Object.DestroyImmediate(kayak);
+            return prefab;
+        }
+
+        static void ConfigureRigForKayak(GameObject rig)
+        {
+            var origin = rig.GetComponent<XROrigin>();
+            origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Device; // seated play
+            origin.CameraYOffset = 0.7f;                                            // eyes ~0.7 m above the seat
+
+            // The boat moves the player. Starter-rig locomotion (stick move, snap turn,
+            // teleport, gravity) would move the player inside the boat, so it is switched off.
+            var locomotion = rig.transform.Find("Locomotion");
+            if (locomotion != null) locomotion.gameObject.SetActive(false);
+
+            // The character capsule would become part of the kayak's collider.
+            var capsule = rig.GetComponent<CharacterController>();
+            if (capsule != null) capsule.enabled = false;
+
+            // Our own aim lines replace the XRI rays for now (Phase 4 turns them back on for menus).
+            foreach (var path in new[]
+                     {
+                         "Camera Offset/Left Controller/Near-Far Interactor",
+                         "Camera Offset/Left Controller/Teleport Interactor",
+                         "Camera Offset/Right Controller/Near-Far Interactor",
+                         "Camera Offset/Right Controller/Teleport Interactor",
+                     })
+            {
+                var t = rig.transform.Find(path);
+                if (t != null) t.gameObject.SetActive(false);
+                else Debug.LogWarning($"[SandboxBuilder] Rig child not found: {path}");
+            }
+        }
+
+        static GameObject BuildPaddle(Transform kayak, Materials mats, out Transform shaft, out PaddleBlade leftBlade, out PaddleBlade rightBlade)
+        {
+            var paddle = new GameObject("Paddle");
+            paddle.transform.SetParent(kayak, false);
+
+            // Shaft: an empty, 1 m along local X, stretched by PaddleController.
+            shaft = new GameObject("Shaft").transform;
+            shaft.SetParent(paddle.transform, false);
+            var shaftMesh = Visual(PrimitiveType.Cylinder, "Shaft Mesh", shaft, Vector3.zero, new Vector3(0.035f, 0.5f, 0.035f), mats.paddleShaft);
+            shaftMesh.transform.localRotation = Quaternion.Euler(0f, 0f, 90f); // cylinder Y axis → X
+
+            leftBlade = BuildBlade(paddle.transform, "Blade Left", Hand.Left, -1f, mats);
+            rightBlade = BuildBlade(paddle.transform, "Blade Right", Hand.Right, 1f, mats);
+            return paddle;
+        }
+
+        static PaddleBlade BuildBlade(Transform paddle, string name, Hand hand, float side, Materials mats)
+        {
+            var blade = new GameObject(name);
+            blade.transform.SetParent(paddle, false);
+            blade.transform.localPosition = new Vector3(side * 1.1f, 0f, 0f);
+
+            // Flat plate: long along X, wide along Y, thin along Z (its face pushes the water).
+            Visual(PrimitiveType.Cube, "Blade Mesh", blade.transform, new Vector3(side * 0.05f, 0f, 0f), new Vector3(0.42f, 0.17f, 0.012f), mats.paddleBlade);
+
+            var tip = new GameObject("Tip").transform;
+            tip.SetParent(blade.transform, false);
+            tip.localPosition = new Vector3(side * 0.26f, 0f, 0f);
+
+            var splash = blade.AddComponent<AudioSource>();
+            splash.playOnAwake = false;
+            splash.spatialBlend = 1f;
+
+            var component = blade.AddComponent<PaddleBlade>();
+            SetField(component, "tip", tip);
+            SetEnum(component, "hand", (int)hand);
+            SetField(component, "splashSound", splash);
+            return component;
+        }
+
+        static Transform[] BuildCargoSlots(Transform kayak)
+        {
+            var parent = new GameObject("Cargo Slots").transform;
+            parent.SetParent(kayak, false);
+            parent.localPosition = new Vector3(0f, 0.25f, -0.65f);
+
+            // 2 columns × 8 rows behind the seat: room for Colico's 16 items.
+            var slots = new Transform[16];
+            for (int i = 0; i < slots.Length; i++)
+            {
+                int row = i / 2, col = i % 2;
+                var slot = new GameObject($"Slot {i + 1:00}").transform;
+                slot.SetParent(parent, false);
+                slot.localPosition = new Vector3(col == 0 ? -0.13f : 0.13f, 0f, -row * 0.16f);
+                slots[i] = slot;
+            }
+            return slots;
+        }
+
+        static void BuildPicker(Transform kayak, string name, Hand hand, Transform controller, string interactionMap,
+            KayakCargo cargo, TrashSettings trashSettings, Materials mats)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(kayak, false);
+
+            var line = go.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.positionCount = 2;
+            line.sharedMaterial = mats.aimLine;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            line.numCapVertices = 2;
+            line.enabled = false;
+
+            var picker = go.AddComponent<TrashPicker>();
+            SetEnum(picker, "hand", (int)hand);
+            SetField(picker, "settings", trashSettings);
+            SetField(picker, "cargo", cargo);
+            SetField(picker, "rayOrigin", controller);
+            SetAction(picker, "grip", interactionMap + "/Select Value");
+            SetAction(picker, "trigger", interactionMap + "/Activate");
+            SetField(picker, "line", line);
+            var so = new SerializedObject(picker);
+            so.FindProperty("trashLayers").intValue = 1 << TrashLayerIndex;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void BuildDebugCounter(Transform kayak)
+        {
+            var go = new GameObject("Debug Counter");
+            go.transform.SetParent(kayak, false);
+            go.transform.localPosition = new Vector3(0f, 0.4f, 0.9f);
+            go.transform.localRotation = Quaternion.Euler(25f, 0f, 0f);
+
+            var text = go.AddComponent<TextMeshPro>();
+            text.text = "0 / 0";
+            text.fontSize = 1.2f;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = Color.white;
+            text.outlineWidth = 0.2f;
+            text.outlineColor = Color.black;
+            text.rectTransform.sizeDelta = new Vector2(0.8f, 0.3f);
+
+            var counter = go.AddComponent<TrashCounterDebug>();
+            SetField(counter, "label", text);
+        }
+
+        // ---------------------------------------------------------------- Kayak scene
+
+        static void BuildKayakScene(Scene scene, Materials mats, GameObject kayakPrefab, TrashType[] types)
+        {
+            AddSun();
+            AddSimulatorSpawner();
+
+            var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            water.name = "Water";
+            water.layer = LayerMask.NameToLayer("Water");
+            water.transform.position = new Vector3(0f, Lake.WaterHeight, 0f);
+            water.transform.localScale = new Vector3(20f, 1f, 20f); // 200 × 200 m
+            water.GetComponent<Renderer>().sharedMaterial = mats.water;
+            Object.DestroyImmediate(water.GetComponent<Collider>());
+
+            // "Mountains" far away so you can see that you move.
+            var mountains = new GameObject("Mountains").transform;
+            var rng = new System.Random(7);
+            for (int i = 0; i < 14; i++)
+            {
+                float angle = i / 14f * Mathf.PI * 2f;
+                float dist = 85f + (float)rng.NextDouble() * 15f;
+                float h = 20f + (float)rng.NextDouble() * 35f;
+                float w = 18f + (float)rng.NextDouble() * 20f;
+                var m = Visual(PrimitiveType.Cube, $"Mountain {i + 1}", mountains,
+                    new Vector3(Mathf.Sin(angle) * dist, h * 0.5f - 2f, Mathf.Cos(angle) * dist), new Vector3(w, h, w), mats.mountain);
+                m.transform.rotation = Quaternion.Euler(0f, angle * Mathf.Rad2Deg + 45f, 0f);
+            }
+
+            // Phase 1 check: "paddle to a cube 30 m away and back".
+            Visual(PrimitiveType.Cylinder, "Buoy 30m", null, new Vector3(0f, 0.3f, 30f), new Vector3(0.8f, 0.6f, 0.8f), mats.buoy);
+
+            var kayak = (GameObject)PrefabUtility.InstantiatePrefab(kayakPrefab, scene);
+            kayak.transform.position = Vector3.zero;
+
+            // Phase 2 check: Lecco's 10 items (4 bottles, 4 bags, 2 sunglasses) in 3 clusters.
+            TrashType Find(string id) => types.First(t => t.id == id);
+            var bottle = Find("PLASTIC_BOTTLE");
+            var bag = Find("PLASTIC_BAG");
+            var glasses = Find("SUNGLASSES");
+            var trash = new GameObject("Trash").transform;
+            PlaceCluster(trash, new Vector3(-4f, 0f, 9f), bottle, bag, bottle);
+            PlaceCluster(trash, new Vector3(6f, 0f, 14f), bag, glasses, bottle, bag);
+            PlaceCluster(trash, new Vector3(-2f, 0f, 22f), bottle, bag, glasses);
+
+            EditorSceneManager.SaveScene(scene, ScenesDir + "/Sandbox_Kayak.unity");
+        }
+
+        static void PlaceCluster(Transform parent, Vector3 center, params TrashType[] items)
+        {
+            for (int i = 0; i < items.Length; i++)
+            {
+                float a = i / (float)items.Length * Mathf.PI * 2f;
+                var pos = center + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 1.2f;
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(items[i].prefab, parent);
+                go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, a * 97f % 360f, 0f));
+            }
+        }
+
+        // ---------------------------------------------------------------- shared helpers
+
+        static void AddSun()
+        {
+            var sun = new GameObject("Sun");
+            var light = sun.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.2f;
+            light.shadows = LightShadows.Soft;
+            sun.transform.rotation = Quaternion.Euler(45f, -30f, 0f);
+        }
+
+        static void AddSimulatorSpawner()
+        {
+            var go = new GameObject("XR Simulator (auto, no headset only)");
+            var spawner = go.AddComponent<XRSimulatorAutoSpawn>();
+            SetField(spawner, "simulatorPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(SimulatorPrefabPath));
+        }
+
+        static GameObject Visual(PrimitiveType type, string name, Transform parent, Vector3 localPos, Vector3 scale, Material mat)
+        {
+            var go = GameObject.CreatePrimitive(type);
+            go.name = name;
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPos;
+            go.transform.localScale = scale;
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            return go;
+        }
+
+        static void SetLayerRecursive(GameObject go, int layer)
+        {
+            go.layer = layer;
+            foreach (Transform child in go.transform)
+                SetLayerRecursive(child.gameObject, layer);
+        }
+
+        static void SetField(Object target, string field, Object value)
+        {
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(field);
+            if (prop == null) { Debug.LogError($"[SandboxBuilder] {target.GetType().Name}.{field} not found."); return; }
+            if (value == null) Debug.LogError($"[SandboxBuilder] {target.GetType().Name}.{field} is being set to null.");
+            prop.objectReferenceValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void SetEnum(Object target, string field, int value)
+        {
+            var so = new SerializedObject(target);
+            so.FindProperty(field).enumValueIndex = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void SetArray(Object target, string field, Object[] values)
+        {
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(field);
+            prop.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++)
+                prop.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Point an InputActionProperty field at an action in the XRI Default Input Actions asset.</summary>
+        static void SetAction(Object target, string field, string actionPath)
+        {
+            var reference = AssetDatabase.LoadAllAssetsAtPath(InputActionsPath)
+                .OfType<InputActionReference>()
+                .FirstOrDefault(r => r.action != null && $"{r.action.actionMap.name}/{r.action.name}" == actionPath);
+            if (reference == null)
+            {
+                Debug.LogError($"[SandboxBuilder] Input action '{actionPath}' not found.");
+                return;
+            }
+
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(field);
+            prop.FindPropertyRelative("m_UseReference").boolValue = true;
+            prop.FindPropertyRelative("m_Reference").objectReferenceValue = reference;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

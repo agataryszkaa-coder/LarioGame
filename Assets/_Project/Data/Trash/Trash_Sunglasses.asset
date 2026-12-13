@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e27b89b5954fd739a8951d57cf649682, type: 3}
+  m_Name: Trash_Sunglasses
+  m_EditorClassIdentifier: Assembly-CSharp::CleanWaters.Trash.TrashType
+  id: SUNGLASSES
+  nameIt: Occhiali da sole
+  nameEn: Sunglasses
+  bin: 2
+  cardLineId: CARD_SUNGLASSES
+  cardTextIt: 'Plastica e lenti insieme: non si possono riciclare.'
+  cardTextEn: 'Plastic and lenses together: they can''t be recycled.'
+  coins: 20
+  countsForSummary: 1
+  yearsForSummary: 450
+  yearsIsMinimum: 0
+  sinks: 0
+  prefab: {fileID: 3576665528215124774, guid: 283adae7598441554ac5f13a3f6882f4, type: 3}
