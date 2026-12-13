@@ -185,3 +185,7 @@ UI_SET_EFFECTS,UI,"Effetti","Effects",Settings: volume
 UI_SET_LANGUAGE,UI,"Lingua","Language",Settings
 UI_ON,UI,"Sì","On",Settings switch
 UI_OFF,UI,"No","Off",Settings switch
+UI_CUE_WIND,UI,"Vento","Wind",Sound flash (hearing): the Lario's wind
+UI_CUE_GULL,UI,"Gabbiano","Seagull",Sound flash (hearing): Sebastian's cry
+UI_CUE_FERRY,UI,"Traghetto","Ferry",Sound flash (hearing): the ferry's horn
+UI_CUE_SPARKLE,UI,"Scintillio","Sparkle",Sound flash (hearing): the treasure reaches the surface

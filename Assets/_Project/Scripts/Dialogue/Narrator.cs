@@ -25,6 +25,15 @@ namespace CleanWaters.Dialogue
         [Tooltip("Repeat the last instruction. Default: B, Y, and F6 on the keyboard for desk tests.")]
         [SerializeField] InputAction repeatButton = new InputAction("Repeat", InputActionType.Button);
 
+        [Tooltip("Simple mode only (GDD controls: \"press any face button\"): A and X repeat too.")]
+        [SerializeField] InputAction simpleRepeatButton = new InputAction("Repeat (simple mode)", InputActionType.Button);
+
+        static readonly string[] DefaultSimpleRepeatBindings =
+        {
+            "<XRController>{LeftHand}/primaryButton",  // X
+            "<XRController>{RightHand}/primaryButton", // A
+        };
+
         static readonly string[] DefaultRepeatBindings =
         {
             "<XRController>{LeftHand}/secondaryButton",  // Y
@@ -73,6 +82,9 @@ namespace CleanWaters.Dialogue
             if (repeatButton.bindings.Count == 0)
                 foreach (var path in DefaultRepeatBindings)
                     repeatButton.AddBinding(path);
+            if (simpleRepeatButton.bindings.Count == 0)
+                foreach (var path in DefaultSimpleRepeatBindings)
+                    simpleRepeatButton.AddBinding(path);
         }
 
         void OnEnable()
@@ -81,6 +93,7 @@ namespace CleanWaters.Dialogue
                 Debug.LogWarning("[Narrator] More than one Narrator in the scene.", this);
             Instance = this;
             repeatButton.Enable();
+            simpleRepeatButton.Enable();
             PlayerActivity.Reported += OnPlayerActivity;
             lastActivityOrLineEnd = Time.time;
         }
@@ -89,6 +102,7 @@ namespace CleanWaters.Dialogue
         {
             if (Instance == this) Instance = null;
             repeatButton.Disable();
+            simpleRepeatButton.Disable();
             PlayerActivity.Reported -= OnPlayerActivity;
         }
 
@@ -146,7 +160,9 @@ namespace CleanWaters.Dialogue
 
         void Update()
         {
-            if (repeatButton.WasPressedThisFrame())
+            bool repeat = repeatButton.WasPressedThisFrame()
+                          || (GameSettings.SimpleMode && simpleRepeatButton.WasPressedThisFrame());
+            if (repeat && !GamePause.IsPaused) // paused: the settings screen is open
                 RepeatInstruction();
 
             float now = Time.time;

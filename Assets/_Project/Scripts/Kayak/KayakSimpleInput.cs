@@ -61,7 +61,7 @@ namespace CleanWaters.Kayak
         {
             heldFor = TriggerHeld() ? heldFor + Time.unscaledDeltaTime : 0f;
 
-            if (GameSettings.AutoPaddle && heldFor >= holdSeconds && !kayak.IsFrozen && TryAutoDrive(out var auto))
+            if (GameSettings.AutoPaddle && heldFor >= holdSeconds && !kayak.IsFrozen && !GamePause.IsPaused && TryAutoDrive(out var auto))
             {
                 kayak.SetSimpleDrive(auto);
                 PlayerActivity.Report();

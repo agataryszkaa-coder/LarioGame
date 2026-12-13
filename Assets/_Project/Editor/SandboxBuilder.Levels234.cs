@@ -122,6 +122,10 @@ namespace CleanWaters.EditorTools
             SetField(component, "start", start);
             SetField(component, "end", end);
             SetField(component, "kayak", kayak);
+            var horn = SoundSlot(ferry.transform, "Horn (D)", true);
+            horn.minDistance = 15f;
+            horn.maxDistance = 250f;
+            SetField(component, "horn", horn);
         }
 
         // ================================================================ Level 3: Como

@@ -54,7 +54,7 @@ namespace CleanWaters.Kayak
         [Min(0f)] public float splashHapticDuration = 0.08f;
 
         [Header("Simple mode (thumbstick)")]
-        [Tooltip("Temporary checkbox until the settings menu exists (Phase 10).")]
+        [Tooltip("Desk/test override: forces simple mode on. Players switch it in the Settings screen (saved).")]
         public bool simpleMode;
 
         [Tooltip("How quickly the boat reaches the stick's target speed, m/s².")]
@@ -65,12 +65,5 @@ namespace CleanWaters.Kayak
 
         [Tooltip("Stick values smaller than this are treated as zero.")]
         [Range(0f, 0.5f)] public float stickDeadZone = 0.15f;
-
-        [Header("Comfort vignette")]
-        [Tooltip("Vignette starts when turning faster than this, deg/s.")]
-        [Min(0f)] public float vignetteTurnThreshold = 10f;
-
-        [Tooltip("Vignette starts when moving faster than this, m/s. Set high to only react to turning.")]
-        [Min(0f)] public float vignetteSpeedThreshold = 2.5f;
     }
 }

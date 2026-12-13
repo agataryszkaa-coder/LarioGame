@@ -532,6 +532,17 @@ block Phases 0–3.
   effect on the water (the `sparkle` slot on FeastFinale is empty), a quieter voice for Sebastian at night (that is in the recording).
 - Credits show placeholder names: the team must fill `UI_CREDITS`.
 
+**Decided by A in Phase 10 (change if the team disagrees):**
+- Q4: auto-paddle uses the trigger too: **hold** it (0.3 s) to glide, a short **click** still picks trash.
+- Q5: there is no stick turning at all (the starter rig's locomotion is off), so the view only turns with the head
+  or with the kayak, smoothly, with the comfort vignette. That covers "snap turn only".
+- Pause = the settings screen (Menu button or the gear under the mini-map). Settings take effect at once and are saved.
+- One comfort vignette, our own (`ComfortVignette`), which the setting can switch off; the XRI tunneling vignette is removed.
+- Hearing: important sounds flash a word above the deck (Wind, Seagull, Ferry, Sparkle). Always on, no setting.
+- **Still to do on the Windows PC / with the team** (cannot be done on Linux):
+  Profiler speed check on the Quest (dev build, read the `[Perf]` log lines), D's audio clips into the `(D)` AudioSources
+  and `Level_*.asset → music`, playtest with the target group and tune timer + coin numbers in the data assets.
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

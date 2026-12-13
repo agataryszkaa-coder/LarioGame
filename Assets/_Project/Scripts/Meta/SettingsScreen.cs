@@ -176,6 +176,7 @@ namespace CleanWaters.Meta
             timeScaleBefore = Time.timeScale > 0f ? Time.timeScale : 1f;
             Time.timeScale = 0f;      // the timer, Sebastian and the lake wait
             AudioListener.pause = true;
+            GamePause.Set(true);      // picking trash, skipping and the repeat button wait too
             Opened?.Invoke();
         }
 
@@ -188,6 +189,7 @@ namespace CleanWaters.Meta
             kayak.SetFrozen(kayakWasFrozen);
             Time.timeScale = timeScaleBefore;
             AudioListener.pause = false;
+            GamePause.Set(false);
             Closed?.Invoke();
         }
 

@@ -30,5 +30,3 @@ MonoBehaviour:
   simpleAcceleration: 1.2
   simpleTurnAcceleration: 60
   stickDeadZone: 0.15
-  vignetteTurnThreshold: 10
-  vignetteSpeedThreshold: 2.5

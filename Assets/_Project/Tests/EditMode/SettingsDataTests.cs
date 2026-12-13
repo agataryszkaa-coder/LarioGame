@@ -63,6 +63,47 @@ namespace CleanWaters.Tests
         }
 
         [Test]
+        public void GamePause_AnnouncesChangesOnce()
+        {
+            int changes = 0;
+            void Count(bool _) => changes++;
+            GamePause.Changed += Count;
+            try
+            {
+                GamePause.Set(true);
+                GamePause.Set(true);
+                Assert.IsTrue(GamePause.IsPaused);
+                GamePause.Set(false);
+                Assert.IsFalse(GamePause.IsPaused);
+                Assert.AreEqual(2, changes);
+            }
+            finally
+            {
+                GamePause.Changed -= Count;
+                GamePause.Set(false);
+            }
+        }
+
+        [Test]
+        public void SoundCues_IgnoreEmptyCaptions()
+        {
+            string last = null;
+            void Seen(string id) => last = id;
+            SoundCues.Raised += Seen;
+            try
+            {
+                SoundCues.Raise("");
+                Assert.IsNull(last);
+                SoundCues.Raise(SoundCues.Gull);
+                Assert.AreEqual(SoundCues.Gull, last);
+            }
+            finally
+            {
+                SoundCues.Raised -= Seen;
+            }
+        }
+
+        [Test]
         public void SoundMix_KeepsTheInspectorVolume_AsTheMaximum()
         {
             var go = new GameObject("Sound");

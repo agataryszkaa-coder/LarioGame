@@ -58,6 +58,7 @@ namespace CleanWaters.Core
         {
             IsPlaying = true;
             PlayCount++;
+            SoundCues.Raise(SoundCues.Wind); // the wind is the Lario's only voice: show it too (hearing)
             seconds = Mathf.Max(0.2f, seconds);
             if (wind != null && wind.clip != null)
             {

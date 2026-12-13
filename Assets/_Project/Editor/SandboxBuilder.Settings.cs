@@ -46,6 +46,53 @@ namespace CleanWaters.EditorTools
             Place((RectTransform)open.GetComponentInChildren<TextMeshProUGUI>().transform, new Vector2(0f, -40f), new Vector2(250f, 70f));
 
             BuildSettingsScreen(kayak, mover, open, lakeMap, characters, ui.recap);
+            BuildKayakSounds(kayak);
+            BuildSoundFlash(kayak);
+        }
+
+        /// <summary>An empty AudioSource child for D's clip (a missing clip is silent, nothing breaks).</summary>
+        static AudioSource SoundSlot(Transform parent, string name, bool spatial, bool loop = false, float volume = 1f)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = loop;
+            source.volume = volume;
+            source.spatialBlend = spatial ? 1f : 0f;
+            return source;
+        }
+
+        /// <summary>Pickup and coin sounds + the water-lapping ambience (GDD "Audio").</summary>
+        static void BuildKayakSounds(Transform kayak)
+        {
+            var root = new GameObject("Sounds");
+            root.transform.SetParent(kayak, false);
+            var sounds = root.AddComponent<KayakSounds>();
+            SetArray(sounds, "pointers", kayak.GetComponentsInChildren<HandPointer>(true));
+            SetField(sounds, "pickup", SoundSlot(root.transform, "Pickup (D)", false));
+            SetField(sounds, "coin", SoundSlot(root.transform, "Coin (D)", false));
+            SetField(sounds, "water", SoundSlot(root.transform, "Water Lapping (D)", false, loop: true, volume: 0.4f));
+        }
+
+        /// <summary>Hearing: a small tag above the deck HUD that flashes "Wind", "Ferry"... with important sounds.</summary>
+        static void BuildSoundFlash(Transform kayak)
+        {
+            var canvas = UiCanvas(kayak, "Sound Flash", new Vector2(460f, 100f), new Vector3(0f, 0.58f, 0.78f), new Vector3(30f, 0f, 0f));
+            var tag = UiPanel(canvas, "Tag", Vector2.zero, new Vector2(460f, 100f), new Color(0.05f, 0.08f, 0.12f, 0.85f));
+            var group = tag.gameObject.AddComponent<CanvasGroup>();
+            group.interactable = false;
+            group.blocksRaycasts = false;
+            // A "sound waves" icon for D: three bars.
+            for (int i = 0; i < 3; i++)
+                UiIcon(tag, $"Icon (D) Wave {i + 1}", new Vector2(-185f + i * 22f, 0f), new Vector2(12f, 30f + i * 18f), new Color(1f, 0.85f, 0.25f));
+            var caption = UiText(tag, "Caption", new Vector2(40f, 0f), new Vector2(340f, 90f), 50f, SoundCues.Wind);
+            caption.fontStyle = FontStyles.Bold;
+            AddLocalized(caption, SoundCues.Wind);
+
+            var flash = canvas.gameObject.AddComponent<SoundFlash>();
+            SetField(flash, "group", group);
+            SetField(flash, "caption", caption.GetComponent<LocalizedText>());
         }
 
         static void BuildSettingsScreen(Transform kayak, KayakMover mover, WorldButton openButton, LakeMap lakeMap,

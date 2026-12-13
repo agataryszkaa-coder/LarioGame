@@ -128,6 +128,65 @@ namespace CleanWaters.Tests
             Assert.AreEqual(1f, Time.timeScale, "unpaused");
             Assert.IsFalse(kayak.IsFrozen, "the kayak is free again");
             Assert.IsFalse(AudioListener.pause);
+            Assert.IsFalse(GamePause.IsPaused);
+        }
+
+        [UnityTest]
+        public IEnumerator Pause_BlocksTheRepeatButtonAndTrash_ButNotTheMenu()
+        {
+            yield return Load("Sandbox_Kayak");
+            settings.Open();
+            Assert.IsTrue(GamePause.IsPaused, "the settings screen pauses the game");
+            var pointer = Object.FindObjectsByType<HandPointer>(FindObjectsSortMode.None).First();
+            yield return null;
+            Assert.IsNull(pointer.TrashTarget, "no trash can be picked while paused");
+            settings.SubtitleButtons[2].Click();
+            Assert.AreEqual(2, GameSettings.SubtitleSize, "menu buttons still work");
+            settings.Close();
+            Assert.IsFalse(GamePause.IsPaused);
+        }
+
+        [UnityTest]
+        public IEnumerator OnlyOneComfortVignette_TheOneTheSettingSwitches()
+        {
+            yield return Load("Sandbox_Kayak");
+            Assert.AreEqual(1, Object.FindObjectsByType<ComfortVignette>(FindObjectsSortMode.None).Length);
+            Assert.IsFalse(Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
+                    .Any(m => m.GetType().Name == "TunnelingVignetteController"),
+                "the old XRI vignette would ignore the setting");
+        }
+
+        [UnityTest]
+        public IEnumerator SoundFlash_ShowsImportantSounds_ThenFades()
+        {
+            yield return Load("Sandbox_Kayak");
+            var flash = Object.FindFirstObjectByType<SoundFlash>(FindObjectsInactive.Include);
+            Assert.NotNull(flash, "Sound Flash on the kayak");
+            Assert.IsFalse(flash.IsShowing);
+
+            var lario = kayak.GetComponent<LarioEffect>();
+            kayak.StartCoroutine(lario.Play(0.1f, 0.3f));
+            yield return null;
+            yield return null;
+            Assert.IsTrue(flash.IsShowing, "the Lario's wind flashes");
+            Assert.AreEqual(SoundCues.Wind, flash.CurrentCue);
+
+            SoundCues.Raise(SoundCues.Ferry);
+            Assert.AreEqual(SoundCues.Ferry, flash.CurrentCue);
+            yield return Until(() => !flash.IsShowing, "the flash fades out");
+        }
+
+        [UnityTest]
+        public IEnumerator KayakSounds_CoinSoundOnlyWhenEarning()
+        {
+            yield return Load("Sandbox_Kayak");
+            var sounds = Object.FindFirstObjectByType<KayakSounds>();
+            Assert.NotNull(sounds);
+            int before = sounds.CoinsPlayed;
+            GameSession.AddCoins(20);
+            Assert.AreEqual(before + 1, sounds.CoinsPlayed);
+            GameSession.AddCoins(-10);
+            Assert.AreEqual(before + 1, sounds.CoinsPlayed, "spending is silent");
         }
 
         [UnityTest]
@@ -214,13 +273,13 @@ namespace CleanWaters.Tests
             var music = Object.FindFirstObjectByType<MusicPlayer>();
             Assert.NotNull(music);
             Narrator.Instance.StopAll(); // whatever the scene says at start
-            yield return Until(() => music.Duck > 0.99f, "full volume when nobody speaks");
+            yield return Until(() => music.Duck >= 1f, "full volume when nobody speaks");
             float full = music.TargetVolume;
 
             Narrator.Instance.Say("SEB_INTRO_01");
             yield return Until(() => music.Duck < 0.5f, "music ducks while Sebastian speaks");
             Narrator.Instance.StopAll();
-            yield return Until(() => music.Duck > 0.99f, "music comes back");
+            yield return Until(() => music.Duck >= 1f, "music comes back");
 
             GameSettings.SetVolume(SoundChannel.Music, 0f);
             Assert.AreEqual(0f, music.TargetVolume);

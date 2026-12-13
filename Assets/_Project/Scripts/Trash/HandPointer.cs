@@ -99,7 +99,7 @@ namespace CleanWaters.Trash
                 end = start + dir * hit.distance;
 
                 var item = hit.collider.GetComponentInParent<TrashItem>();
-                if (item != null && AllowTrash && item.CanBePicked && (item.IsFocused || !settings.requireFocusToPick))
+                if (item != null && AllowTrash && !GamePause.IsPaused && item.CanBePicked && (item.IsFocused || !settings.requireFocusToPick))
                 {
                     trash = item;
                     end = item.transform.position;

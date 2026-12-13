@@ -198,6 +198,7 @@ namespace CleanWaters.EditorTools
             build(root.transform);
             var riser = root.AddComponent<TreasureRiser>();
             SetField(riser, "treasure", root.transform);
+            SetField(riser, "sparkle", SoundSlot(root.transform, "Sparkle (D)", true));
             var so = new SerializedObject(riser);
             so.FindProperty("levelId").stringValue = levelId;
             so.ApplyModifiedPropertiesWithoutUndo();

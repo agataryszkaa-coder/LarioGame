@@ -13,7 +13,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit.Locomotion.Comfort;
 
 namespace CleanWaters.EditorTools
 {
@@ -50,7 +49,6 @@ namespace CleanWaters.EditorTools
 
         const string XriSamples = "Assets/Samples/XR Interaction Toolkit/3.5.1";
         const string XrOriginPrefabPath = XriSamples + "/Starter Assets/Prefabs/XR Origin (XR Rig).prefab";
-        const string VignettePrefabPath = XriSamples + "/Starter Assets/TunnelingVignette/TunnelingVignette.prefab";
         const string InputActionsPath = XriSamples + "/Starter Assets/XRI Default Input Actions.inputactions";
         const string SimulatorPrefabPath = XriSamples + "/XR Interaction Simulator/XR Interaction Simulator.prefab";
 
@@ -628,13 +626,7 @@ namespace CleanWaters.EditorTools
             SetField(paddleController, "rightBlade", rightBlade);
             SetField(paddleController, "restPose", rest);
 
-            // --- comfort vignette (child of the head camera)
-            var vignettePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(VignettePrefabPath);
-            var vignetteGo = (GameObject)PrefabUtility.InstantiatePrefab(vignettePrefab, camera);
-            var vignetteController = vignetteGo.GetComponent<TunnelingVignetteController>();
-            var comfort = kayak.AddComponent<KayakComfortVignette>();
-            SetField(comfort, "kayak", mover);
-            SetField(comfort, "vignette", vignetteController);
+            // (The comfort vignette is our own ComfortVignette, built with the settings in Phase 10.)
 
             // --- trash: cargo, autofocus, pickers
             var cargo = kayak.AddComponent<KayakCargo>();

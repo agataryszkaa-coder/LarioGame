@@ -38,6 +38,7 @@ namespace CleanWaters.Intro
 
         public void Cry()
         {
+            SoundCues.Raise(SoundCues.Gull);
             if (cry != null && cry.clip != null) SoundMix.Play(cry, SoundChannel.Effects);
         }
 

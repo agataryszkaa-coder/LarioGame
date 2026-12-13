@@ -56,7 +56,7 @@ namespace CleanWaters.Intro
         void Update()
         {
             if (!Armed) return;
-            if (skipButton.IsPressed())
+            if (skipButton.IsPressed() && !Core.GamePause.IsPaused)
             {
                 heldFor += Time.unscaledDeltaTime;
                 if (heldFor >= holdSeconds) Skip();

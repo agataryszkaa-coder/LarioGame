@@ -28,6 +28,10 @@ namespace CleanWaters.Hazards
         [Tooltip("Speed of the wake water under the kayak right next to the ferry, m/s (light: top speed is 3).")]
         [SerializeField, Min(0f)] float kayakWakeSpeed = 0.8f;
 
+        [Header("Sound")]
+        [Tooltip("Horn when the ferry sets off (D). Also flashes \"Ferry\" on the kayak (hearing).")]
+        [SerializeField] AudioSource horn;
+
         [Header("Sebastian")]
         [SerializeField] string firstPassLine = "SEB_L2_FERRY_01";
         [SerializeField, Min(1f)] float announceDistance = 45f;
@@ -42,6 +46,13 @@ namespace CleanWaters.Hazards
         public Vector3 Forward => (end.position - start.position).normalized * direction;
         public float WakeRadius => wakeRadius;
 
+        /// <summary>Starting a crossing: horn + the visual cue on the kayak.</summary>
+        void SetOff()
+        {
+            SoundCues.Raise(SoundCues.Ferry);
+            if (horn != null && horn.clip != null) SoundMix.Play(horn, SoundChannel.Effects);
+        }
+
         void Start()
         {
             pauseLeft = pauseSeconds * 0.3f; // first crossing comes soon
@@ -53,6 +64,7 @@ namespace CleanWaters.Hazards
             if (pauseLeft > 0f)
             {
                 pauseLeft -= Time.deltaTime;
+                if (pauseLeft <= 0f) SetOff();
                 return;
             }
             float length = Vector3.Distance(start.position, end.position);

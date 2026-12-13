@@ -16,6 +16,8 @@ namespace CleanWaters.Level
         [SerializeField, Min(0.5f)] float riseSeconds = 4f;
         [Tooltip("Level id: once its treasure was found, it already floats on later visits.")]
         [SerializeField] string levelId;
+        [Tooltip("Sparkle when it reaches the surface (D). Also flashes on the kayak (hearing).")]
+        [SerializeField] AudioSource sparkle;
 
         public bool HasRisen { get; private set; }
 
@@ -37,6 +39,8 @@ namespace CleanWaters.Level
             }
             SetHeight(shownHeight);
             HasRisen = true;
+            Core.SoundCues.Raise(Core.SoundCues.Sparkle);
+            if (sparkle != null && sparkle.clip != null) Core.SoundMix.Play(sparkle, Core.SoundChannel.Effects);
         }
 
         void SetHeight(float y)

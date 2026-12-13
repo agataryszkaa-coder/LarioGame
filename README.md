@@ -109,7 +109,7 @@ Every level: kayak at the start facing the town, sorting dock on the right, trea
 - **Colico** (16 items, all six kinds, the widest): beach, reeds, the fort on the hill, windsurfers.
   **3 fog patches** (`Hazards/FogPatches`) hide items from the eye, never from the mini-map. Outlined items glow through the fog.
   A light **breeze** (`Hazards/Breeze`) slowly turns the kayak. Winning blows the fog away. Treasure: a bronze cannon.
-- **Comfort: waves on/off** (`ComfortSettings.WavesOn`, saved; the settings menu comes in Phase 10).
+- **Comfort: waves on/off** (`ComfortSettings.WavesOn`, saved; switched in the Settings screen, Phase 10).
   Off = wakes, currents and the breeze never move or turn the kayak. Only the trash moves.
 - Currents and wakes are "moving water": the kayak is carried along (sideways too), and paddling works on top.
 
@@ -129,6 +129,28 @@ A level's `LevelData.afterWinScene` says which one plays when you press **Contin
   (flags flutter, people cheer, the treasures glint, the longest soft vibration), the last lines. He flies off, the logo
   rises again, then the credits panel: **Play again** (lake map) / **Quit**. Hold B skips to the credits after the first time.
 - Credits names are placeholders: edit `UI_CREDITS` in `Localization/Dialogue.csv` (`<br>` = new line).
+
+## Accessibility, sound, polish (Phase 10)
+- **Settings screen** (`Meta/SettingsScreen`, on the kayak): open it with the **Menu button** (left controller) anywhere,
+  or the gear button under the mini-map. The game **pauses** while it is open (timer, Sebastian, the lake; picking trash,
+  skipping and the repeat button wait too, `Core/GamePause`). Every change is saved at once (`Core/GameSettings`).
+  - **Simple mode**: the left thumbstick drives, no paddle. Any face button (A/B/X/Y) repeats Sebastian's instruction.
+  - **Auto-paddle** (tired arms): **hold** a trigger (0.3 s) and the kayak turns and glides toward the nearest trash, slowing
+    down ~3 m in front of it. A short trigger click still picks trash, so both work with the same button (Q4).
+  - **Waves and wakes**, **Vibration**, **Dark edges when moving** (comfort vignette, `Kayak/ComfortVignette`; the only
+    vignette, the old XRI one is gone), **Subtitles S / M / L**, **Voice / Music / Effects** volume (6 steps), **Language**.
+- **Sound mix** without an AudioMixer: every sound plays through `Core/SoundMix` on its channel (voice / music / effects),
+  so its inspector volume is the maximum and the slider scales it. Loops (wind, water, ambience) follow the slider live.
+- **Music** (`Core/MusicPlayer`, on the kayak): one loop per level in `Level_*.asset → music`, or the `sceneClip` on the
+  kayak instance in Intro / night / Feast. It **ducks under the voice** automatically. No clip = silence.
+- **Sound cues** (GDD "Audio"), empty AudioSources named `(D)` waiting for D's clips: pickup and coin (`Sounds` on the kayak),
+  water lapping (loop), right / wrong bin, paddle splash, gull cry, Lario wind, ferry horn, treasure sparkle.
+- **Hearing: visual flash** (`UI/SoundFlash`, above the deck HUD): important sounds also flash a word with a wave icon:
+  *Wind* (every Lario), *Seagull* (Sebastian arrives), *Ferry* (it sets off), *Sparkle* (the treasure surfaces).
+  Code raises them with `SoundCues.Raise(...)`, even before the clip exists.
+- **Speed check**: development builds on the headset write a `[Perf]` line to the log every 10 s (fps, slowest frame,
+  % of frames over the 72 Hz budget). Read it with MQDH or `adb logcat -s Unity`, next to the Unity Profiler.
+  Rendering is the VR template's *Performance URP Config* (no HDR, MSAA 4×, 2.5 m shadows, no post-processing).
 
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
@@ -158,6 +180,7 @@ A level's `LevelData.afterWinScene` says which one plays when you press **Contin
   Dialogue: **F6** repeat instruction (= B/Y). In `Sandbox_Kayak` only: **F7** switch language IT/EN, **F8** restart the intro.
   In `Intro`: hold **F7** to skip the intro and tutorial (= hold B).
   **F9**: +100 coins (editor and development builds only, to test the shop).
+  **F10**: open / close the settings screen (= Menu button). Hold **F11**: auto-paddle trigger (with auto-paddle on).
 - Automated checks (EditMode: CSV/voice names, outcome rule; PlayMode: paddle, trash, narrator, whole Lecco level sped up):
   *Window → General → Test Runner → EditMode / PlayMode → Run All*, or headless (Unity must be closed):
   ```
@@ -167,8 +190,9 @@ A level's `LevelData.afterWinScene` says which one plays when you press **Contin
 ## Controls (Quest)
 - Hold **both grips**: hold the paddle. Dip a blade and pull back to move. Paddling left turns right.
 - Release a grip: aim line from that hand. Point at an outlined (yellow) item, **trigger** = pull it into the kayak.
-- Simple mode (tick `simpleMode` in `KayakSettings`): left stick drives.
-- **B or Y**: Sebastian repeats the current instruction. **Hold B**: skip the intro and tutorial.
+- Simple mode (Settings screen): left stick drives. Auto-paddle (Settings screen): hold a trigger to glide to the nearest trash.
+- **Menu button**: settings and pause.
+- **B or Y** (simple mode: any face button): Sebastian repeats the current instruction. **Hold B**: skip the intro and tutorial.
 - Buttons (Done, Retry, Continue, card X, Characters, Lake map, map areas): point + **trigger**.
 - Sorting dock: **grip** near the item on the table to pick it up, let go over a bin. Or point at a bin + **trigger**.
 

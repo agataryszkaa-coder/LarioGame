@@ -59,6 +59,7 @@ namespace CleanWaters.World
             if (!started) return;
             bool show = ConditionMet();
             if (show != IsShown) Set(show, animate: true);
+            else if (sound != null) sound.volume = soundVolume * SoundMix.Volume(SoundChannel.Effects); // slider moved
         }
 
         public bool ConditionMet()
