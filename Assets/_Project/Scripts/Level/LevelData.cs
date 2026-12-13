@@ -46,6 +46,10 @@ namespace CleanWaters.Level
         [Header("Lario moment after the treasure (Phase 7 makes the full effect)")]
         [Range(0f, 1f)] public float larioHapticStrength = 0.25f;
         [Min(0f)] public float larioSeconds = 2f;
+        [Tooltip("A second line after the Lario line (Como: 'Did I say something?'). Empty = none.")]
+        public string larioFollowUpLine;
+        [Tooltip("The vibration passes from the left controller to the right (Como: a slow wave rolling across).")]
+        public bool larioSweep;
 
         public string GetName(bool italian) => italian ? nameIt : nameEn;
     }

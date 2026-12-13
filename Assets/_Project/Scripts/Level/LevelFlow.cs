@@ -283,8 +283,9 @@ namespace CleanWaters.Level
             }
 
             // Lario echo: the same effect as in the intro, a little stronger each level.
-            if (lario != null) yield return lario.Play(level.larioHapticStrength, level.larioSeconds);
+            if (lario != null) yield return lario.Play(level.larioHapticStrength, level.larioSeconds, level.larioSweep);
             Say(level.larioLine);
+            Say(level.larioFollowUpLine);
             yield return WaitForNarrator();
 
             GoTo(State.Recap);

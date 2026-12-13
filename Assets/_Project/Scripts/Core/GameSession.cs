@@ -88,6 +88,9 @@ namespace CleanWaters.Core
 
         public static bool HasTreasure(string levelId) => TryFindLevel(levelId, out var p) && p.treasureFound;
 
+        /// <summary>Something in <see cref="Data"/> was changed directly (settings): save it.</summary>
+        public static void NotifyChanged() => Changed?.Invoke();
+
         /// <summary>Forget all level results (finished, treasures, best scores, retry targets). Debug menu.</summary>
         public static void ResetLevels()
         {

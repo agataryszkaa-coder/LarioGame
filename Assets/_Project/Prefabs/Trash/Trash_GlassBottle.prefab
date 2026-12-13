@@ -162,6 +162,7 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: 3646b6e303cfaa28aa5cd4b03f8ee68e, type: 2}
   renderers: []
   focusMaterial: {fileID: 2100000, guid: a53e31ec57b5a55b18bd1d6e6d706ed7, type: 2}
+  warningMaterial: {fileID: 2100000, guid: f7c93a2e83502b19fa3e027f48e664fd, type: 2}
   minimapIcon: {fileID: 7294020878504314596}
 --- !u!1 &7294020878504314596
 GameObject:

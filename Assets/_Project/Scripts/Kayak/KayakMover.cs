@@ -19,6 +19,7 @@ namespace CleanWaters.Kayak
         Rigidbody body;
         Vector3 pendingForce;   // pushes collected this physics step
         float pendingTorqueY;
+        Vector3 pendingWaterFlow; // moving water under the boat this step (currents, wakes)
         Vector2 simpleDrive;   // x = turn (-1..1), y = forward (-1..1)
         bool hasSimpleDrive;
 
@@ -71,6 +72,34 @@ namespace CleanWaters.Kayak
             pendingForce += force;
             pendingTorqueY += Vector3.Cross(worldPoint - body.worldCenterOfMass, force).y;
         }
+
+        /// <summary>
+        /// Push or turn from the lake itself (the Colico breeze), not from the player.
+        /// Not boosted by the character's speed. Call from FixedUpdate. Callers check the
+        /// "waves" comfort setting (<see cref="Core.ComfortSettings.WavesOn"/>) first.
+        /// </summary>
+        public void AddLakeForce(Vector3 force, float torqueY = 0f)
+        {
+            if (!enabled || body.isKinematic) return;
+            force.y = 0f;
+            pendingForce += force;
+            pendingTorqueY += torqueY;
+        }
+
+        /// <summary>
+        /// The water under the boat moves (current, ferry wake), m/s. The boat is carried along with it,
+        /// sideways too (the keel grips the water, not the lake bottom); paddling still works on top.
+        /// Call from FixedUpdate every step while it applies. Callers check the "waves" comfort setting first.
+        /// </summary>
+        public void AddWaterFlow(Vector3 velocity)
+        {
+            if (!enabled || body.isKinematic) return;
+            velocity.y = 0f;
+            pendingWaterFlow += velocity;
+        }
+
+        /// <summary>The water flow applied in the last physics step (tests).</summary>
+        public Vector3 LastWaterFlow { get; private set; }
 
         /// <summary>
         /// Simple mode: ask for a forward speed and turn rate as fractions of the caps.
@@ -128,6 +157,10 @@ namespace CleanWaters.Kayak
 
         void FixedUpdate()
         {
+            Vector3 water = pendingWaterFlow;
+            pendingWaterFlow = Vector3.zero;
+            LastWaterFlow = water;
+
             if (body.isKinematic)
             {
                 pendingForce = Vector3.zero;
@@ -143,7 +176,12 @@ namespace CleanWaters.Kayak
             if (hasSimpleDrive)
                 ApplySimpleDrive(Time.fixedDeltaTime);
 
-            RemoveSidewaysSlide(Time.fixedDeltaTime);
+            // Carried by moving water: balances the drag toward still water, so with no paddling the
+            // boat settles at the water's speed.
+            if (water != Vector3.zero)
+                body.linearVelocity += water * (settings.linearDamping * Time.fixedDeltaTime);
+
+            RemoveSidewaysSlide(Time.fixedDeltaTime, water);
             CapSpeed();
             CapTurn();
         }
@@ -180,14 +218,15 @@ namespace CleanWaters.Kayak
             body.angularVelocity = new Vector3(0f, newTurn * Mathf.Deg2Rad, 0f);
         }
 
-        void RemoveSidewaysSlide(float dt)
+        void RemoveSidewaysSlide(float dt, Vector3 water)
         {
-            Vector3 local = transform.InverseTransformDirection(body.linearVelocity);
+            // The keel grips the water: only sliding sideways THROUGH the water is removed.
+            Vector3 local = transform.InverseTransformDirection(body.linearVelocity - water);
             // Frame-rate independent: remove the same share per second whatever the step length.
             float keep = Mathf.Exp(-settings.sidewaysGrip * dt);
             local.x *= keep;
             local.y = 0f;
-            body.linearVelocity = transform.TransformDirection(local);
+            body.linearVelocity = transform.TransformDirection(local) + water;
         }
 
         void CapSpeed()

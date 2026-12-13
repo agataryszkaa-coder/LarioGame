@@ -28,6 +28,8 @@ namespace CleanWaters.Trash
         [SerializeField] Renderer[] renderers;
         [Tooltip("Material used while focused (bright, high contrast). Greybox outline: we pick the final method later.")]
         [SerializeField] Material focusMaterial;
+        [Tooltip("Material while the item is sinking (orange, Como glass). Empty = no warning look.")]
+        [SerializeField] Material warningMaterial;
         [Tooltip("Dot shown on the mini-map while the item floats.")]
         [SerializeField] GameObject minimapIcon;
 
@@ -39,10 +41,20 @@ namespace CleanWaters.Trash
         public TrashType Type => type;
         public State CurrentState { get; private set; } = State.Floating;
         public bool IsFocused { get; private set; }
-        public bool CanBePicked => CurrentState == State.Floating;
+        public bool CanBePicked => CurrentState == State.Floating && !IsSubmerged;
+
+        /// <summary>Where it floats (x/z) on the lake. Move it with <see cref="PlaceOnWater"/>.</summary>
+        public Vector3 FloatingPosition => floatingPosition;
+        /// <summary>How far below the surface it is, m (sinking glass). 0 = on the surface.</summary>
+        public float Depth { get; set; }
+        /// <summary>Too deep to reach: cannot be picked until it comes back up.</summary>
+        public bool IsSubmerged { get; set; }
+        /// <summary>Orange look: "this one is sinking, get it first".</summary>
+        public bool IsWarning { get; private set; }
 
         Material[][] normalMaterials;
         Material[][] focusMaterials;
+        Material[][] warningMaterials;
         Collider[] colliders;
 
         float bobPhase;
@@ -69,13 +81,19 @@ namespace CleanWaters.Trash
             // Build both material sets once, so focusing never allocates.
             normalMaterials = new Material[renderers.Length][];
             focusMaterials = new Material[renderers.Length][];
+            warningMaterials = new Material[renderers.Length][];
             for (int i = 0; i < renderers.Length; i++)
             {
                 normalMaterials[i] = renderers[i].sharedMaterials;
                 var focused = new Material[normalMaterials[i].Length];
+                var warning = new Material[normalMaterials[i].Length];
                 for (int m = 0; m < focused.Length; m++)
+                {
                     focused[m] = focusMaterial != null ? focusMaterial : normalMaterials[i][m];
+                    warning[m] = warningMaterial != null ? warningMaterial : normalMaterials[i][m];
+                }
                 focusMaterials[i] = focused;
+                warningMaterials[i] = warning;
             }
 
             // Random start so a group of items does not bob in sync.
@@ -114,7 +132,20 @@ namespace CleanWaters.Trash
         {
             if (focused == IsFocused) return;
             IsFocused = focused;
-            var sets = focused ? focusMaterials : normalMaterials;
+            RefreshMaterials();
+        }
+
+        /// <summary>Orange "sinking" look. Focus (yellow) still wins while pointed at / near.</summary>
+        public void SetWarning(bool warning)
+        {
+            if (warning == IsWarning) return;
+            IsWarning = warning;
+            RefreshMaterials();
+        }
+
+        void RefreshMaterials()
+        {
+            var sets = IsFocused ? focusMaterials : IsWarning ? warningMaterials : normalMaterials;
             for (int i = 0; i < renderers.Length; i++)
                 renderers[i].sharedMaterials = sets[i];
         }
@@ -128,7 +159,10 @@ namespace CleanWaters.Trash
             if (!CanBePicked) return;
 
             floatingItems.Remove(this);
+            Depth = 0f;
+            IsWarning = false;
             SetFocused(false);
+            RefreshMaterials();
             SetCollidersEnabled(false);
             if (minimapIcon != null) minimapIcon.SetActive(false);
             StartFlight(slot, settings.storedScale, State.Stored, landed);
@@ -173,7 +207,7 @@ namespace CleanWaters.Trash
         {
             float t = Time.time * settings.bobSpeed + bobPhase;
             Vector3 p = floatingPosition;
-            p.y += Mathf.Sin(t) * settings.bobHeight;
+            p.y += Mathf.Sin(t) * settings.bobHeight - Depth;
             Quaternion tilt = Quaternion.Euler(Mathf.Sin(t * 0.8f) * settings.bobTilt, 0f, Mathf.Cos(t * 0.6f) * settings.bobTilt);
             transform.SetPositionAndRotation(p, floatingRotation * tilt);
         }

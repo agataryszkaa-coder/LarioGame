@@ -39,3 +39,5 @@ MonoBehaviour:
   failHintLine: SEB_L4_FAILHINT_01
   larioHapticStrength: 0.35
   larioSeconds: 4.5
+  larioFollowUpLine: 
+  larioSweep: 0

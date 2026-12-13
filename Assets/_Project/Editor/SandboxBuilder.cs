@@ -130,10 +130,16 @@ namespace CleanWaters.EditorTools
                 BuildIntroScene(introScene, mats, kayakPrefab, trashTypes);
             }
 
+            // 5. Levels 2–4 (Phase 8).
+            BuildLevels234();
+
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene(IntroScenePath, true), // first = what the headset starts with
                 new EditorBuildSettingsScene(ScenesDir + "/Level1_Lecco.unity", true),
+                new EditorBuildSettingsScene(ScenesDir + "/Level2_Varenna.unity", true),
+                new EditorBuildSettingsScene(ScenesDir + "/Level3_Como.unity", true),
+                new EditorBuildSettingsScene(ScenesDir + "/Level4_Colico.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Kayak.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Szymon.unity", true),
             };
@@ -181,6 +187,7 @@ namespace CleanWaters.EditorTools
             public readonly Material mapGround, mapWater, mapMountain, mapArea, mapOutline, cloud, padlock, rune, bob, ada;
             public readonly Material gullWhite, gullGrey, beak, statue, waterDull, skyGrey, larioRing, tutorialCircle;
             public readonly Material bird, binGreen, person1, person2, person3;
+            public readonly Material trashWarning, fogPatch, currentArrow, marble, brass, copper, bronze, lamp, sand, reed, sail, houseColors1, houseColors2, houseColors3;
 
             public Materials()
             {
@@ -246,6 +253,25 @@ namespace CleanWaters.EditorTools
                 person1 = Lit("Person_1", new Color(0.85f, 0.35f, 0.3f));
                 person2 = Lit("Person_2", new Color(0.3f, 0.5f, 0.85f));
                 person3 = Lit("Person_3", new Color(0.95f, 0.8f, 0.3f));
+
+                // Phase 8: levels 2–4.
+                // The focus outline draws after transparent things, so it glows through Colico's fog patches.
+                focus.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent + 100;
+                trashWarning = Unlit("TrashWarning", new Color(1f, 0.5f, 0.05f));   // sinking glass: orange
+                trashWarning.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent + 100;
+                fogPatch = FogPatchMaterial("Fog_Patch");
+                currentArrow = Unlit("Current_Arrow", new Color(0.75f, 0.92f, 1f));
+                marble = Lit("Treasure_Marble", new Color(0.95f, 0.94f, 0.9f), smoothness: 0.6f);
+                brass = Lit("Treasure_Brass", new Color(0.8f, 0.65f, 0.3f), smoothness: 0.7f);
+                copper = Lit("Treasure_Copper", new Color(0.75f, 0.42f, 0.25f), smoothness: 0.7f);
+                bronze = Lit("Treasure_Bronze", new Color(0.45f, 0.35f, 0.2f), smoothness: 0.5f);
+                lamp = Unlit("Lamp_On", new Color(1f, 0.9f, 0.55f));
+                sand = Lit("Sand", new Color(0.85f, 0.78f, 0.6f));
+                reed = Lit("Reed", new Color(0.45f, 0.55f, 0.25f));
+                sail = Lit("Sail", new Color(0.95f, 0.35f, 0.3f));
+                houseColors1 = Lit("House_Ochre", new Color(0.92f, 0.65f, 0.3f));
+                houseColors2 = Lit("House_Pink", new Color(0.92f, 0.6f, 0.62f));
+                houseColors3 = Lit("House_Blue", new Color(0.55f, 0.7f, 0.85f));
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -280,6 +306,22 @@ namespace CleanWaters.EditorTools
                 m.SetFloat("_AtmosphereThickness", 0.55f);
                 m.SetFloat("_Exposure", 0.85f);
                 m.SetFloat("_SunSize", 0.02f);
+                return m;
+            }
+
+            /// <summary>Soft see-through fog (both sides drawn, so it shows from inside too).</summary>
+            static Material FogPatchMaterial(string name)
+            {
+                var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Unlit");
+                m.SetColor("_BaseColor", new Color(0.88f, 0.9f, 0.92f, 0.45f));
+                m.SetFloat("_Surface", 1f);
+                m.SetFloat("_Blend", 0f);
+                m.SetFloat("_Cull", 0f);
+                m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_ZWrite", 0f);
+                m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
                 return m;
             }
 
@@ -439,6 +481,7 @@ namespace CleanWaters.EditorTools
             SetField(item, "type", type);
             SetField(item, "settings", trashSettings);
             SetField(item, "focusMaterial", mats.focus);
+            SetField(item, "warningMaterial", mats.trashWarning);
 
             SetLayerRecursive(root, TrashLayerIndex);
 

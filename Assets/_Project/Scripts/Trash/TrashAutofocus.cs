@@ -31,7 +31,7 @@ namespace CleanWaters.Trash
             {
                 Vector3 d = items[i].transform.position - c;
                 d.y = 0f;
-                items[i].SetFocused(d.sqrMagnitude <= r2);
+                items[i].SetFocused(d.sqrMagnitude <= r2 && !items[i].IsSubmerged); // too deep: no outline
             }
         }
     }

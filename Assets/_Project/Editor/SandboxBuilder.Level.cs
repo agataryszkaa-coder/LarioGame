@@ -32,6 +32,8 @@ namespace CleanWaters.EditorTools
             public string[] start, treasure, success;
             public string mid, minute, lario, failHint;
             public float larioStrength, larioSeconds; // each Lario moment a little longer (GDD)
+            public string larioFollowUp;
+            public bool larioSweep;
         }
 
         // GDD "Lake map" + level pages. Lines that do not exist in the CSV yet stay empty.
@@ -47,7 +49,7 @@ namespace CleanWaters.EditorTools
                 story = "MAP_L2_STORY", start = new[] { "SEB_L2_START_01", "SEB_L2_START_02" }, mid = "SEB_L2_MID_01",
                 minute = "", treasure = new[] { "SEB_L2_TREASURE_01", "SEB_L2_TREASURE_02", "SEB_L2_TREASURE_03" },
                 lario = "SEB_L2_LARIO_01", success = new[] { "SEB_L2_END_01" }, failHint = "SEB_L2_FAILHINT_01" },
-            new LevelDef { id = "COMO", larioStrength = 0.3f, larioSeconds = 3.5f, file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
+            new LevelDef { id = "COMO", larioStrength = 0.3f, larioSeconds = 3.5f, larioFollowUp = "SEB_L3_LARIO_02", larioSweep = true, file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
                 rankIt = "Custode Esperto", rankEn = "Advanced Janitor", scene = "Level3_Como", time = 270f, trash = 14,
                 story = "MAP_L3_STORY", start = new[] { "SEB_L3_START_01", "SEB_L3_START_02", "SEB_L3_START_03" }, mid = "SEB_L3_MID_01",
                 minute = "", treasure = new[] { "SEB_L3_TREASURE_01", "SEB_L3_TREASURE_02", "SEB_L3_TREASURE_03" },
@@ -92,6 +94,12 @@ namespace CleanWaters.EditorTools
                 if (string.IsNullOrEmpty(level.sceneName)) level.sceneName = def.scene;
                 if (string.IsNullOrEmpty(level.previewLineId)) level.previewLineId = def.story;
                 if (level.previewTrashCount == 0) level.previewTrashCount = def.trash;
+                // Como's Lario: a second line and a wave rolling from one hand to the other (filled once).
+                if (string.IsNullOrEmpty(level.larioFollowUpLine) && !string.IsNullOrEmpty(def.larioFollowUp))
+                {
+                    level.larioFollowUpLine = def.larioFollowUp;
+                    level.larioSweep = def.larioSweep;
+                }
                 // Lario strength/length: only replaced while still the untouched defaults (0.25 / 2 s).
                 if (isNew || Mathf.Approximately(level.larioSeconds, 2f) && Mathf.Approximately(level.larioHapticStrength, 0.25f))
                 {
@@ -104,15 +112,8 @@ namespace CleanWaters.EditorTools
 
         static void BuildLeccoScene(Scene scene, Materials mats, GameObject kayakPrefab, TrashType[] types)
         {
-            var sun = AddSun();
-            AddSimulatorSpawner();
-            AddLakeAndMountains(mats);
-            AddLeccoShore(mats);
-            AddEnvironment(mats, sun);   // grey and dull until the lake gets cleaner (Phase 7)
+            var level = BeginLevelScene(scene, mats, kayakPrefab, AddLeccoShore);
             AddLeccoLife(mats, Vector3.zero);
-
-            var kayakGo = (GameObject)PrefabUtility.InstantiatePrefab(kayakPrefab, scene);
-            kayakGo.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
 
             // Lecco: 4 plastic bottles, 4 plastic bags, 2 sunglasses (GDD level page), 3 clusters.
             TrashType Find(string id) => types.First(t => t.id == id);
@@ -124,14 +125,44 @@ namespace CleanWaters.EditorTools
             PlaceCluster(trash, new Vector3(6f, 0f, 14f), bag, glasses, bottle, bag);
             PlaceCluster(trash, new Vector3(-2f, 0f, 22f), bottle, bag, glasses);
 
+            var treasure = BuildTreasure(mats);
+            FinishLevelScene(level, mats, LeccoLevelPath, treasure);
+            EditorSceneManager.SaveScene(scene, ScenesDir + "/Level1_Lecco.unity");
+        }
+
+        // ---------------------------------------------------------------- shared by every level scene
+
+        struct LevelScene
+        {
+            public GameObject kayak;
+            public KayakMover mover;
+        }
+
+        /// <summary>Sun, simulator, lake, town, sky/water that follow progress, and the kayak at the origin facing +Z.</summary>
+        static LevelScene BeginLevelScene(Scene scene, Materials mats, GameObject kayakPrefab, System.Action<Materials> addTown)
+        {
+            var sun = AddSun();
+            AddSimulatorSpawner();
+            AddLakeAndMountains(mats);
+            addTown(mats);
+            AddEnvironment(mats, sun); // grey and dull until the lake gets cleaner (Phase 7)
+
+            var kayakGo = (GameObject)PrefabUtility.InstantiatePrefab(kayakPrefab, scene);
+            kayakGo.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            return new LevelScene { kayak = kayakGo, mover = kayakGo.GetComponent<KayakMover>() };
+        }
+
+        /// <summary>Sorting dock, hand grabbers and the LevelFlow that runs it all. The caller saves the scene.</summary>
+        static LevelFlow FinishLevelScene(LevelScene s, Materials mats, string levelPath, TreasureRiser treasure)
+        {
+            var kayakGo = s.kayak;
             var station = BuildSortingDock(mats);
             BuildSortingGrabbers(kayakGo.transform, station);
-            var treasure = BuildTreasure(mats);
 
             var flowGo = new GameObject("Level Flow");
             var flow = flowGo.AddComponent<LevelFlow>();
-            SetField(flow, "level", AssetDatabase.LoadAssetAtPath<LevelData>(LeccoLevelPath));
-            SetField(flow, "kayak", kayakGo.GetComponent<KayakMover>());
+            SetField(flow, "level", AssetDatabase.LoadAssetAtPath<LevelData>(levelPath));
+            SetField(flow, "kayak", s.mover);
             SetField(flow, "paddle", kayakGo.GetComponentInChildren<PaddleController>(true));
             SetField(flow, "cargo", kayakGo.GetComponent<KayakCargo>());
             SetField(flow, "hud", kayakGo.GetComponentInChildren<LevelHud>(true));
@@ -141,8 +172,27 @@ namespace CleanWaters.EditorTools
             SetField(flow, "treasure", treasure);
             SetField(flow, "menus", kayakGo.GetComponent<KayakMenus>());
             SetField(flow, "lario", kayakGo.GetComponent<LarioEffect>());
+            return flow;
+        }
 
-            EditorSceneManager.SaveScene(scene, ScenesDir + "/Level1_Lecco.unity");
+        static void PlaceAt(Transform parent, TrashType type, Vector3 position)
+        {
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(type.prefab, parent);
+            go.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, (position.x * 37f + position.z * 53f) % 360f, 0f));
+        }
+
+        /// <summary>A level's secret: hidden 3 m down, ahead of the dock, so the player sees it rise from the berth.</summary>
+        static TreasureRiser MakeTreasure(string levelId, string name, System.Action<Transform> build)
+        {
+            var root = new GameObject(name);
+            root.transform.position = BerthPosition + new Vector3(0f, -3f, 9f);
+            build(root.transform);
+            var riser = root.AddComponent<TreasureRiser>();
+            SetField(riser, "treasure", root.transform);
+            var so = new SerializedObject(riser);
+            so.FindProperty("levelId").stringValue = levelId;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return riser;
         }
 
         // ---------------------------------------------------------------- town
@@ -287,21 +337,13 @@ namespace CleanWaters.EditorTools
 
         // ---------------------------------------------------------------- treasure
 
-        static TreasureRiser BuildTreasure(Materials mats)
-        {
+        static TreasureRiser BuildTreasure(Materials mats) =>
             // Lecco's secret: an old wooden boat, hidden under the water ahead of the dock.
-            var boat = new GameObject("Treasure Boat");
-            boat.transform.position = BerthPosition + new Vector3(0f, -3f, 9f);
-            Visual(PrimitiveType.Cube, "Hull", boat.transform, new Vector3(0f, 0.15f, 0f), new Vector3(1.4f, 0.4f, 4f), mats.treasure);
-            Visual(PrimitiveType.Cube, "Bow", boat.transform, new Vector3(0f, 0.3f, 2.1f), new Vector3(0.8f, 0.5f, 0.5f), mats.treasure);
-            Visual(PrimitiveType.Cube, "Bench", boat.transform, new Vector3(0f, 0.35f, 0f), new Vector3(1.3f, 0.06f, 0.35f), mats.dock);
-
-            var riser = boat.AddComponent<TreasureRiser>();
-            SetField(riser, "treasure", boat.transform);
-            var so = new SerializedObject(riser);
-            so.FindProperty("levelId").stringValue = "LECCO";
-            so.ApplyModifiedPropertiesWithoutUndo();
-            return riser;
-        }
+            MakeTreasure("LECCO", "Treasure Boat", boat =>
+            {
+                Visual(PrimitiveType.Cube, "Hull", boat, new Vector3(0f, 0.15f, 0f), new Vector3(1.4f, 0.4f, 4f), mats.treasure);
+                Visual(PrimitiveType.Cube, "Bow", boat, new Vector3(0f, 0.3f, 2.1f), new Vector3(0.8f, 0.5f, 0.5f), mats.treasure);
+                Visual(PrimitiveType.Cube, "Bench", boat, new Vector3(0f, 0.35f, 0f), new Vector3(1.3f, 0.06f, 0.35f), mats.dock);
+            });
     }
 }

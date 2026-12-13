@@ -67,6 +67,8 @@ namespace CleanWaters.Core
     {
         public bool simpleMode;
         public bool hapticsOn = true;
+        /// <summary>Ferry wakes, currents and breeze push the kayak (off = only the trash moves).</summary>
+        public bool wavesOn = true;
         /// <summary>0 = S, 1 = M, 2 = L.</summary>
         public int subtitleSize = 1;
         public float voiceVolume = 1f;

@@ -91,6 +91,26 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 - **Preview without playing**: *Clean Waters → Lake State → Next Area → Partly Restored / Clean, Whole Lake Clean,
   Back To Polluted*. It works live during Play, or changes the save file outside Play.
 
+## Levels 2–4 (Phase 8)
+Scenes `Level2_Varenna`, `Level3_Como`, `Level4_Colico` (greybox, built by the builder, all in Build Settings).
+Every level: kayak at the start facing the town, sorting dock on the right, treasure rising ahead of the dock.
+- **Varenna** (12 items along the shore, first RAEE): colourful houses, Villa Monastero gardens.
+  A **ferry** crosses about once a minute (`Hazards/Ferry`). Its wake pushes nearby trash a few metres away,
+  and the mini-map shows where it went. Sebastian comments the first ferry and the first RAEE item (once per game).
+  Treasure: a marble statue.
+- **Como** (14 items, first glass and ceramic): Volta temple, seaplanes, the funicular.
+  Two soft **currents** (`Hazards/CurrentZone`): arrows move on the water and on the mini-map, and they carry trash and the kayak.
+  **Glass sinks** (`Hazards/GlassSinking`): after floating for a while it turns orange, sinks over 60 s, and can still be picked
+  while sinking. At the bottom it is out of reach, and after 30 s it comes back up. Treasure: Volta's electric machine.
+  After it has risen, point at it + trigger: sparks, and the lakefront lamps switch on one by one (they stay on).
+  The Lario vibration rolls from the left hand to the right.
+- **Colico** (16 items, all six kinds, the widest): beach, reeds, the fort on the hill, windsurfers.
+  **3 fog patches** (`Hazards/FogPatches`) hide items from the eye, never from the mini-map. Outlined items glow through the fog.
+  A light **breeze** (`Hazards/Breeze`) slowly turns the kayak. Winning blows the fog away. Treasure: a bronze cannon.
+- **Comfort: waves on/off** (`ComfortSettings.WavesOn`, saved; the settings menu comes in Phase 10).
+  Off = wakes, currents and the breeze never move or turn the kayak. Only the trash moves.
+- Currents and wakes are "moving water": the kayak is carried along (sideways too), and paddling works on top.
+
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
   Edit it in Google Sheets / LibreOffice and export as CSV (UTF-8). Rows whose id starts with `#` are comments.
@@ -106,7 +126,7 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 - **Apply Project Settings**: Android/Quest player settings, OpenXR features (Meta Quest + Touch controller profile on Android, Touch profile on Windows), 72 Hz physics, Project Validation "Fix All".
 - **Build Greybox Content**: (re)creates materials, trash types + placeholder prefabs, the `Kayak` prefab (with HUD,
   cards, recap board, fade, mini-map, lake map, characters screen, Lario effect, controller hints), `Intro`,
-  `Level1_Lecco` and both sandbox scenes, and sets the Build Settings scene list (`Intro` first).
+  `Level1_Lecco` to `Level4_Colico` and both sandbox scenes, and sets the Build Settings scene list (`Intro` first).
   Settings, trash, level and character data assets are only created if missing (your tuning is safe).
   **Prefabs and these scenes are overwritten** — P: when you start dressing Lecco, save it under a new name first.
 

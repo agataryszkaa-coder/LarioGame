@@ -15,6 +15,9 @@ namespace CleanWaters.EditorTools
     {
         const string EnvironmentPalettePath = DataDir + "/EnvironmentPalette.asset";
 
+        /// <summary>The area the features being built belong to (set by <see cref="AddLakeLife"/>).</summary>
+        static string currentLifeLevelId = "LECCO";
+
         // ---------------------------------------------------------------- palette (D tunes it)
 
         /// <summary>Only created when missing, so D's colours are never overwritten.</summary>
@@ -91,8 +94,25 @@ namespace CleanWaters.EditorTools
         /// Life on the Lecco side (GDD Lecco cutscene: "The picnic family puts their bag in a new, empty bin.
         /// A grebe surfaces near the kayak."), plus lake-wide birds, a heron and sounds that grow with progress.
         /// </summary>
-        static void AddLeccoLife(Materials mats, Vector3 kayakStart)
+        static void AddLeccoLife(Materials mats, Vector3 kayakStart) =>
+            AddLakeLife(mats, "LECCO", "Grebe", parent =>
+            {
+                // "A grebe surfaces near the kayak."
+                var g = new GameObject("Grebe (E)").transform;
+                g.SetParent(parent, false);
+                g.position = kayakStart + new Vector3(3f, 0f, 6f);
+                Visual(PrimitiveType.Sphere, "Body", g, new Vector3(0f, 0.08f, 0f), new Vector3(0.22f, 0.14f, 0.36f), mats.bird);
+                Visual(PrimitiveType.Sphere, "Head", g, new Vector3(0f, 0.25f, 0.14f), Vector3.one * 0.1f, mats.bird);
+                Visual(PrimitiveType.Cube, "Beak", g, new Vector3(0f, 0.25f, 0.21f), new Vector3(0.02f, 0.02f, 0.07f), mats.beak);
+            }, riseFromWater: true);
+
+        /// <summary>
+        /// Life on one town's shore: litter until the area is partly restored, then a family at a new bin;
+        /// the town's own animal when the area is clean; lake-wide birds, a heron and church bells.
+        /// </summary>
+        static void AddLakeLife(Materials mats, string levelId, string animalName, System.Action<Transform> buildAnimal, bool riseFromWater)
         {
+            currentLifeLevelId = levelId;
             var root = new GameObject("Lake Life (progress)").transform;
 
             // Litter on the shore: there until Lecco is at least partly restored.
@@ -113,15 +133,10 @@ namespace CleanWaters.EditorTools
             }
             family.Done();
 
-            // A grebe surfaces near the kayak once Lecco is clean.
-            var grebe = Feature(root, "Grebe", ProgressFeature.Source.Area, Outcome.Clean, 0f, rise: true);
-            var g = new GameObject("Grebe (E)").transform;
-            g.SetParent(grebe.holder, false);
-            g.position = kayakStart + new Vector3(3f, 0f, 6f);
-            Visual(PrimitiveType.Sphere, "Body", g, new Vector3(0f, 0.08f, 0f), new Vector3(0.22f, 0.14f, 0.36f), mats.bird);
-            Visual(PrimitiveType.Sphere, "Head", g, new Vector3(0f, 0.25f, 0.14f), Vector3.one * 0.1f, mats.bird);
-            Visual(PrimitiveType.Cube, "Beak", g, new Vector3(0f, 0.25f, 0.21f), new Vector3(0.02f, 0.02f, 0.07f), mats.beak);
-            grebe.Done();
+            // The town's animal once its area is clean.
+            var animal = Feature(root, animalName, ProgressFeature.Source.Area, Outcome.Clean, 0f, rise: riseFromWater);
+            buildAnimal(animal.holder);
+            animal.Done();
 
             // Birds come back with the whole lake: one flock from a quarter, a second one from 60 %.
             Flock(root, mats, "Birds (flock 1)", 0.25f, new Vector3(-6f, 24f, 32f), 5, withSound: true);
@@ -182,7 +197,7 @@ namespace CleanWaters.EditorTools
                 feature = go.AddComponent<ProgressFeature>();
                 var so = new SerializedObject(feature);
                 so.FindProperty("source").enumValueIndex = (int)source;
-                so.FindProperty("levelId").stringValue = "LECCO";
+                so.FindProperty("levelId").stringValue = currentLifeLevelId;
                 so.FindProperty("minAreaState").enumValueIndex = (int)minArea;
                 so.FindProperty("minLakeProgress").floatValue = minLake;
                 so.FindProperty("showUntilReached").boolValue = showUntil;

@@ -139,7 +139,7 @@ namespace CleanWaters.Tests
             Assert.IsTrue(lecco.CanLoad);
             var varenna = Area("VARENNA");
             Assert.AreEqual(MapArea.State.Open, varenna.CurrentState, "unlocked by finishing Lecco");
-            Assert.IsFalse(varenna.CanLoad, "Varenna's scene is not built yet");
+            Assert.IsTrue(varenna.CanLoad, "Varenna's scene is in Build Settings (Phase 8)");
             Assert.AreEqual(MapArea.State.Locked, Area("COMO").CurrentState);
             Assert.AreEqual(MapArea.State.Locked, Area("COLICO").CurrentState);
 

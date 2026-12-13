@@ -512,6 +512,15 @@ block Phases 0–3.
 - An area keeps its **best** result: replaying worse never makes the lake dirtier. Partly restored counts half.
 - The treasure stays at the surface after it was found. Replays don't repeat the treasure lines, only the Lario echo.
 
+**Decided by A in Phase 8 (change if the team disagrees):**
+- One comfort switch, **waves on/off**, covers everything that moves the kayak by itself (ferry wake, currents, breeze).
+  With waves off, only the trash moves. Glass sinking and fog have no off switch: they already have their GDD safety nets
+  (glass comes back after 30 s; fog is light and never hides the mini-map).
+- Currents and wakes are modelled as moving water (the kayak drifts with it); the breeze is a gentle turning push.
+- Glass starts to sink after floating 20–50 s (random per item), so not all glass sinks at once.
+- Como's lakefront lamps stay on once switched on (saved). Colico's fog comes back on replays (it is the level's challenge).
+- Varenna's rank is still "Pescatore / Fisherman" from the GDD proposal: the team must confirm.
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

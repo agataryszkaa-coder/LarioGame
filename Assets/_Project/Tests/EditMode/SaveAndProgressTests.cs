@@ -271,6 +271,28 @@ namespace CleanWaters.Tests
         }
 
         [Test]
+        public void Waves_AreOnByDefault_AndTheChoiceIsSaved()
+        {
+            Assert.IsTrue(ComfortSettings.WavesOn);
+            ComfortSettings.WavesOn = false;
+            Assert.IsTrue(SaveFile.Save(path, GameSession.Data));
+            GameSession.Load(SaveFile.Load(path));
+            Assert.IsFalse(ComfortSettings.WavesOn);
+        }
+
+        [Test]
+        public void BuildSettings_HaveEveryLevelScene()
+        {
+            var config = Resources.Load<GameConfig>(GameConfig.ResourcePath);
+            var paths = System.Array.ConvertAll(UnityEditor.EditorBuildSettings.scenes, s => s.path);
+            foreach (var level in config.levels)
+                Assert.IsTrue(System.Array.Exists(paths, p => p.EndsWith("/" + level.sceneName + ".unity")), level.sceneName);
+            var como = config.levels[2];
+            Assert.AreEqual("SEB_L3_LARIO_02", como.larioFollowUpLine);
+            Assert.IsTrue(como.larioSweep, "Como: the wave rolls from one hand to the other");
+        }
+
+        [Test]
         public void BuildSettings_StartWithTheIntroScene()
         {
             var scenes = UnityEditor.EditorBuildSettings.scenes;

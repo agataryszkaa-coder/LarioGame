@@ -53,7 +53,8 @@ namespace CleanWaters.Core
 
         /// <param name="strength">Vibration strength 0..1 (GDD: low).</param>
         /// <param name="seconds">How long the breath lasts (GDD: about 2 s, a little longer each time).</param>
-        public IEnumerator Play(float strength, float seconds)
+        /// <param name="sweep">The vibration rolls from the left hand to the right one (a wave passing).</param>
+        public IEnumerator Play(float strength, float seconds, bool sweep = false)
         {
             IsPlaying = true;
             PlayCount++;
@@ -76,7 +77,15 @@ namespace CleanWaters.Core
                 if (wind != null) wind.volume = windVolume * breath;
                 if (t >= nextHaptic)
                 {
-                    Haptics.PulseBoth(strength * breath, hapticStep + 0.02f);
+                    if (sweep)
+                    {
+                        Haptics.Pulse(Hand.Left, strength * breath * (1f - k), hapticStep + 0.02f);
+                        Haptics.Pulse(Hand.Right, strength * breath * k, hapticStep + 0.02f);
+                    }
+                    else
+                    {
+                        Haptics.PulseBoth(strength * breath, hapticStep + 0.02f);
+                    }
                     nextHaptic += hapticStep;
                 }
                 yield return null;
