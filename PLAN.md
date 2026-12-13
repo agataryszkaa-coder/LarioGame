@@ -56,20 +56,36 @@ Important script functions (Unity calls them for you):
 | Cutscenes | Driven by code (step-by-step sequences), not Unity Timeline | Easier to review and change for a beginner. |
 | Save game | A small JSON file on the headset | Simple, built-in tools. |
 
-### ⚠️ Important for you: you are on Linux
+### How we work: two computers
 
-Meta's **Quest Link** (plug headset into PC and press ▶ to play in the
-headset) **only works on Windows**. On Linux you will test in two ways:
+- **Linux PC (you, no headset):** you write all the code and push it to GitHub.
+- **Windows PC (has the Quest):** someone pulls your work and tests it in the
+  headset with **Quest Link** (press ▶ in Unity and play straight in the
+  headset, no build needed). This PC also makes the real builds (APK) for the Quest.
 
-1. **In the editor, without a headset:** the XRI **XR Device Simulator**. You
-   move fake hands with mouse and keyboard. Good for quick checks of logic,
-   menus, and pickup.
-2. **On the real headset:** make a build and install it over USB
-   (`Build And Run`). Takes about 1 to 3 minutes each time. **Always use this
-   to judge how paddling feels.**
+Rules that make this work:
 
-If one of your teammates has Windows, they can use Link for faster headset
-testing. That is a nice extra, not a must.
+1. **Never push broken code.** Before every push, on Linux:
+   - the **Console has no red errors** (red = the code doesn't even compile,
+     and the tester's whole project stops working), and
+   - you pressed ▶ once with the **XR Device Simulator** (fake hands moved
+     with mouse and keyboard, from XRI samples) and checked that the basic
+     logic works: things appear, events fire, debug text changes.
+     The simulator can't tell you how paddling *feels*. It can tell you that
+     the code runs.
+2. **Work on a branch, one branch per step** (for example `phase1-paddle`).
+   The tester pulls that branch. When it passes, merge it into `main`.
+   `main` must always work.
+3. **Every push comes with a test note for the tester.** Copy the ✅ check of
+   the step and add anything special ("open scene `Sandbox_Kayak`, paddle
+   only on the left, does the kayak turn right?"). A template is in Part G.
+4. **Tuning values live in a ScriptableObject** (for example `KayakSettings`),
+   not only in fields on components. Why: changes made in Play mode on a
+   component are **lost** when the tester presses stop, but changes to a
+   ScriptableObject asset **stay**. So the tester can tune paddle strength
+   in the headset and simply commit the asset back. This saves you many
+   rounds of "try 1.5, no, try 2.0".
+5. **Same Unity version on both PCs.** Exactly the same, including the last part.
 
 ---
 
@@ -103,36 +119,50 @@ connect to anything.
 Goal: a grey cube floating in front of you on the Quest, built by you.
 
 ### Step 0.1 Install the tools
+
+**On your Linux PC:**
 1. Install **Unity Hub** (on Arch Linux: the `unityhub` package from the AUR).
 2. In Unity Hub → *Installs* → *Install Editor* → pick the newest **Unity 6 LTS**.
-3. Tick the module **Android Build Support**, with **OpenJDK** and
-   **Android SDK & NDK Tools** inside it.
-4. Install `android-tools` (gives you the `adb` command) and
-   `android-udev` (lets Linux talk to the headset over USB).
-5. Install an editor for C#: **VS Code** with the **Unity** extension, or
+3. Tick the module **Android Build Support** (with OpenJDK and Android SDK & NDK
+   inside it). You won't build on Linux, but the project's target is Android,
+   and without this module Unity keeps complaining when it opens.
+4. Install an editor for C#: **VS Code** with the **Unity** extension, or
    **JetBrains Rider** (free for students/non-commercial). In Unity:
    *Edit → Preferences → External Tools* → choose it.
 
-✅ Done when: Unity Hub opens and shows the editor version as installed.
+**On the Windows PC:**
+1. Unity Hub + the **same** Unity version + Android Build Support.
+2. The **Meta Quest Link** app (from Meta's website).
+3. Git with Git LFS (for example GitHub Desktop, which includes LFS).
 
-### Step 0.2 Make the headset ready for developers
+✅ Done when: both PCs show the same Unity version as installed.
+
+### Step 0.2 Make the headset ready (on the Windows PC)
 1. Make a Meta developer account (free) and an "organization".
 2. In the **Meta Horizon** phone app → your headset → *Developer Mode* → on.
 3. Plug the headset into the PC with a USB-C cable. Put it on. Say **Allow**
    to "USB debugging" (tick "always allow").
-4. In a terminal run `adb devices`.
+4. In the Meta Quest Link app: *Settings → General* → set **OpenXR Runtime**
+   to Meta Quest Link (press "Set Meta Quest Link as active").
+5. Connect the headset with Link (cable or Air Link) and check you see the
+   Link home screen in the headset.
 
-✅ Done when: `adb devices` shows one device with the word `device` next to it
-(not `unauthorized`).
+✅ Done when: the headset shows the Link home screen, and building to the
+headset is possible (Unity's *Build Profiles → Run Device* lists the Quest).
 
 ### Step 0.3 Make the project
 1. Unity Hub → *New project* → pick the **VR** template (it already contains
    URP, OpenXR and XR Interaction Toolkit). Name it `CleanWaters`.
 2. *File → Build Profiles* (or *Build Settings*) → choose **Android** → *Switch Platform*.
-3. *Edit → Project Settings → XR Plug-in Management*:
-   - Android tab: **OpenXR** is ticked.
-   - Under OpenXR (Android tab): feature group **Meta Quest Support** is on,
-     and in *Interaction Profiles* add **Oculus Touch Controller Profile**.
+3. *Edit → Project Settings → XR Plug-in Management*. There are **two tabs**
+   and both matter:
+   - **Android tab** (the real Quest build): **OpenXR** ticked; under OpenXR,
+     feature group **Meta Quest Support** on; in *Interaction Profiles* add
+     **Oculus Touch Controller Profile**.
+   - **Windows/PC tab** (the monitor icon; this is what ▶ Play mode with Link
+     uses): **OpenXR** ticked; in *Interaction Profiles* add **Oculus Touch
+     Controller Profile** too. If you forget this tab, ▶ on the Windows PC
+     shows nothing in the headset.
    - Open **Project Validation** and press **Fix All**. Repeat until it is empty
      or only shows things you understand.
 4. *Project Settings → Player → Android*: set Company Name and Product Name.
@@ -140,15 +170,7 @@ Goal: a grey cube floating in front of you on the Quest, built by you.
 
 ✅ Done when: Project Validation shows no red errors.
 
-### Step 0.4 Hello cube
-1. Make a new scene `Scenes/Sandbox_YourName`. Put in an **XR Origin (XR Rig)**
-   from the XRI Starter Assets, and a cube 2 m in front of it.
-2. *Build And Run* with the headset plugged in.
-
-✅ Done when: you see the cube in the headset and it stays still when you move
-your head. **This is the moment the whole chain works. Celebrate.**
-
-### Step 0.5 Team setup (do this before anyone else touches the project)
+### Step 0.4 Team setup (do this before anyone else touches the project)
 1. Make a GitHub repo. Add the official **Unity `.gitignore`**
    (from github.com/github/gitignore). The `Library/` folder must **never** be
    committed: it is a big cache Unity can rebuild.
@@ -186,8 +208,19 @@ Assets/
     Localization/      (the CSV file)
 ```
 
-✅ Phase 0 done when: a teammate can clone the repo, open it, and build the
-hello cube to a Quest.
+### Step 0.5 Hello cube (this tests the whole two-PC chain)
+1. **Linux:** make a scene `Scenes/Sandbox_YourName`. Put in an **XR Origin
+   (XR Rig)** from the XRI Starter Assets, and a cube 2 m in front of it.
+   Also import the **XR Device Simulator** (Package Manager → XR Interaction
+   Toolkit → Samples). Press ▶: the simulator lets you look around with the
+   mouse and you see the cube. Push to a branch.
+2. **Windows:** clone/pull, open the scene, headset connected with Link, press ▶.
+3. **Windows:** also try one real build: *Build And Run* with the headset
+   plugged in by USB.
+
+✅ Phase 0 done when: the cube you placed on Linux is seen in the headset on
+Windows, both with ▶ (Link) and as a real build, and it stays still when the
+tester moves their head. **This is the moment the whole chain works. Celebrate.**
 
 ---
 
@@ -480,3 +513,25 @@ Send me the scripts (or tell me the files) when a step is done. I will check:
 5. **Readability:** good names, short methods.
 
 I will explain what to change and why, but I will not rewrite it for you.
+
+Also send me the tester's notes when you have them: "it feels wrong" is often
+a code problem I can find.
+
+---
+
+## Part G: Test note template (send with every push)
+
+```
+Branch:   phase1-paddle
+Scene:    Assets/_Project/Scenes/Sandbox_Kayak
+What's new: one or two sentences.
+
+Please check:
+[ ] ...the ✅ check from the plan...
+[ ] ...anything special to try...
+[ ] Console in Unity: any red errors or yellow warnings during play? (copy them)
+[ ] Did anything feel uncomfortable or sickening?
+
+Tuning (if needed): change values in Data/KayakSettings while playing,
+write down the good ones or commit the asset.
+```
