@@ -45,6 +45,8 @@ namespace CleanWaters.Trash
         public TrashItem TrashTarget { get; private set; }
         public IPointerTarget UiTarget { get; private set; }
         bool HasTarget => TrashTarget != null || UiTarget != null;
+        /// <summary>The trigger is held down (auto-paddle).</summary>
+        public bool TriggerHeld => trigger.action != null && trigger.action.IsPressed();
 
         /// <summary>Raised when this hand sends an item flying (before it lands).</summary>
         public event System.Action<TrashItem> Picked;

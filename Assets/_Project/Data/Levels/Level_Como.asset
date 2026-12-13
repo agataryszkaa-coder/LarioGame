@@ -39,6 +39,7 @@ MonoBehaviour:
   failHintLine: SEB_L3_FAILHINT_01
   larioHapticStrength: 0.3
   larioSeconds: 3.5
+  music: {fileID: 0}
   afterWinScene: Interlude_Night
   afterWinOnce: 1
   larioFollowUpLine: SEB_L3_LARIO_02

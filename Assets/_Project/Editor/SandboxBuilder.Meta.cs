@@ -140,6 +140,8 @@ namespace CleanWaters.EditorTools
             var applier = kayak.gameObject.AddComponent<CharacterApplier>();
             SetField(applier, "kayak", mover);
             SetField(applier, "minimap", ui.minimapCamera);
+
+            BuildKayakSettings(kayak, headCamera, mover, ui, lakeMap, characters, mats); // Phase 10
         }
 
         static WorldButton BowButton(RectTransform minimapCanvas, string name, float x, string lineId, Color iconColor)

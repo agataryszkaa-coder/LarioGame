@@ -172,3 +172,16 @@ UI_CREDITS_TITLE,UI,"Un gioco di","A game by",Feast credits
 UI_CREDITS,UI,"Membro 1 · Membro 2<br>Membro 3 · Membro 4","Team member 1 · Team member 2<br>Team member 3 · Team member 4",Feast credits: PLACEHOLDER names (put the 4 team members here)
 UI_PLAY_AGAIN,UI,"Gioca ancora","Play again",Feast: back to the lake map
 UI_QUIT,UI,"Esci","Quit",Feast: close the game
+UI_SETTINGS,UI,"Impostazioni","Settings",Settings screen title + bow button (menu button opens it too)
+UI_SET_SIMPLE,UI,"Modalità semplice (levetta)","Simple mode (thumbstick)",Settings: drive with the thumbstick
+UI_SET_AUTOPADDLE,UI,"Pagaia automatica (tieni il grilletto)","Auto-paddle (hold the trigger)",Settings: glide toward the nearest trash
+UI_SET_WAVES,UI,"Onde e scie","Waves and wakes",Settings: ferry wakes / currents / breeze push the kayak
+UI_SET_HAPTICS,UI,"Vibrazione","Vibration",Settings
+UI_SET_VIGNETTE,UI,"Bordi scuri in movimento","Dark edges when moving",Settings: comfort vignette
+UI_SET_SUBTITLES,UI,"Sottotitoli","Subtitles",Settings: size S / M / L
+UI_SET_VOICE,UI,"Voce","Voice",Settings: volume
+UI_SET_MUSIC,UI,"Musica","Music",Settings: volume
+UI_SET_EFFECTS,UI,"Effetti","Effects",Settings: volume
+UI_SET_LANGUAGE,UI,"Lingua","Language",Settings
+UI_ON,UI,"Sì","On",Settings switch
+UI_OFF,UI,"No","Off",Settings switch

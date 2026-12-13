@@ -61,12 +61,16 @@ namespace CleanWaters.Core
         public int overviewSteps;
     }
 
-    /// <summary>Settings menu values (Phase 10 builds the menu; they are saved from now on).</summary>
+    /// <summary>Settings menu values. Read and written through <see cref="GameSettings"/>.</summary>
     [Serializable]
     public class SettingsData
     {
         public bool simpleMode;
+        /// <summary>Hold the trigger: the kayak glides toward the nearest trash (Phase 10).</summary>
+        public bool autoPaddle;
         public bool hapticsOn = true;
+        /// <summary>Comfort vignette while moving (Phase 10).</summary>
+        public bool vignetteOn = true;
         /// <summary>Ferry wakes, currents and breeze push the kayak (off = only the trash moves).</summary>
         public bool wavesOn = true;
         /// <summary>0 = S, 1 = M, 2 = L.</summary>

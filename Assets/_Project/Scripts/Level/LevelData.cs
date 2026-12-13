@@ -46,6 +46,10 @@ namespace CleanWaters.Level
         [Header("Lario moment after the treasure (Phase 7 makes the full effect)")]
         [Range(0f, 1f)] public float larioHapticStrength = 0.25f;
         [Min(0f)] public float larioSeconds = 2f;
+        [Header("Music (Phase 10)")]
+        [Tooltip("Soft acoustic loop for this level, brighter each day (GDD). Empty = no music.")]
+        public AudioClip music;
+
         [Header("Story scene after a win (Phase 9)")]
         [Tooltip("Played when 'Continue' is pressed after a won level, before the lake map (Como: the night interlude; Colico: the feast).")]
         public string afterWinScene;

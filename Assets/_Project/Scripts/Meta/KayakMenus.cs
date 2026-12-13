@@ -18,6 +18,7 @@ namespace CleanWaters.Meta
 
         public LakeMap LakeMap => lakeMap;
         public CharacterScreen Characters => characters;
+        public SettingsScreen Settings => GetComponentInChildren<SettingsScreen>(true);
         public bool Available { get; private set; }
 
         void Awake() => SetAvailable(availableAtStart);
@@ -47,6 +48,7 @@ namespace CleanWaters.Meta
 
         public void OpenMap()
         {
+            if (Settings != null && Settings.IsOpen) Settings.Close(); // the map draws only its own layer
             if (characters.IsOpen) characters.Close();
             lakeMap.Open();
         }
@@ -54,6 +56,7 @@ namespace CleanWaters.Meta
         public void OpenCharacters()
         {
             if (lakeMap.IsOpen || lakeMap.IsBusy) return;
+            if (Settings != null && Settings.IsOpen) Settings.Close();
             characters.Open();
         }
 

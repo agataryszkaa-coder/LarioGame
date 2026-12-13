@@ -74,7 +74,7 @@ namespace CleanWaters.Core
                 float k = t / seconds;
                 float breath = Mathf.Sin(k * Mathf.PI); // rises, then fades
                 DrawRing(Mathf.Lerp(1.5f, ringEndRadius, k), breath);
-                if (wind != null) wind.volume = windVolume * breath;
+                if (wind != null) wind.volume = windVolume * breath * SoundMix.Volume(SoundChannel.Effects);
                 if (t >= nextHaptic)
                 {
                     if (sweep)

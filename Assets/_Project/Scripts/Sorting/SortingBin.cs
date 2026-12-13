@@ -57,12 +57,12 @@ namespace CleanWaters.Sorting
         public void PlayRight()
         {
             lidTime = 0f;
-            if (rightSound != null) rightSound.Play();
+            SoundMix.Play(rightSound, SoundChannel.Effects);
         }
 
         public void PlayWrong()
         {
-            if (wrongSound != null) wrongSound.Play(); // soft, never a buzzer (GDD)
+            SoundMix.Play(wrongSound, SoundChannel.Effects); // soft, never a buzzer (GDD)
         }
 
         public void SetHint(bool on)

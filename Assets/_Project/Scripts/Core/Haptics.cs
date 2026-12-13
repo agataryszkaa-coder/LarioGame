@@ -14,8 +14,12 @@ namespace CleanWaters.Core
     /// </summary>
     public static class Haptics
     {
-        /// <summary>Set to false by the settings menu to turn all vibration off.</summary>
-        public static bool Enabled { get; set; } = true;
+        /// <summary>The "vibration" setting (saved). False = no vibration at all.</summary>
+        public static bool Enabled
+        {
+            get => GameSettings.HapticsOn;
+            set => GameSettings.HapticsOn = value;
+        }
 
         public static void Pulse(Hand hand, float amplitude, float duration)
         {

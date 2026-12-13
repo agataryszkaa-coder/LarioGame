@@ -103,7 +103,7 @@ namespace CleanWaters.Kayak
             Haptics.Pulse(hand, settings.splashHapticAmplitude, settings.splashHapticDuration);
             PlayerActivity.Report();
             if (splashSound != null)
-                splashSound.Play();
+                Core.SoundMix.Play(splashSound, Core.SoundChannel.Effects);
             EnteredWater?.Invoke(this);
         }
 

@@ -80,7 +80,7 @@ namespace CleanWaters.World
             }
             if (sound != null)
             {
-                sound.volume = soundVolume;
+                sound.volume = soundVolume * SoundMix.Volume(SoundChannel.Effects);
                 if (show && sound.clip != null && !sound.isPlaying) sound.Play();
                 else if (!show) sound.Stop();
             }

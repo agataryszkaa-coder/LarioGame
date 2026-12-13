@@ -202,7 +202,7 @@ namespace CleanWaters.Dialogue
             if (clip != null && voice != null)
             {
                 voice.clip = clip;
-                voice.Play();
+                SoundMix.Play(voice, SoundChannel.Voice);
                 duration = clip.length + settings.lingerAfterVoice;
             }
             else

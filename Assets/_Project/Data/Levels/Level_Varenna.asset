@@ -38,6 +38,7 @@ MonoBehaviour:
   failHintLine: SEB_L2_FAILHINT_01
   larioHapticStrength: 0.25
   larioSeconds: 3
+  music: {fileID: 0}
   afterWinScene: 
   afterWinOnce: 0
   larioFollowUpLine: 

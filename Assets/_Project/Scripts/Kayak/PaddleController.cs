@@ -78,7 +78,7 @@ namespace CleanWaters.Kayak
         // interpolated pose, so the paddle sits exactly between the hands with no lag or shake.
         void LateUpdate()
         {
-            bool wantHeld = !Settings.simpleMode && IsGripPressed(Core.Hand.Left) && IsGripPressed(Core.Hand.Right);
+            bool wantHeld = !(Settings.simpleMode || Core.GameSettings.SimpleMode) && IsGripPressed(Core.Hand.Left) && IsGripPressed(Core.Hand.Right);
             SetHeld(wantHeld);
 
             if (IsHeld)

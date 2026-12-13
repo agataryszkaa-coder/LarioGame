@@ -36,8 +36,8 @@ namespace CleanWaters.Kayak
 
             if (kb.f5Key.wasPressedThisFrame)
             {
-                kayak.Settings.simpleMode = !kayak.Settings.simpleMode;
-                Debug.Log($"[KayakKeyboardDebug] Simple mode: {kayak.Settings.simpleMode}");
+                Core.GameSettings.SimpleMode = !Core.GameSettings.SimpleMode;
+                Debug.Log($"[KayakKeyboardDebug] Simple mode: {Core.GameSettings.SimpleMode}");
             }
         }
 

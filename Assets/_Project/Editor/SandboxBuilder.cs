@@ -194,6 +194,7 @@ namespace CleanWaters.EditorTools
             public readonly Material bird, binGreen, person1, person2, person3;
             public readonly Material trashWarning, fogPatch, currentArrow, marble, brass, copper, bronze, lamp, sand, reed, sail, houseColors1, houseColors2, houseColors3;
             public readonly Material nightSky, star, moonPath, moonDisk, flagGreen, stand;
+            public readonly Material vignette;
 
             public Materials()
             {
@@ -286,6 +287,12 @@ namespace CleanWaters.EditorTools
                 moonDisk = Unlit("Moon", new Color(0.95f, 0.95f, 0.85f));
                 flagGreen = Lit("Flag_Green", new Color(0.2f, 0.6f, 0.3f));
                 stand = Lit("Feast_Stand", new Color(0.92f, 0.88f, 0.8f));
+
+                // Phase 10: comfort vignette (vertex alpha ring, both sides, drawn last).
+                vignette = FadingLine("Comfort_Vignette");
+                vignette.SetColor("_BaseColor", Color.black);
+                vignette.SetFloat("_Cull", 0f);
+                vignette.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Overlay;
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -833,6 +840,7 @@ namespace CleanWaters.EditorTools
             var view = canvasGo.AddComponent<SubtitleView>();
             SetField(view, "panel", panel);
             SetField(view, "label", text);
+            SetField(view, "panelRect", canvasRect); // grows with the subtitle size (Phase 10)
 
             var narratorGo = new GameObject("Narrator");
             narratorGo.transform.SetParent(kayak, false);

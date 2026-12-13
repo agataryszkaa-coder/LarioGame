@@ -1,4 +1,5 @@
 using System.Collections;
+using CleanWaters.Core;
 using UnityEngine;
 
 namespace CleanWaters.Intro
@@ -37,7 +38,7 @@ namespace CleanWaters.Intro
 
         public void Cry()
         {
-            if (cry != null && cry.clip != null) cry.Play();
+            if (cry != null && cry.clip != null) SoundMix.Play(cry, SoundChannel.Effects);
         }
 
         /// <summary>Fly (high arc) or hop (low arc) onto a perch and stay there.</summary>
