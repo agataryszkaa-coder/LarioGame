@@ -1,4 +1,5 @@
 using System.Collections;
+using CleanWaters.Dialogue;
 using CleanWaters.Kayak;
 using CleanWaters.Trash;
 using CleanWaters.UI;
@@ -51,6 +52,19 @@ namespace CleanWaters.Tests
             Assert.NotNull(Object.FindFirstObjectByType<PaddleController>(), "PaddleController");
             Assert.AreEqual(10, TrashItem.Floating.Count, "Lecco test layout has 10 items");
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Sebastian_StartsTheIntro_WithSubtitles()
+        {
+            yield return null;
+            var narrator = Narrator.Instance;
+            Assert.NotNull(narrator, "Narrator in scene");
+            Assert.AreEqual("SEB_INTRO_01", narrator.CurrentLineId);
+            var view = Object.FindFirstObjectByType<SubtitleView>();
+            Assert.IsTrue(view.IsShowing);
+            StringAssert.Contains("Ce l'hai fatta", view.CurrentText);
+            Assert.AreEqual("SEB_TUT_01", narrator.CurrentInstructionId);
         }
 
         [UnityTest]

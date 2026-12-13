@@ -96,6 +96,7 @@ namespace CleanWaters.Trash
         {
             if (!cargo.TryCollect(item)) return;
             Haptics.Pulse(hand, settings.pickHapticAmplitude, settings.pickHapticDuration);
+            PlayerActivity.Report();
             Picked?.Invoke(item);
             Target = null;
         }

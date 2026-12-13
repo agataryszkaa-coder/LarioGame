@@ -101,6 +101,7 @@ namespace CleanWaters.Kayak
         void OnEnterWater()
         {
             Haptics.Pulse(hand, settings.splashHapticAmplitude, settings.splashHapticDuration);
+            PlayerActivity.Report();
             if (splashSound != null)
                 splashSound.Play();
             EnteredWater?.Invoke(this);

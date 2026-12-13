@@ -21,6 +21,17 @@ VR kayak game for Meta Quest built with Unity.
   `Assets/_Project/Data/KayakSettings.asset`, `TrashSettings.asset`, and `Data/Trash/Trash_*.asset`
   (one per trash kind, from the GDD Trash catalogue). Changes made to these while playing are kept.
 
+## Dialogue and voices (Phase 3)
+- **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
+  Edit it in Google Sheets / LibreOffice and export as CSV (UTF-8). Rows whose id starts with `#` are comments.
+  `{0}` in a text is filled in by the game (e.g. "This time, {0} are enough").
+- **Voice files**: put them in `Assets/_Project/Audio/Voice/IT` and `.../EN`, named `LINEID_IT.ogg` / `LINEID_EN.ogg`
+  (e.g. `SEB_INTRO_01_IT.ogg`). Unity links them automatically. Mono, under ~8 s.
+  A line without a recording still works: the subtitle just stays longer.
+- *Clean Waters → Dialogue → Report Missing Recordings* lists the lines still to record.
+- Speaker names and colours: `Assets/_Project/Data/DialogueDatabase.asset`. Timing (20 s repeat…): `Data/NarratorSettings.asset`.
+- In code: `Narrator.Instance.Say("SEB_L1_START_01")`, `SayInstruction(id, shortRepeatId)`, `Localization.Get(id)`.
+
 ## Editor menu: Clean Waters → Setup
 - **Apply Project Settings**: Android/Quest player settings, OpenXR features (Meta Quest + Touch controller profile on Android, Touch profile on Windows), 72 Hz physics, Project Validation "Fix All".
 - **Build Sandbox Content**: (re)creates materials, trash types + placeholder prefabs, the `Kayak` prefab and both sandbox scenes.
@@ -31,8 +42,9 @@ VR kayak game for Meta Quest built with Unity.
   On Linux, XR start-up is skipped on purpose (OpenXR has no Linux editor runtime).
 - Desk keys for the kayak (the simulator uses most letters): **F1** stroke left, **F2** stroke right, **F3** both,
   **F4** back stroke left, **F5** toggle simple mode (thumbstick).
-- Automated checks (17 PlayMode tests: paddle push, caps, sideways grip, simple mode, autofocus, pickup, counter):
-  *Window → General → Test Runner → PlayMode → Run All*, or headless:
+  Dialogue: **F6** repeat instruction (= B/Y), **F7** switch language IT/EN, **F8** restart the intro.
+- Automated checks (EditMode: CSV/voice names; PlayMode: paddle, trash, narrator):
+  *Window → General → Test Runner → EditMode / PlayMode → Run All*, or headless (Unity must be closed):
   ```
   Unity -batchmode -nographics -projectPath . -runTests -testPlatform PlayMode -testResults results.xml
   ```
@@ -41,6 +53,7 @@ VR kayak game for Meta Quest built with Unity.
 - Hold **both grips**: hold the paddle. Dip a blade and pull back to move. Paddling left turns right.
 - Release a grip: aim line from that hand. Point at an outlined (yellow) item, **trigger** = pull it into the kayak.
 - Simple mode (tick `simpleMode` in `KayakSettings`): left stick drives.
+- **B or Y**: Sebastian repeats the current instruction.
 
 ## Testing on Meta Quest (macOS)
 - Deploy and test on the headset using **Build And Run** (APK over USB-C) and **Meta Quest Developer Hub (MQDH)**.

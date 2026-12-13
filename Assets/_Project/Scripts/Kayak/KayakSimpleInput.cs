@@ -34,9 +34,12 @@ namespace CleanWaters.Kayak
             }
 
             Vector2 stick = moveStick.action != null ? moveStick.action.ReadValue<Vector2>() : Vector2.zero;
-            kayak.SetSimpleDrive(new Vector2(
+            var drive = new Vector2(
                 ApplyDeadZone(stick.x, settings.stickDeadZone),
-                ApplyDeadZone(stick.y, settings.stickDeadZone)));
+                ApplyDeadZone(stick.y, settings.stickDeadZone));
+            kayak.SetSimpleDrive(drive);
+            if (drive != Vector2.zero)
+                Core.PlayerActivity.Report();
         }
 
         static float ApplyDeadZone(float value, float deadZone)

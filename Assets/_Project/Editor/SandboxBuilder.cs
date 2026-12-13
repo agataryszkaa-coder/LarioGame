@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using CleanWaters.Core;
+using CleanWaters.Dialogue;
 using CleanWaters.Kayak;
 using CleanWaters.Trash;
 using CleanWaters.UI;
@@ -11,6 +12,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Comfort;
 
 namespace CleanWaters.EditorTools
@@ -38,6 +40,9 @@ namespace CleanWaters.EditorTools
         const string PrefabsDir = Root + "/Prefabs";
         const string TrashPrefabsDir = PrefabsDir + "/Trash";
         const string ScenesDir = Root + "/Scenes";
+        const string LocalizationDir = Root + "/Localization";
+        const string VoiceItDir = Root + "/Audio/Voice/IT";
+        const string VoiceEnDir = Root + "/Audio/Voice/EN";
 
         const string XriSamples = "Assets/Samples/XR Interaction Toolkit/3.5.1";
         const string XrOriginPrefabPath = XriSamples + "/Starter Assets/Prefabs/XR Origin (XR Rig).prefab";
@@ -59,6 +64,8 @@ namespace CleanWaters.EditorTools
                 var mats = new Materials();
                 var trashSettings = LoadOrCreate<TrashSettings>(DataDir + "/TrashSettings.asset");
                 LoadOrCreate<KayakSettings>(DataDir + "/KayakSettings.asset");
+                LoadOrCreate<NarratorSettings>(DataDir + "/NarratorSettings.asset");
+                EnsureDialogueDatabase();
                 BuildTrashTypes(mats, trashSettings);
                 AssetDatabase.SaveAssets();
             }
@@ -77,7 +84,12 @@ namespace CleanWaters.EditorTools
                     .ToArray();
 
                 // The kayak prefab is built inside the kayak scene, saved, then placed as an instance.
-                var kayakPrefab = BuildKayakPrefab(mats, kayakSettings, trashSettings);
+                var dialogue = new DialogueAssets
+                {
+                    database = AssetDatabase.LoadAssetAtPath<DialogueDatabase>(VoiceLibraryUpdater.DatabasePath),
+                    settings = AssetDatabase.LoadAssetAtPath<NarratorSettings>(DataDir + "/NarratorSettings.asset"),
+                };
+                var kayakPrefab = BuildKayakPrefab(mats, kayakSettings, trashSettings, dialogue);
                 BuildKayakScene(scene, mats, kayakPrefab, trashTypes);
             }
 
@@ -95,7 +107,8 @@ namespace CleanWaters.EditorTools
 
         static void EnsureFolders()
         {
-            foreach (var dir in new[] { DataDir, TrashDataDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, ScenesDir })
+            foreach (var dir in new[] { DataDir, TrashDataDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, ScenesDir,
+                         LocalizationDir, Root + "/Audio", Root + "/Audio/Voice", VoiceItDir, VoiceEnDir })
             {
                 if (AssetDatabase.IsValidFolder(dir)) continue;
                 var parent = Path.GetDirectoryName(dir)!.Replace('\\', '/');
@@ -348,7 +361,7 @@ namespace CleanWaters.EditorTools
 
         // ---------------------------------------------------------------- Kayak prefab
 
-        static GameObject BuildKayakPrefab(Materials mats, KayakSettings kayakSettings, TrashSettings trashSettings)
+        static GameObject BuildKayakPrefab(Materials mats, KayakSettings kayakSettings, TrashSettings trashSettings, DialogueAssets dialogue)
         {
             var kayak = new GameObject("Kayak");
             var body = kayak.AddComponent<Rigidbody>();
@@ -428,6 +441,9 @@ namespace CleanWaters.EditorTools
 
             // --- debug counter on the deck
             BuildDebugCounter(kayak.transform);
+
+            // --- Sebastian: subtitles on the kayak + the narrator (moves to the GameManager in Phase 5)
+            BuildNarrator(kayak.transform, dialogue);
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(kayak, PrefabsDir + "/Kayak.prefab");
             Object.DestroyImmediate(kayak);
@@ -571,6 +587,87 @@ namespace CleanWaters.EditorTools
             SetField(counter, "label", text);
         }
 
+        // ---------------------------------------------------------------- dialogue (Phase 3)
+
+        struct DialogueAssets
+        {
+            public DialogueDatabase database;
+            public NarratorSettings settings;
+        }
+
+        static void EnsureDialogueDatabase()
+        {
+            if (AssetDatabase.LoadAssetAtPath<DialogueDatabase>(VoiceLibraryUpdater.DatabasePath) != null) return;
+
+            var db = LoadOrCreate<DialogueDatabase>(VoiceLibraryUpdater.DatabasePath);
+            db.csv = AssetDatabase.LoadAssetAtPath<TextAsset>(LocalizationDir + "/Dialogue.csv");
+            if (db.csv == null) Debug.LogError("[SandboxBuilder] Localization/Dialogue.csv not found.");
+            db.speakers.Add(new DialogueDatabase.SpeakerStyle { speaker = "Sebastian", displayName = "Sebastian", color = new Color(1f, 0.82f, 0.25f) });
+            db.speakers.Add(new DialogueDatabase.SpeakerStyle { speaker = "Narrator", displayName = "", color = Color.white });
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            VoiceLibraryUpdater.Refresh(log: false);
+        }
+
+        static void BuildNarrator(Transform kayak, DialogueAssets dialogue)
+        {
+            // World Space canvas in front of the player, a bit below eye height, tilted toward the eyes.
+            var canvasGo = new GameObject("Subtitles", typeof(RectTransform));
+            canvasGo.transform.SetParent(kayak, false);
+            var canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            var canvasRect = (RectTransform)canvasGo.transform;
+            canvasRect.sizeDelta = new Vector2(1100f, 220f);  // 1.1 m × 0.22 m at the scale below
+            canvasRect.localScale = Vector3.one * 0.001f;
+            canvasRect.localPosition = new Vector3(0f, 0.7f, 1.4f);
+            canvasRect.localRotation = Quaternion.Euler(10f, 0f, 0f);
+
+            var panel = new GameObject("Panel", typeof(RectTransform));
+            panel.transform.SetParent(canvasGo.transform, false);
+            Stretch((RectTransform)panel.transform);
+            var background = panel.AddComponent<Image>();
+            background.color = new Color(0f, 0f, 0f, 0.7f);
+            background.raycastTarget = false;
+
+            var textGo = new GameObject("Text", typeof(RectTransform));
+            textGo.transform.SetParent(panel.transform, false);
+            var textRect = (RectTransform)textGo.transform;
+            Stretch(textRect);
+            textRect.offsetMin = new Vector2(30f, 15f);
+            textRect.offsetMax = new Vector2(-30f, -15f);
+            var text = textGo.AddComponent<TextMeshProUGUI>();
+            text.fontSize = 46f;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = Color.white;
+            text.textWrappingMode = TextWrappingModes.Normal;
+            text.raycastTarget = false;
+
+            var view = canvasGo.AddComponent<SubtitleView>();
+            SetField(view, "panel", panel);
+            SetField(view, "label", text);
+
+            var narratorGo = new GameObject("Narrator");
+            narratorGo.transform.SetParent(kayak, false);
+            narratorGo.transform.localPosition = new Vector3(0f, 0.6f, 1.2f); // roughly where Sebastian will sit
+            var voice = narratorGo.AddComponent<AudioSource>();
+            voice.playOnAwake = false;
+            voice.spatialBlend = 0f; // always clear and easy to hear
+
+            var narrator = narratorGo.AddComponent<Narrator>();
+            SetField(narrator, "database", dialogue.database);
+            SetField(narrator, "settings", dialogue.settings);
+            SetField(narrator, "voice", voice);
+            SetField(narrator, "subtitles", view);
+        }
+
+        static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
         // ---------------------------------------------------------------- Kayak scene
 
         static void BuildKayakScene(Scene scene, Materials mats, GameObject kayakPrefab, TrashType[] types)
@@ -615,6 +712,10 @@ namespace CleanWaters.EditorTools
             PlaceCluster(trash, new Vector3(-4f, 0f, 9f), bottle, bag, bottle);
             PlaceCluster(trash, new Vector3(6f, 0f, 14f), bag, glasses, bottle, bag);
             PlaceCluster(trash, new Vector3(-2f, 0f, 22f), bottle, bag, glasses);
+
+            // Phase 3 check: Sebastian's intro + first instruction.
+            var demo = new GameObject("Narrator Demo (sandbox only)").AddComponent<NarratorDemo>();
+            SetField(demo, "narrator", kayak.GetComponentInChildren<Narrator>());
 
             EditorSceneManager.SaveScene(scene, ScenesDir + "/Sandbox_Kayak.unity");
         }

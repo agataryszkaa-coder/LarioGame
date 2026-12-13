@@ -1,0 +1,108 @@
+id,speaker,it,en,notes
+# Scene 0: language,,,,
+NAR_LANG_01,Narrator,"Scegli la lingua. Choose your language.","Scegli la lingua. Choose your language.",Same text in both: plays before a language is chosen
+# Scene 1: intro,,,,
+SEB_INTRO_01,Sebastian,"Wow! Ce l'hai fatta ad arrivare in mezzo al lago.","Wow! You already made it to the middle of the lake.",
+SEB_INTRO_02,Sebastian,"Fammi indovinare. Vuoi aiutare a ridare bellezza al nostro lago, vero?","Let me guess. You want to help bring the beauty back to our lake, right?",
+SEB_INTRO_03,Sebastian,"Io sono Sebastian. Gabbiano. Esperto del lago. Ed esperto di volontari che si arrendono.","I'm Sebastian. Seagull. Lake expert. And expert in volunteers who give up.",
+SEB_INTRO_04,Sebastian,"Allora, fammi vedere come usi la pagaia!","So, show me your kayaking skills!",
+SEB_INTRO_05,Sebastian,"E ricorda: il lago va pulito in 4 giorni. Prima della grande Festa del Lago.","And remember: the lake must be cleaned in 4 days. Right before the grand Feast of the Lake.",
+SEB_INTRO_06,Sebastian,"Hai sentito anche tu? No? Meglio così. Non è ancora il momento.","Did you feel that too? No? Better that way. It's not time yet.",After the Lario hint
+SEB_INTRO_07,Sebastian,"Questo lago è più vecchio di tutti noi. E si ricorda tutto.","This lake is older than all of us. And it remembers everything.",
+# Scene 2: tutorial,,,,
+SEB_TUT_01,Sebastian,"Vedi quel cerchio sull'acqua? Tieni premuto il tasto laterale e rema. Vai dritto.","See that circle on the water? Hold the side button and paddle. Go straight.",Step 1
+SEB_TUT_01_REPEAT,Sebastian,"Tieni premuto. Rema. Avanti.","Hold. Paddle. Forward.",Step 1 short repeat
+SEB_TUT_02,Sebastian,"Ora a destra. Rema solo a sinistra per girare a destra.","Now to the right. Paddle only on the left to turn right.",Step 2
+SEB_TUT_03,Sebastian,"E adesso a sinistra. Hai capito il trucco.","And now to the left. You've got the trick.",Step 3
+SEB_TUT_04,Sebastian,"Ecco il primo rifiuto. Una bottiglia. Che originalità.","Here's your first piece of trash. A bottle. How original.",Step 4
+SEB_TUT_05,Sebastian,"Lascia il tasto laterale. Punta la bottiglia e premi il grilletto.","Let go of the side button. Point at the bottle and press the trigger.",Step 4 instruction
+SEB_TUT_06,Sebastian,"Cinquanta monete. Non spenderle tutte in patatine.","Fifty coins. Don't spend them all on chips.",Step 5
+SEB_TUT_07,Sebastian,"Non male. Per niente male. Guarda la mappa sulla punta del kayak. Puoi allenarti ancora qui.","Not bad. Not bad at all. Look at the map on the front of the kayak. You can keep practising here.",Step 6
+SEB_TUT_08,Sebastian,"Quando te la senti, apri la mappa del lago e scegli Lecco.","When you're ready, open the lake map and choose Lecco.",Step 7
+# Scene 3: characters and map,,,,
+SEB_CHAR_01,Sebastian,"Puoi cambiare compagno di viaggio. Lo svasso è veloce. L'airone vede lontano. E io? Io sono gratis. E insostituibile.","You can change travel buddy. Bob is fast. The heron sees far. And me? I'm free. And irreplaceable.","PLAN Part E Q3: IT says grebe (svasso), Bob is a nutria. P to decide"
+SEB_CHAR_02,Sebastian,"Ti mancano ancora delle monete. Raccogli altri rifiuti.","You still need more coins. Pick up more trash.",
+SEB_MAP_01,Sebastian,"Quattro giorni, quattro paesi. Si comincia da Lecco. Casa mia, più o meno.","Four days, four towns. We start from Lecco. My home, more or less.",Map opened before Level 1
+# Every level,,,,
+SEB_FAIL_01,Sebastian,"Il lago è ancora sporco. Tranquillità: l'ultimo volontario non ci ha nemmeno riprovato. Tu sì, vero?","The lake is still dirty. Relax: the last volunteer didn't even try again. You will, right?",
+SEB_FAIL_TARGET_01,Sebastian,"Questa volta ne bastano {0}.","This time, {0} are enough.",{0} = new target
+SEB_SORT_WRONG_CERAMIC_01,Sebastian,"Allora, la ceramica non va nel vetro, riprova.","Well, ceramics is not glass, is it? Try again.",Wrong-bin hint example
+SEB_SUMMARY_01,Sebastian,"Hai evitato al lago fino a {0} anni di inquinamento.","You saved the lake from up to {0} years of pollution.",{0} = biggest years number
+# Level 1: Lecco,,,,
+SEB_L1_START_01,Sebastian,"Eccoci a Lecco. Giorno uno.","Here we are in Lecco. Day one.",
+SEB_L1_START_02,Sebastian,"L'ultimo volontario è durato dieci minuti. Vediamo se fai di meglio.","The last volunteer lasted ten minutes. Let's see if you do better.",
+SEB_L1_MID_01,Sebastian,"Metà fatta. Sono... leggermente impressionato.","Halfway there. I'm... slightly impressed.",
+SEB_L1_MINUTE_01,Sebastian,"Manca un minuto. Niente panico. Io sono calmissimo.","One minute left. No panic. I'm perfectly calm.",
+SEB_L1_TREASURE_01,Sebastian,"Aspetta. Il lago ti restituisce qualcosa. Guarda!","Wait. The lake is giving something back. Look!",
+SEB_L1_TREASURE_02,Sebastian,"Una vecchia barca di legno! Qui la chiamano ""lucia"", come la ragazza dei Promessi Sposi.","An old wooden boat! Here they call it a ""lucia"", like the girl in The Betrothed.",Fact to verify (GDD)
+SEB_L1_TREASURE_03,Sebastian,"Nel libro, Lucia lascia il suo paese in barca, di notte, su questo lago. Chissà chi remava su questa.","In the book, Lucia leaves her village by boat, at night, on this lake. I wonder who paddled this one.",
+SEB_L1_LARIO_01,Sebastian,"Niente. Solo un po' di vento.","Nothing. Just a bit of wind.",
+SEB_L1_END_01,Sebastian,"Bene. Il lago respira un po' meglio. Domani: Varenna. Non farmi aspettare.","Good. The lake breathes a little better. Tomorrow: Varenna. Don't keep me waiting.",
+SEB_L1_FAILHINT_01,Sebastian,"Guarda la mappa sulla punta del kayak. I puntini ti dicono dove andare.","Look at the map on the front of the kayak. The dots tell you where to go.",
+# Level 2: Varenna,,,,
+SEB_L2_START_01,Sebastian,"Ci sei ancora. Davvero. Nessuno torna mai il secondo giorno.","You're still here. Really. Nobody ever comes back on day two.",
+SEB_L2_START_02,Sebastian,"Occhio ai traghetti. Le onde spostano i rifiuti. Guarda sempre la mappa.","Watch out for the ferries. The waves move the trash around. Always check the map.",
+SEB_L2_MID_01,Sebastian,"Metà lago pulito. I pescatori di qui ti farebbero un applauso.","Half the lake is clean. The fishermen here would give you a round of applause.",
+SEB_L2_FERRY_01,Sebastian,"Arriva il traghetto! Tranquillità, il kayak non si ribalta.","Here comes the ferry! Don't worry, the kayak won't tip over.",First time only
+SEB_L2_RAEE_01,Sebastian,"Un vecchio telefono! Questo non va in nessun sacco: va al centro di raccolta.","An old phone! This doesn't go in any bag: it goes to the collection centre.",First RAEE item
+SEB_L2_TREASURE_01,Sebastian,"Guarda nell'acqua: sale qualcosa di bianco.","Look in the water: something white is rising.",
+SEB_L2_TREASURE_02,Sebastian,"Una statua di marmo! Viene dai giardini di Villa Monastero, lì sulla riva.","A marble statue! It comes from the gardens of Villa Monastero, right there on the shore.",
+SEB_L2_TREASURE_03,Sebastian,"Forse una tempesta l'ha fatta cadere in acqua tanti anni fa. Ora ha di nuovo visite.","Maybe a storm knocked it into the water many years ago. Now it has visitors again.",
+SEB_L2_LARIO_01,Sebastian,"Hai visto? Cioè... no. Niente. Andiamo avanti.","Did you see? I mean... no. Nothing. Let's keep going.",
+SEB_L2_END_01,Sebastian,"Due giorni su quattro. Non dirlo a nessuno, ma comincio a crederci.","Two days out of four. Don't tell anyone, but I'm starting to believe in you.",
+SEB_L2_FAILHINT_01,Sebastian,"Quando passa il traghetto, aspetta un attimo. Poi guarda dove sono finiti i rifiuti.","When the ferry passes, wait a moment. Then look where the trash ended up.",
+# Level 3: Como,,,,
+SEB_L3_START_01,Sebastian,"Como. Città di Alessandro Volta, quello della pila. E dei rifiuti sul lungolago, purtroppo.","Como. City of Alessandro Volta, the battery inventor. And of trash on the lakefront, sadly.",
+SEB_L3_START_02,Sebastian,"Oggi c'è il vetro. Il vetro affonda. Prendilo quando il contorno diventa arancione.","Today there's glass. Glass sinks. Grab it when its outline turns orange.",
+SEB_L3_START_03,Sebastian,"E vedi quelle frecce sull'acqua? Corrente. Rema con calma, ce la fai.","And see those arrows on the water? Current. Paddle calmly, you can do it.",
+SEB_L3_MID_01,Sebastian,"Non è che sono fiero di te. È il sole che mi fa brillare gli occhi.","It's not that I'm proud of you. It's the sun making my eyes shine.",
+SEB_L3_GLASS_01,Sebastian,"Quella bottiglia sta affondando! Puntala e prendila. Niente fretta, risale.","That bottle is sinking! Point at it and grab it. No rush, it comes back up.",First time only
+SEB_L3_TREASURE_01,Sebastian,"Hai visto quella luce sott'acqua? Guarda!","Did you see that light underwater? Look!",
+SEB_L3_TREASURE_02,Sebastian,"Una macchina elettrica gigante! Ruote, vasi di vetro, una manovella.","A giant electric machine! Wheels, glass jars, a crank.",
+SEB_L3_TREASURE_03,Sebastian,"Al centro c'è un elettroforo. Volta l'ha inventato per creare elettricità statica. Questa macchina è un sogno ispirato a lui.","In the middle there's an electrophorus. Volta invented it to make static electricity. This machine is a dream inspired by him.",
+SEB_L3_LARIO_01,Sebastian,"Si sta svegliando...","It's waking up...",
+SEB_L3_LARIO_02,Sebastian,"Ho detto qualcosa? Non ho detto niente.","Did I say something? I didn't say anything.",
+SEB_L3_END_01,Sebastian,"Tre giorni. Ancora uno. Domani si va in cima al lago, a Colico. Dormi bene.","Three days. One more. Tomorrow we go to the top of the lake, to Colico. Sleep well.",
+SEB_L3_FAILHINT_01,Sebastian,"Prendi prima il vetro, poi la plastica. La plastica galleggia, aspetta.","Get the glass first, then the plastic. Plastic floats, it can wait.",
+# Interlude: the night before Colico,,,,
+SEB_NIGHT_01,Sebastian,"Va bene. Ti devo dire una cosa. Il primo giorno l'hai sentito anche tu, vero? Quel vento.","All right. I have to tell you something. On the first day, you felt it too, right? That wind.",
+SEB_NIGHT_02,Sebastian,"C'è una leggenda. Lo spirito del lago si chiama Lario. Nessuno l'ha mai visto. Ma si sente.","There's a legend. The spirit of the lake is called the Lario. Nobody has ever seen it. But you can feel it.",
+SEB_NIGHT_03,Sebastian,"Quando il lago è sporco, il Lario dorme: niente vento, acqua grigia. Quando qualcuno se ne prende cura, si sveglia.","When the lake is dirty, the Lario sleeps: no wind, grey water. When someone takes care of it, it wakes up.",
+SEB_NIGHT_04,Sebastian,"E i tesori che hai trovato? La leggenda dice che il lago restituisce quello che custodisce a chi lo tratta bene.","And the treasures you found? The legend says the lake gives back what it keeps to those who treat it well.",
+SEB_NIGHT_05,Sebastian,"Tanti anni fa gli ho fatto una promessa: trovare qualcuno che non si arrende.","Many years ago I made it a promise: to find someone who doesn't give up.",
+SEB_NIGHT_06,Sebastian,"Tutti gli altri se ne sono andati. Per questo sono... così. Simpatico.","All the others left. That's why I'm... like this. Charming.",
+SEB_NIGHT_07,Sebastian,"Il vento va verso Colico. L'ultima parte sporca del lago è lì. Se la pulisci, si sveglia del tutto. Giusto in tempo per la festa.","The wind is going toward Colico. The last dirty part of the lake is there. If you clean it, it wakes up completely. Just in time for the feast.",
+SEB_NIGHT_08,Sebastian,"Domani. Ultimo giorno. Non deludermi. Cioè... non deluderlo.","Tomorrow. Last day. Don't let me down. I mean... don't let it down.",
+# Level 4: Colico,,,,
+SEB_L4_START_01,Sebastian,"Colico. Ultimo giorno. Domani c'è la Festa del Lago.","Colico. Last day. Tomorrow is the Feast of the Lake.",
+SEB_L4_START_02,Sebastian,"Qui c'è la nebbia. Non vedi i rifiuti? La mappa sì. Fidati della mappa.","There's fog here. Can't see the trash? The map can. Trust the map.",
+SEB_L4_MID_01,Sebastian,"Non sono preoccupato. I gabbiani non si preoccupano. Però sbrigati. Cioè, con calma.","I'm not worried. Seagulls don't worry. But hurry. I mean, take your time. But not too much.",
+SEB_L4_TREASURE_01,Sebastian,"La nebbia se ne va. Guarda sotto il forte!","The fog is lifting. Look below the fort!",
+SEB_L4_TREASURE_02,Sebastian,"Un cannone! Viene dal Forte di Fuentes, lassù sulla collina.","A cannon! It comes from the Forte di Fuentes, up there on the hill.",
+SEB_L4_TREASURE_03,Sebastian,"Tanto tempo fa qui c'erano i soldati spagnoli. Oggi c'è solo un gabbiano. Molto più simpatico.","A long time ago, Spanish soldiers were here. Today there's only a seagull. Much nicer.",
+SEB_L4_LARIO_01,Sebastian,"Lo senti? Si sta svegliando davvero. Manca pochissimo.","Can you feel it? It's really waking up. Almost there.",
+SEB_L4_END_01,Sebastian,"Quattro giorni. Quattro paesi. Il lago è pulito.","Four days. Four towns. The lake is clean.",
+SEB_L4_END_02,Sebastian,"Non dico niente. Te lo dico domani, alla festa.","I'm not saying anything. I'll tell you tomorrow, at the feast.",
+SEB_L4_FAILHINT_01,Sebastian,"Nella nebbia segui i puntini sulla mappa, uno alla volta.","In the fog, follow the dots on the map, one at a time.",
+# Scene 4: the Feast,,,,
+SEB_FEAST_01,Sebastian,"Guarda il lago. Quattro giorni fa era grigio. Adesso guardalo.","Look at the lake. Four days ago it was grey. Now look at it.",
+SEB_FEAST_02,Sebastian,"La barca di Lecco. Ha portato tante persone su questo lago. Adesso riposa qui.","The boat from Lecco. It carried many people on this lake. Now it rests here.",Stand: boat
+SEB_FEAST_03,Sebastian,"La statua di Varenna. Torna a guardare i giardini, come una volta.","The statue from Varenna. Back to looking at the gardens, like before.",Stand: statue
+SEB_FEAST_04,Sebastian,"La macchina di Como. Un sogno ispirato a Volta. Ancora fa scintille.","The machine from Como. A dream inspired by Volta. It still sparks.",Stand: machine
+SEB_FEAST_05,Sebastian,"Il cannone di Colico. Non spara più. Meglio così.","The cannon from Colico. It doesn't fire anymore. Better that way.",Stand: cannon
+SEB_FEAST_06,Sebastian,"Sai, tutti gli altri volontari se ne sono andati. Tu no.","You know, all the other volunteers left. You didn't.",
+SEB_FEAST_07,Sebastian,"Non è che ti voglio bene. È che il lago ti vuole bene. E io sono il lago. Più o meno.","It's not that I like you. It's that the lake likes you. And I am the lake. More or less.",
+SEB_FEAST_08,Sebastian,"Grazie. L'ho detto. Non lo ripeto.","Thank you. I said it. I won't say it again.",
+SEB_FEAST_09,Sebastian,"Guarda laggiù.","Look over there.",
+SEB_FEAST_10,Sebastian,"Lo senti? È il Lario. Sveglio. Non lo sentivo così da tanti anni.","Feel that? It's the Lario. Awake. I haven't felt it like this in years.",
+SEB_FEAST_11,Sebastian,"Ti ringrazia anche lui. Lui è più educato di me.","It thanks you too. It has better manners than me.",
+SEB_FEAST_12,Sebastian,"Promessa mantenuta, vecchio mio.","Promise kept, old friend.",
+# Trash cards (read by the calm narrator voice),,,,
+CARD_PLASTIC_BOTTLE,Narrator,"Bottiglia di plastica: si rompe in microplastiche che possono entrare nella catena alimentare.","Plastic bottle: breaks down into microplastics that can enter the food chain.",
+CARD_PLASTIC_BAG,Narrator,"Sacchetto di plastica: pesci e uccelli lo scambiano per cibo.","Plastic bag: fish and birds mistake it for food.",
+CARD_GLASS_BOTTLE,Narrator,"Bottiglia di vetro: non si rovina quasi mai, ma si ricicla benissimo.","Glass bottle: it almost never breaks down, but it recycles very well.",
+CARD_GLASS_JAR,Narrator,"Barattolo di vetro: si ricicla all'infinito, ma solo senza coperchio.","Glass jar: it can be recycled forever, but only without its lid.",
+CARD_SUNGLASSES,Narrator,"Occhiali da sole: plastica e lenti insieme, non si possono riciclare.","Sunglasses: plastic and lenses together, they can't be recycled.",
+CARD_CERAMIC_MUG,Narrator,"Tazza di ceramica: non va nel vetro! Rovina il vetro riciclato.","Ceramic mug: it doesn't go in glass! It spoils recycled glass.",
+CARD_OLD_PHONE,Narrator,"Vecchio telefono con cuffie: contiene metalli preziosi e sostanze nocive. Va portato al centro di raccolta.","Old phone with headphones: it contains precious metals and harmful substances. It goes to the collection centre.",
+CARD_OLD_HAIRDRYER,Narrator,"Vecchio asciugacapelli: anche rotto, è pieno di metalli e fili che si possono recuperare. Va al centro di raccolta.","Old hairdryer: even broken, it's full of metal and wires that can be recovered. It goes to the collection centre.",
