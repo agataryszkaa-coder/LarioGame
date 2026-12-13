@@ -81,6 +81,7 @@ namespace CleanWaters.EditorTools
                 EnsureMinimapTexture();
                 EnsureCharacters(mats);
                 EnsureGameConfig();
+                EnsureEnvironmentPalette();
                 AssetDatabase.SaveAssets();
             }
 
@@ -179,6 +180,7 @@ namespace CleanWaters.EditorTools
             public readonly Material minimapDot, minimapKayak;
             public readonly Material mapGround, mapWater, mapMountain, mapArea, mapOutline, cloud, padlock, rune, bob, ada;
             public readonly Material gullWhite, gullGrey, beak, statue, waterDull, skyGrey, larioRing, tutorialCircle;
+            public readonly Material bird, binGreen, person1, person2, person3;
 
             public Materials()
             {
@@ -237,6 +239,13 @@ namespace CleanWaters.EditorTools
                 skyGrey = GreySky("Sky_Grey");
                 larioRing = FadingLine("Lario_Ring");
                 tutorialCircle = FadingLine("Tutorial_Circle");
+
+                // Phase 7: life that comes back.
+                bird = Lit("Bird", new Color(0.18f, 0.18f, 0.2f));
+                binGreen = Lit("Bin_Public", new Color(0.2f, 0.5f, 0.3f));
+                person1 = Lit("Person_1", new Color(0.85f, 0.35f, 0.3f));
+                person2 = Lit("Person_2", new Color(0.3f, 0.5f, 0.85f));
+                person3 = Lit("Person_3", new Color(0.95f, 0.8f, 0.3f));
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -834,7 +843,7 @@ namespace CleanWaters.EditorTools
 
         // ---------------------------------------------------------------- shared helpers
 
-        static void AddSun()
+        static Light AddSun()
         {
             var sun = new GameObject("Sun");
             var light = sun.AddComponent<Light>();
@@ -842,6 +851,7 @@ namespace CleanWaters.EditorTools
             light.intensity = 1.2f;
             light.shadows = LightShadows.Soft;
             sun.transform.rotation = Quaternion.Euler(45f, -30f, 0f);
+            return light;
         }
 
         static void AddSimulatorSpawner()

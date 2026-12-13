@@ -5,7 +5,7 @@ namespace CleanWaters.Level
 {
     /// <summary>
     /// The level's secret (GDD "The secret"): hidden on the lake bottom, it rises slowly
-    /// after a won level. Story prop only.
+    /// after a won level and stays up on later visits (the lake keeps what it gave back). Story prop only.
     /// </summary>
     public class TreasureRiser : MonoBehaviour
     {
@@ -14,13 +14,21 @@ namespace CleanWaters.Level
         [SerializeField] float hiddenDepth = -3f;
         [SerializeField] float shownHeight = 0.15f;
         [SerializeField, Min(0.5f)] float riseSeconds = 4f;
+        [Tooltip("Level id: once its treasure was found, it already floats on later visits.")]
+        [SerializeField] string levelId;
 
         public bool HasRisen { get; private set; }
 
-        void Awake() => SetHeight(hiddenDepth);
+        void Awake()
+        {
+            bool found = !string.IsNullOrEmpty(levelId) && Core.GameSession.HasTreasure(levelId);
+            SetHeight(found ? shownHeight : hiddenDepth);
+            HasRisen = found;
+        }
 
         public IEnumerator Rise()
         {
+            if (HasRisen) yield break; // found on an earlier visit: it is already up
             for (float t = 0f; t < riseSeconds; t += Time.deltaTime)
             {
                 float k = t / riseSeconds;

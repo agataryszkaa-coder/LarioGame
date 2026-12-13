@@ -5,8 +5,9 @@ namespace CleanWaters.Core
 {
     /// <summary>
     /// The Lario moment (GDD "The Lario hint"): the lake "breathes".
-    /// A ring of ripples moves slowly outward from the kayak, a warm wind sound rises and fades,
-    /// and both controllers vibrate softly in the same rhythm (skipped when haptics are off).
+    /// A ring of ripples moves slowly outward from the kayak, a gust of light particles blows past,
+    /// a warm wind sound rises and fades, and both controllers vibrate softly in the same rhythm
+    /// (the vibration is skipped when haptics are off).
     /// One reusable effect: every Lario moment calls <see cref="Play"/>, a little stronger and longer each time.
     /// Nothing moves the kayak: the ripples are only a picture.
     /// </summary>
@@ -22,6 +23,8 @@ namespace CleanWaters.Core
         [Tooltip("Wind sound (D). Missing clip = silent, no error.")]
         [SerializeField] AudioSource wind;
         [SerializeField, Range(0f, 1f)] float windVolume = 0.6f;
+        [Tooltip("Gust of light particles blowing past the kayak.")]
+        [SerializeField] ParticleSystem gust;
 
         const int RingPoints = 64;
 
@@ -61,6 +64,7 @@ namespace CleanWaters.Core
                 wind.Play();
             }
             ring.enabled = true;
+            if (gust != null) gust.Play();
 
             const float hapticStep = 0.1f;
             float nextHaptic = 0f;
@@ -78,16 +82,17 @@ namespace CleanWaters.Core
                 yield return null;
             }
 
-            ring.enabled = false;
-            if (wind != null) wind.Stop();
-            IsPlaying = false;
+            StopEffects();
         }
 
         /// <summary>Stop at once (skip). Call after stopping the coroutine that runs <see cref="Play"/>.</summary>
-        public void Stop()
+        public void Stop() => StopEffects();
+
+        void StopEffects()
         {
             ring.enabled = false;
             if (wind != null) wind.Stop();
+            if (gust != null) gust.Stop(true, ParticleSystemStopBehavior.StopEmitting);
             IsPlaying = false;
         }
 

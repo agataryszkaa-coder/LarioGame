@@ -31,27 +31,28 @@ namespace CleanWaters.EditorTools
             public float time;
             public string[] start, treasure, success;
             public string mid, minute, lario, failHint;
+            public float larioStrength, larioSeconds; // each Lario moment a little longer (GDD)
         }
 
         // GDD "Lake map" + level pages. Lines that do not exist in the CSV yet stay empty.
         static readonly LevelDef[] LevelDefs =
         {
-            new LevelDef { id = "LECCO", file = "Level_Lecco", nameIt = "Lecco", nameEn = "Lecco", day = 1,
+            new LevelDef { id = "LECCO", larioStrength = 0.2f, larioSeconds = 2.5f, file = "Level_Lecco", nameIt = "Lecco", nameEn = "Lecco", day = 1,
                 rankIt = "Kayaker Principiante", rankEn = "Beginner Kayaker", scene = "Level1_Lecco", time = 300f, trash = 10,
                 story = "MAP_L1_STORY", start = new[] { "SEB_L1_START_01", "SEB_L1_START_02" }, mid = "SEB_L1_MID_01",
                 minute = "SEB_L1_MINUTE_01", treasure = new[] { "SEB_L1_TREASURE_01", "SEB_L1_TREASURE_02", "SEB_L1_TREASURE_03" },
                 lario = "SEB_L1_LARIO_01", success = new[] { "SEB_L1_END_01" }, failHint = "SEB_L1_FAILHINT_01" },
-            new LevelDef { id = "VARENNA", file = "Level_Varenna", nameIt = "Varenna", nameEn = "Varenna", day = 2,
+            new LevelDef { id = "VARENNA", larioStrength = 0.25f, larioSeconds = 3f, file = "Level_Varenna", nameIt = "Varenna", nameEn = "Varenna", day = 2,
                 rankIt = "Pescatore", rankEn = "Fisherman", scene = "Level2_Varenna", time = 285f, trash = 12,
                 story = "MAP_L2_STORY", start = new[] { "SEB_L2_START_01", "SEB_L2_START_02" }, mid = "SEB_L2_MID_01",
                 minute = "", treasure = new[] { "SEB_L2_TREASURE_01", "SEB_L2_TREASURE_02", "SEB_L2_TREASURE_03" },
                 lario = "SEB_L2_LARIO_01", success = new[] { "SEB_L2_END_01" }, failHint = "SEB_L2_FAILHINT_01" },
-            new LevelDef { id = "COMO", file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
+            new LevelDef { id = "COMO", larioStrength = 0.3f, larioSeconds = 3.5f, file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
                 rankIt = "Custode Esperto", rankEn = "Advanced Janitor", scene = "Level3_Como", time = 270f, trash = 14,
                 story = "MAP_L3_STORY", start = new[] { "SEB_L3_START_01", "SEB_L3_START_02", "SEB_L3_START_03" }, mid = "SEB_L3_MID_01",
                 minute = "", treasure = new[] { "SEB_L3_TREASURE_01", "SEB_L3_TREASURE_02", "SEB_L3_TREASURE_03" },
                 lario = "SEB_L3_LARIO_01", success = new[] { "SEB_L3_END_01" }, failHint = "SEB_L3_FAILHINT_01" },
-            new LevelDef { id = "COLICO", file = "Level_Colico", nameIt = "Colico", nameEn = "Colico", day = 4,
+            new LevelDef { id = "COLICO", larioStrength = 0.35f, larioSeconds = 4.5f, file = "Level_Colico", nameIt = "Colico", nameEn = "Colico", day = 4,
                 rankIt = "Esploratore del Lago Pro", rankEn = "Pro Lake Explorer", scene = "Level4_Colico", time = 255f, trash = 16,
                 story = "MAP_L4_STORY", start = new[] { "SEB_L4_START_01", "SEB_L4_START_02" }, mid = "SEB_L4_MID_01",
                 minute = "", treasure = new[] { "SEB_L4_TREASURE_01", "SEB_L4_TREASURE_02", "SEB_L4_TREASURE_03" },
@@ -91,16 +92,24 @@ namespace CleanWaters.EditorTools
                 if (string.IsNullOrEmpty(level.sceneName)) level.sceneName = def.scene;
                 if (string.IsNullOrEmpty(level.previewLineId)) level.previewLineId = def.story;
                 if (level.previewTrashCount == 0) level.previewTrashCount = def.trash;
+                // Lario strength/length: only replaced while still the untouched defaults (0.25 / 2 s).
+                if (isNew || Mathf.Approximately(level.larioSeconds, 2f) && Mathf.Approximately(level.larioHapticStrength, 0.25f))
+                {
+                    level.larioHapticStrength = def.larioStrength;
+                    level.larioSeconds = def.larioSeconds;
+                }
                 EditorUtility.SetDirty(level);
             }
         }
 
         static void BuildLeccoScene(Scene scene, Materials mats, GameObject kayakPrefab, TrashType[] types)
         {
-            AddSun();
+            var sun = AddSun();
             AddSimulatorSpawner();
             AddLakeAndMountains(mats);
             AddLeccoShore(mats);
+            AddEnvironment(mats, sun);   // grey and dull until the lake gets cleaner (Phase 7)
+            AddLeccoLife(mats, Vector3.zero);
 
             var kayakGo = (GameObject)PrefabUtility.InstantiatePrefab(kayakPrefab, scene);
             kayakGo.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -289,6 +298,9 @@ namespace CleanWaters.EditorTools
 
             var riser = boat.AddComponent<TreasureRiser>();
             SetField(riser, "treasure", boat.transform);
+            var so = new SerializedObject(riser);
+            so.FindProperty("levelId").stringValue = "LECCO";
+            so.ApplyModifiedPropertiesWithoutUndo();
             return riser;
         }
     }

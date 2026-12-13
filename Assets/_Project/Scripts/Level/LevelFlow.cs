@@ -71,6 +71,7 @@ namespace CleanWaters.Level
         bool midSaid;
         bool minuteSaid;
         bool finishRequested;
+        bool treasureFoundBefore;
 
         Narrator Narrator => Narrator.Instance;
 
@@ -95,6 +96,7 @@ namespace CleanWaters.Level
             Total = TrashItem.Floating.Count;
             Target = GameSession.GetRetryTarget(level.id, Total);
             coinsAtStart = GameSession.Coins;
+            treasureFoundBefore = GameSession.HasTreasure(level.id);
             TimeLeft = level.timeLimit;
             hud.SetTotal(Total);
             if (menus != null) menus.SetAvailable(false);
@@ -267,14 +269,18 @@ namespace CleanWaters.Level
         // 6. Treasure (won only): the lake gives something back, then a small Lario moment.
         IEnumerator ShowTreasure()
         {
-            var lines = level.treasureLines;
-            if (lines.Length > 0) Say(lines[0]);
-            yield return WaitForNarrator();
+            // Replays: the treasure already floats there, so no second "look what the lake gives back".
+            if (!treasureFoundBefore)
+            {
+                var lines = level.treasureLines;
+                if (lines.Length > 0) Say(lines[0]);
+                yield return WaitForNarrator();
 
-            if (treasure != null) yield return treasure.Rise();
+                if (treasure != null) yield return treasure.Rise();
 
-            for (int i = 1; i < lines.Length; i++) Say(lines[i]);
-            yield return WaitForNarrator();
+                for (int i = 1; i < lines.Length; i++) Say(lines[i]);
+                yield return WaitForNarrator();
+            }
 
             // Lario echo: the same effect as in the intro, a little stronger each level.
             if (lario != null) yield return lario.Play(level.larioHapticStrength, level.larioSeconds);

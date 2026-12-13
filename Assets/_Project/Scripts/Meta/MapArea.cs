@@ -28,21 +28,28 @@ namespace CleanWaters.Meta
         [SerializeField] Color openColor = new Color(0.35f, 0.7f, 0.95f);
         [SerializeField] Color lockedColor = new Color(0.35f, 0.37f, 0.4f);
         [SerializeField] Color finishedColor = new Color(0.2f, 0.75f, 1f);
+        [Tooltip("Finished but only partly restored: water not yet fully blue.")]
+        [SerializeField] Color partialColor = new Color(0.3f, 0.6f, 0.7f);
         [SerializeField] GameObject outline;
         [SerializeField] GameObject padlock;
         [SerializeField] GameObject star;
         [SerializeField] GameObject treasureIcon;
-        [Tooltip("Cloud over the area: thins out (hides) once the level is finished.")]
+        [Tooltip("Cloud over the area (GDD: weather follows progress): full while polluted, thin when partly restored, gone when clean.")]
         [SerializeField] GameObject cloud;
+        [SerializeField, Range(0.1f, 1f)] float partialCloudSize = 0.55f;
         [SerializeField, Min(0.1f)] float blinkSeconds = 1f;
 
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         MaterialPropertyBlock block;
         int hoveredBy;
+        Vector3 cloudScale;
+        bool cloudScaleKnown;
 
         public LevelData Level => level;
         public State CurrentState { get; private set; } = State.Locked;
         public bool HasTreasure { get; private set; }
+        /// <summary>The area's best result so far (map weather).</summary>
+        public Outcome Cleanliness { get; private set; }
         /// <summary>The level's scene exists (false = "coming soon" while the level is not built yet).</summary>
         public bool CanLoad { get; private set; }
         public bool IsHovered => hoveredBy > 0;
@@ -54,6 +61,8 @@ namespace CleanWaters.Meta
             CurrentState = state;
             HasTreasure = hasTreasure;
             CanLoad = canLoad;
+            Cleanliness = level != null ? World.EnvironmentState.AreaState(level.id) : Outcome.Polluted;
+            bool partlyRestored = state == State.Finished && Cleanliness == Outcome.Partial;
 
             block ??= new MaterialPropertyBlock();
             if (area != null)
@@ -62,7 +71,7 @@ namespace CleanWaters.Meta
                 block.SetColor(BaseColor, state switch
                 {
                     State.Locked => lockedColor,
-                    State.Finished => finishedColor,
+                    State.Finished => partlyRestored ? partialColor : finishedColor,
                     _ => openColor,
                 });
                 area.SetPropertyBlock(block);
@@ -70,7 +79,12 @@ namespace CleanWaters.Meta
             if (padlock != null) padlock.SetActive(state == State.Locked);
             if (star != null) star.SetActive(state == State.Finished);
             if (treasureIcon != null) treasureIcon.SetActive(hasTreasure);
-            if (cloud != null) cloud.SetActive(state != State.Finished);
+            if (cloud != null)
+            {
+                if (!cloudScaleKnown) { cloudScale = cloud.transform.localScale; cloudScaleKnown = true; }
+                cloud.SetActive(Cleanliness != Outcome.Clean);
+                cloud.transform.localScale = cloudScale * (Cleanliness == Outcome.Partial ? partialCloudSize : 1f);
+            }
             UpdateOutline();
         }
 

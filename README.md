@@ -71,6 +71,26 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 - **Returning players** (tutorial done) go from the language panel straight to practice, with the menus open.
 - `LarioEffect` (on the kayak) is the one reusable Lario moment: the intro and every won level use it.
 
+## The lake gets cleaner (Phase 7)
+- **One number per area**: its best result so far (polluted → partly restored → clean), from the save.
+  The whole lake = the 4 areas added up (0..1, partly restored counts half). A worse replay never makes it dirty again.
+  Code: `World/EnvironmentState`.
+- **Look**: `World/EnvironmentController` (one per scene) blends sky, water colour, fog, sunlight, ambient light and
+  cloud cover between 3 looks in `Data/EnvironmentPalette.asset` (**D: tune the colours there**, it is never overwritten).
+  At the start of a scene the lake shows its state at once. After a won level it blends slowly to the new look.
+- **Life that comes back** (`World/ProgressFeature`, greybox marked `(E)`): on the Lecco side, the picnic litter on the shore
+  goes away and the family uses a new bin (Lecco partly restored), a grebe surfaces near the kayak (Lecco clean), birds
+  return (a quarter of the lake, more at 60 %), and a heron stands on the shore (half the lake). Bird song and church bells
+  play with them once D adds the clips (empty AudioSources are ready).
+- **Lake map weather**: a full cloud over unfinished areas, a thin one over partly restored areas, none over clean ones.
+  Partly restored areas are a greyer blue.
+- **Treasure**: it rises after the first win and then stays at the surface on later visits. Replays skip the
+  "the lake gives something back" lines.
+- **Lario moment** (`LarioEffect`, on the kayak): ripple ring, a gust of light particles, wind sound (D) and soft vibration.
+  Each level's strength and length are in its `Level_*.asset`: intro 2 s, Lecco 2.5 s, Varenna 3 s, Como 3.5 s, Colico 4.5 s.
+- **Preview without playing**: *Clean Waters → Lake State → Next Area → Partly Restored / Clean, Whole Lake Clean,
+  Back To Polluted*. It works live during Play, or changes the save file outside Play.
+
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
   Edit it in Google Sheets / LibreOffice and export as CSV (UTF-8). Rows whose id starts with `#` are comments.

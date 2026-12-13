@@ -69,8 +69,8 @@ namespace CleanWaters.Intro
         [SerializeField, Min(0f)] float stillnessSeconds = 1.5f;
 
         [Header("Lario hint (first time: soft and short)")]
-        [SerializeField, Range(0f, 1f)] float larioStrength = 0.2f;
-        [SerializeField, Min(0.5f)] float larioSeconds = 2.5f;
+        [SerializeField, Range(0f, 1f)] float larioStrength = 0.15f;
+        [SerializeField, Min(0.5f)] float larioSeconds = 2f;
 
         [Header("Practice")]
         [SerializeField, Min(0)] int practiceItems = 4;

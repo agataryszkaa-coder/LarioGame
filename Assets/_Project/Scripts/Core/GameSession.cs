@@ -88,6 +88,16 @@ namespace CleanWaters.Core
 
         public static bool HasTreasure(string levelId) => TryFindLevel(levelId, out var p) && p.treasureFound;
 
+        /// <summary>Forget all level results (finished, treasures, best scores, retry targets). Debug menu.</summary>
+        public static void ResetLevels()
+        {
+            Data.levels.Clear();
+            Changed?.Invoke();
+        }
+
+        /// <summary>Best outcome (Outcome as int), or -1 if never played. Reading never adds to the save.</summary>
+        public static int BestOutcome(string levelId) => TryFindLevel(levelId, out var p) ? p.bestOutcome : -1;
+
         /// <summary>Levels open in order: the first always, each next one once the one before is finished.</summary>
         public static bool IsUnlocked(IReadOnlyList<string> levelIdsInOrder, int index)
         {

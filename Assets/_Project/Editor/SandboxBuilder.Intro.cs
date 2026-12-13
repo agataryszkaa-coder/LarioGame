@@ -39,6 +39,7 @@ namespace CleanWaters.EditorTools
             SetField(lario, "center", kayak);
             SetField(lario, "ringMaterial", mats.larioRing);
             SetField(lario, "wind", wind);
+            SetField(lario, "gust", BuildLarioGust(kayak, mats));
 
             // Glowing markers on the controllers: grip (side) and trigger (front, under the index finger).
             var grips = new GameObject[2];
@@ -64,19 +65,14 @@ namespace CleanWaters.EditorTools
 
         static void BuildIntroScene(Scene scene, Materials mats, GameObject kayakPrefab, TrashType[] types)
         {
-            AddSun();
+            var sun = AddSun();
             AddSimulatorSpawner();
             AddLakeAndMountains(mats);
             AddLeccoShore(mats);
 
-            // GDD Scene 1: "The sky is grey, the water dull" (Phase 7 makes it brighter level by level).
-            GameObject.Find("Water").GetComponent<Renderer>().sharedMaterial = mats.waterDull;
-            RenderSettings.skybox = mats.skyGrey;
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = new Color(0.55f, 0.57f, 0.6f);
-            RenderSettings.fogStartDistance = 50f;
-            RenderSettings.fogEndDistance = 260f;
+            // GDD Scene 1: "The sky is grey, the water dull". It brightens with the lake's progress (Phase 7).
+            AddEnvironment(mats, sun);
+            AddLeccoLife(mats, Vector3.zero);
 
             var kayakGo = (GameObject)PrefabUtility.InstantiatePrefab(kayakPrefab, scene);
             kayakGo.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);

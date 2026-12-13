@@ -37,5 +37,5 @@ MonoBehaviour:
   - SEB_L4_END_01
   - SEB_L4_END_02
   failHintLine: SEB_L4_FAILHINT_01
-  larioHapticStrength: 0.25
-  larioSeconds: 2
+  larioHapticStrength: 0.35
+  larioSeconds: 4.5

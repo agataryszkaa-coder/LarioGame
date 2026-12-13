@@ -506,6 +506,12 @@ block Phases 0–3.
   so skipping the tutorial still lets you earn them, and replaying never pays twice.
 - Head look-around: at least 5 s **and** 60° of head turning, or 12 s at most (for players who keep still).
 
+**Decided by A in Phase 7 (change if the team disagrees):**
+- The look of the **whole lake** (sky, water, fog, clouds) follows the total progress of all 4 areas, so it adds up
+  ("after each level the whole lake keeps the improvement"). Local life (litter → bin, grebe) follows its own area.
+- An area keeps its **best** result: replaying worse never makes the lake dirtier. Partly restored counts half.
+- The treasure stays at the surface after it was found. Replays don't repeat the treasure lines, only the Lario echo.
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.
