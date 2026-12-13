@@ -491,6 +491,12 @@ block Phases 0–3.
 - Q6: mini-map lies **on the bow**.
 - Still open: Q3 (Bob nutria/grebe line), Q4 (auto-paddle button), Q5 (snap turn).
 
+**Decided by A in Phase 5 (change if the team disagrees):**
+- The lake map is an overlay inside the level scene, not a separate scene. Fade, then the camera draws only the map.
+- *Continue* and *Map* on the recap board both open the lake map. Buying a character also chooses it.
+- Character bars: speed multiplier = 1 + 0.06 per step (max 1.3 at 6/6). Mini-map radius = 12 m + 7 m per step.
+  The numbers live in `GameConfig`, so tune them after playtests.
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

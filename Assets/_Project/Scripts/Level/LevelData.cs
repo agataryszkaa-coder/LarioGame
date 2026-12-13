@@ -14,6 +14,14 @@ namespace CleanWaters.Level
         public string nameIt;
         public string nameEn;
         [Min(1)] public int day = 1;
+        [Tooltip("Scene to load from the lake map. Must be in Build Settings.")]
+        public string sceneName;
+
+        [Header("Lake map preview card")]
+        [Tooltip("Story line read when the level is pointed at on the map (MAP_Lx_STORY).")]
+        public string previewLineId;
+        [Tooltip("Items shown on the preview card (the level itself counts what it finds).")]
+        [Min(0)] public int previewTrashCount;
 
         [Header("Rank earned (IT / EN)")]
         public string rankIt;

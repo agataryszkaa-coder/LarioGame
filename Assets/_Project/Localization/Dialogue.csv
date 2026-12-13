@@ -23,6 +23,12 @@ SEB_TUT_08,Sebastian,"Quando te la senti, apri la mappa del lago e scegli Lecco.
 SEB_CHAR_01,Sebastian,"Puoi cambiare compagno di viaggio. Lo svasso è veloce. L'airone vede lontano. E io? Io sono gratis. E insostituibile.","You can change travel buddy. Bob is fast. The heron sees far. And me? I'm free. And irreplaceable.","PLAN Part E Q3: IT says grebe (svasso), Bob is a nutria. P to decide"
 SEB_CHAR_02,Sebastian,"Ti mancano ancora delle monete. Raccogli altri rifiuti.","You still need more coins. Pick up more trash.",
 SEB_MAP_01,Sebastian,"Quattro giorni, quattro paesi. Si comincia da Lecco. Casa mia, più o meno.","Four days, four towns. We start from Lecco. My home, more or less.",Map opened before Level 1
+SEB_CHAR_PRICE_01,Sebastian,"Costa {0} monete.","It costs {0} coins.","A wrote, P to review: said when a locked character is pressed"
+MAP_LOCKED,Narrator,"Bloccato.","Locked.",Lake map: pointing at a locked area
+MAP_L1_STORY,Narrator,"Lecco, ai piedi del Resegone. Qui Manzoni ha ambientato I promessi sposi.","Lecco, at the foot of the Resegone. Manzoni set The Betrothed here.",Lake map preview card
+MAP_L2_STORY,Narrator,"Un borgo di case colorate sull'acqua, con i giardini di Villa Monastero. Attenzione ai traghetti!","A village of colourful houses on the water, with the gardens of Villa Monastero. Watch out for ferries!",Lake map preview card
+MAP_L3_STORY,Narrator,"La città di Alessandro Volta, con il tempio dedicato a lui sul lungolago.","The city of Alessandro Volta, with a temple dedicated to him on the lakefront.",Lake map preview card
+MAP_L4_STORY,Narrator,"La punta nord del lago, tra montagne, vento e il vecchio Forte di Fuentes.","The north tip of the lake, among mountains, wind and the old Forte di Fuentes.",Lake map preview card
 # Every level,,,,
 SEB_FAIL_01,Sebastian,"Il lago è ancora sporco. Tranquillità: l'ultimo volontario non ci ha nemmeno riprovato. Tu sì, vero?","The lake is still dirty. Relax: the last volunteer didn't even try again. You will, right?",
 SEB_FAIL_TARGET_01,Sebastian,"Questa volta ne bastano {0}.","This time, {0} are enough.",{0} = new target
@@ -134,3 +140,24 @@ UI_BIN_MULTILEGGERO,UI,"Multileggero","Packaging",Purple/grey bag
 UI_BIN_VETRO,UI,"Vetro","Glass",Blue bin
 UI_BIN_INDIFFERENZIATO,UI,"Indifferenziato","General waste",Red bag
 UI_BIN_RAEE,UI,"RAEE","Electronics",Crate
+UI_CHARACTERS,UI,"Personaggi","Characters",Bow button + screen title
+UI_LAKE_MAP,UI,"Mappa del lago","Lake map",Bow button + map title
+UI_CLOSE,UI,"Chiudi","Close",
+UI_MAP_PREVIEW,UI,"{0} · {1} rifiuti","{0} · {1} items",Map card: time and trash count
+UI_LOCKED,UI,"Bloccato","Locked",
+UI_COMING_SOON,UI,"In arrivo","Coming soon",Map card: level scene not built yet (development only)
+UI_BEST,UI,"Record: {0} / {1}","Best: {0} / {1}",Map card: best score
+UI_PRICE,UI,"{0} monete","{0} coins",
+UI_BUY,UI,"Compra · {0}","Buy · {0}",
+UI_SELECT,UI,"Scegli","Choose",
+UI_SELECTED,UI,"In uso","Chosen",
+UI_UPGRADE,UI,"Migliora · {0}","Upgrade · {0}",
+UI_MAX,UI,"Massimo","Max",
+UI_SPEED,UI,"Velocità","Speed",Character bar
+UI_OVERVIEW,UI,"Vista dall'alto","Overview",Character bar (mini-map height)
+UI_CHAR_RUNE,UI,"Rune","Rune",
+UI_CHAR_RUNE_KIND,UI,"Giovane kayaker","Young kayaker",
+UI_CHAR_BOB,UI,"Bob","Bob",
+UI_CHAR_BOB_KIND,UI,"Nutria","Nutria",Open question Q3: nutria or grebe?
+UI_CHAR_ADA,UI,"Ada","Ada",
+UI_CHAR_ADA_KIND,UI,"Airone cenerino","Grey heron",

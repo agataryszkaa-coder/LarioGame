@@ -37,6 +37,24 @@ Outcome rule (team decision, `OutcomeCalculator`):
 HUD on the deck: counter, time, coins. Mini-map on the bow (yellow dots = trash). Trash card on the right the first
 time a kind is collected. Placeholder icons are named `Icon (D)` for D to replace.
 
+## Game memory and menus (Phase 5)
+- A **GameManager** starts by itself in every scene (you can press ▶ in any scene) and lives across scene loads.
+  It loads `Assets/_Project/Resources/GameConfig.asset` (levels in order, characters, dialogue, stat tuning).
+- **Save file**: JSON in `Application.persistentDataPath/save.json` (on Quest: `Android/data/<package>/files/`).
+  It holds coins, language, finished levels, treasures, best scores, retry targets, characters + upgrades,
+  trash already seen, settings. It is written right after every change. In code, everything goes through `GameSession`.
+  *Clean Waters → Save → Delete Save* starts a new game, and *Show Save File* opens its folder. The tests use their own file.
+- **Bow buttons** (next to the mini-map): **Characters** and **Lake map**. They appear only between levels,
+  when the recap board shows. *Continue / Map* on the recap board also opens the lake map.
+- **Lake map**: the screen fades, then a small Lake Como appears. Lecco is open from the start, and each won level opens the next.
+  Point at an area to see its card (time, items, story, best score). Trigger on an open area loads it.
+  Locked areas only say "Locked". Levels without a scene yet show "Coming soon".
+  Technique: while the map is open, the head camera draws only the **Overlay** layer (map, hands, aim lines, subtitles, fade).
+- **Characters**: Rune (free), Bob (180), Ada (400) in `Data/Characters/`. Each has two bars out of 6, and upgrades cost 100.
+  Speed → `KayakMover.SpeedMultiplier` (push strength and top speed). Overview → mini-map radius.
+  The numbers per bar step are in `GameConfig`. Placeholder models are in `Prefabs/Characters/` for E.
+- New levels: `Data/Levels/Level_*.asset` (all 4 exist for the map). A level's `sceneName` must be in Build Settings.
+
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.
   Edit it in Google Sheets / LibreOffice and export as CSV (UTF-8). Rows whose id starts with `#` are comments.
@@ -51,8 +69,8 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 ## Editor menu: Clean Waters → Setup
 - **Apply Project Settings**: Android/Quest player settings, OpenXR features (Meta Quest + Touch controller profile on Android, Touch profile on Windows), 72 Hz physics, Project Validation "Fix All".
 - **Build Greybox Content**: (re)creates materials, trash types + placeholder prefabs, the `Kayak` prefab (with HUD,
-  cards, recap board, fade, mini-map), `Level1_Lecco` and both sandbox scenes.
-  Settings, trash and level data assets are only created if missing (your tuning is safe).
+  cards, recap board, fade, mini-map, lake map, characters screen), `Level1_Lecco` and both sandbox scenes.
+  Settings, trash, level and character data assets are only created if missing (your tuning is safe).
   **Prefabs and these scenes are overwritten** — P: when you start dressing Lecco, save it under a new name first.
 
 ## Testing without a headset (Linux)
@@ -61,6 +79,7 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 - Desk keys for the kayak (the simulator uses most letters): **F1** stroke left, **F2** stroke right, **F3** both,
   **F4** back stroke left, **F5** toggle simple mode (thumbstick).
   Dialogue: **F6** repeat instruction (= B/Y), **F7** switch language IT/EN, **F8** restart the intro.
+  **F9**: +100 coins (editor and development builds only, to test the shop).
 - Automated checks (EditMode: CSV/voice names, outcome rule; PlayMode: paddle, trash, narrator, whole Lecco level sped up):
   *Window → General → Test Runner → EditMode / PlayMode → Run All*, or headless (Unity must be closed):
   ```
@@ -72,7 +91,7 @@ time a kind is collected. Placeholder icons are named `Icon (D)` for D to replac
 - Release a grip: aim line from that hand. Point at an outlined (yellow) item, **trigger** = pull it into the kayak.
 - Simple mode (tick `simpleMode` in `KayakSettings`): left stick drives.
 - **B or Y**: Sebastian repeats the current instruction.
-- Buttons (Done, Retry, Continue, card X): point + **trigger**.
+- Buttons (Done, Retry, Continue, card X, Characters, Lake map, map areas): point + **trigger**.
 - Sorting dock: **grip** near the item on the table to pick it up, let go over a bin. Or point at a bin + **trigger**.
 
 ## Testing on Meta Quest (macOS)

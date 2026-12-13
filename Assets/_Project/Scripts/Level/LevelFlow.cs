@@ -2,6 +2,7 @@ using System.Collections;
 using CleanWaters.Core;
 using CleanWaters.Dialogue;
 using CleanWaters.Kayak;
+using CleanWaters.Meta;
 using CleanWaters.Sorting;
 using CleanWaters.Trash;
 using CleanWaters.UI;
@@ -42,13 +43,12 @@ namespace CleanWaters.Level
         [SerializeField] LevelHud hud;
         [SerializeField] RecapBoard recap;
         [SerializeField] ScreenFader fader;
+        [Tooltip("Characters + Lake map buttons: hidden while the level runs, shown at the end.")]
+        [SerializeField] KayakMenus menus;
 
         [Header("Level scene")]
         [SerializeField] SortingStation station;
         [SerializeField] TreasureRiser treasure;
-
-        [Tooltip("Scene loaded by 'Continue'/'Map'. Empty = reload this scene (until the lake map exists, Phase 5).")]
-        [SerializeField] string continueScene;
 
         public State Current { get; private set; } = State.None;
         public LevelData Level => level;
@@ -95,6 +95,7 @@ namespace CleanWaters.Level
             coinsAtStart = GameSession.Coins;
             TimeLeft = level.timeLimit;
             hud.SetTotal(Total);
+            if (menus != null) menus.SetAvailable(false);
             GoTo(State.Arrival);
         }
 
@@ -113,12 +114,12 @@ namespace CleanWaters.Level
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
-        /// <summary>Continue (won) or go to the map (not won). Lake map arrives in Phase 5.</summary>
+        /// <summary>"Continue" (won) or "Map" (not won): both open the lake map, where the next level waits.</summary>
         public void Continue()
         {
             if (Current != State.Recap && Current != State.Done) return;
-            string scene = string.IsNullOrEmpty(continueScene) ? SceneManager.GetActiveScene().name : continueScene;
-            SceneManager.LoadScene(scene);
+            if (menus != null) menus.OpenMap();
+            else SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
         // ------------------------------------------------------------------ state machine
@@ -141,6 +142,7 @@ namespace CleanWaters.Level
             State.Outcome => DecideOutcome(),
             State.Treasure => ShowTreasure(),
             State.Recap => ShowRecap(),
+            State.Done => BetweenLevels(),
             _ => Nothing(),
         };
 
@@ -165,7 +167,7 @@ namespace CleanWaters.Level
             hud.SetTime(TimeLeft, level.timeLimit);
             hud.ShowTime(true);
 
-            foreach (var id in level.startLines) Narrator?.Say(id);
+            foreach (var id in level.startLines) Say(id);
             if (Target < Total) Narrator?.Say("SEB_FAIL_TARGET_01", Target);
             yield return WaitForNarrator();
 
@@ -186,7 +188,7 @@ namespace CleanWaters.Level
                 if (!minuteSaid && TimeLeft <= 60f && TimeLeft > 0f)
                 {
                     minuteSaid = true;
-                    Narrator?.Say(level.oneMinuteLine);
+                    Say(level.oneMinuteLine);
                 }
 
                 if (Collected >= Total)
@@ -218,6 +220,7 @@ namespace CleanWaters.Level
         IEnumerator GoToDock()
         {
             paddle.enabled = false; // grips are for grabbing at the dock
+            SetTrashPicking(false); // collecting is over
             yield return fader.FadeOut();
             kayak.SetFrozen(true);
             kayak.TeleportTo(station.Berth.position, station.Berth.rotation);
@@ -252,6 +255,7 @@ namespace CleanWaters.Level
 
             if (Result.Won) GameSession.ResetRetryTarget(level.id);
             else GameSession.SetRetryTarget(level.id, OutcomeCalculator.LowerTarget(Target, Total));
+            GameSession.RecordResult(level.id, Result); // finished, treasure, best score (saved)
 
             OutcomeDecided?.Invoke(Result);
             yield return null;
@@ -262,17 +266,17 @@ namespace CleanWaters.Level
         IEnumerator ShowTreasure()
         {
             var lines = level.treasureLines;
-            if (lines.Length > 0) Narrator?.Say(lines[0]);
+            if (lines.Length > 0) Say(lines[0]);
             yield return WaitForNarrator();
 
             if (treasure != null) yield return treasure.Rise();
 
-            for (int i = 1; i < lines.Length; i++) Narrator?.Say(lines[i]);
+            for (int i = 1; i < lines.Length; i++) Say(lines[i]);
             yield return WaitForNarrator();
 
             // Lario echo: soft vibration rising and fading (Phase 7 adds wind, ripples, sound).
             yield return LarioPulse(level.larioHapticStrength, level.larioSeconds);
-            Narrator?.Say(level.larioLine);
+            Say(level.larioLine);
             yield return WaitForNarrator();
 
             GoTo(State.Recap);
@@ -288,17 +292,24 @@ namespace CleanWaters.Level
 
             if (Result.Won)
             {
-                foreach (var id in level.successLines) Narrator?.Say(id);
+                foreach (var id in level.successLines) Say(id);
             }
             else
             {
                 Narrator?.Say("SEB_FAIL_01");
-                Narrator?.Say(level.failHintLine);
+                Say(level.failHintLine);
                 Narrator?.Say("SEB_FAIL_TARGET_01", GameSession.GetRetryTarget(level.id, Total));
             }
 
             yield return WaitForNarrator();
             GoTo(State.Done); // buttons stay active until pressed
+        }
+
+        // 8. Between levels: recap stays, Characters + Lake map buttons appear on the bow.
+        IEnumerator BetweenLevels()
+        {
+            if (menus != null) menus.SetAvailable(true);
+            yield break;
         }
 
         IEnumerator Nothing()
@@ -308,6 +319,18 @@ namespace CleanWaters.Level
 
         // ------------------------------------------------------------------ helpers
 
+        /// <summary>Say a level line if the level has one (not every level has every line).</summary>
+        void Say(string lineId)
+        {
+            if (!string.IsNullOrEmpty(lineId)) Narrator?.Say(lineId);
+        }
+
+        void SetTrashPicking(bool allowed)
+        {
+            foreach (var pointer in kayak.GetComponentsInChildren<HandPointer>(true))
+                pointer.AllowTrash = allowed;
+        }
+
         void OnTrashCollected(TrashItem item)
         {
             if (Current != State.Collect && Current != State.Arrival) return;
@@ -315,7 +338,7 @@ namespace CleanWaters.Level
             if (!midSaid && Collected * 2 >= Total && Collected < Total)
             {
                 midSaid = true;
-                Narrator?.Say(level.midLine);
+                Say(level.midLine);
             }
         }
 

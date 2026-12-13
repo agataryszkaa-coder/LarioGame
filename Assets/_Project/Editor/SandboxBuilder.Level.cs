@@ -2,6 +2,7 @@ using System.Linq;
 using CleanWaters.Core;
 using CleanWaters.Kayak;
 using CleanWaters.Level;
+using CleanWaters.Meta;
 using CleanWaters.Sorting;
 using CleanWaters.Trash;
 using CleanWaters.UI;
@@ -23,25 +24,75 @@ namespace CleanWaters.EditorTools
         const string LeccoLevelPath = LevelsDataDir + "/Level_Lecco.asset";
         static readonly Vector3 BerthPosition = new Vector3(18f, 0f, 0f);
 
+        struct LevelDef
+        {
+            public string id, file, nameIt, nameEn, rankIt, rankEn, scene, story;
+            public int day, trash;
+            public float time;
+            public string[] start, treasure, success;
+            public string mid, minute, lario, failHint;
+        }
+
+        // GDD "Lake map" + level pages. Lines that do not exist in the CSV yet stay empty.
+        static readonly LevelDef[] LevelDefs =
+        {
+            new LevelDef { id = "LECCO", file = "Level_Lecco", nameIt = "Lecco", nameEn = "Lecco", day = 1,
+                rankIt = "Kayaker Principiante", rankEn = "Beginner Kayaker", scene = "Level1_Lecco", time = 300f, trash = 10,
+                story = "MAP_L1_STORY", start = new[] { "SEB_L1_START_01", "SEB_L1_START_02" }, mid = "SEB_L1_MID_01",
+                minute = "SEB_L1_MINUTE_01", treasure = new[] { "SEB_L1_TREASURE_01", "SEB_L1_TREASURE_02", "SEB_L1_TREASURE_03" },
+                lario = "SEB_L1_LARIO_01", success = new[] { "SEB_L1_END_01" }, failHint = "SEB_L1_FAILHINT_01" },
+            new LevelDef { id = "VARENNA", file = "Level_Varenna", nameIt = "Varenna", nameEn = "Varenna", day = 2,
+                rankIt = "Pescatore", rankEn = "Fisherman", scene = "Level2_Varenna", time = 285f, trash = 12,
+                story = "MAP_L2_STORY", start = new[] { "SEB_L2_START_01", "SEB_L2_START_02" }, mid = "SEB_L2_MID_01",
+                minute = "", treasure = new[] { "SEB_L2_TREASURE_01", "SEB_L2_TREASURE_02", "SEB_L2_TREASURE_03" },
+                lario = "SEB_L2_LARIO_01", success = new[] { "SEB_L2_END_01" }, failHint = "SEB_L2_FAILHINT_01" },
+            new LevelDef { id = "COMO", file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
+                rankIt = "Custode Esperto", rankEn = "Advanced Janitor", scene = "Level3_Como", time = 270f, trash = 14,
+                story = "MAP_L3_STORY", start = new[] { "SEB_L3_START_01", "SEB_L3_START_02", "SEB_L3_START_03" }, mid = "SEB_L3_MID_01",
+                minute = "", treasure = new[] { "SEB_L3_TREASURE_01", "SEB_L3_TREASURE_02", "SEB_L3_TREASURE_03" },
+                lario = "SEB_L3_LARIO_01", success = new[] { "SEB_L3_END_01" }, failHint = "SEB_L3_FAILHINT_01" },
+            new LevelDef { id = "COLICO", file = "Level_Colico", nameIt = "Colico", nameEn = "Colico", day = 4,
+                rankIt = "Esploratore del Lago Pro", rankEn = "Pro Lake Explorer", scene = "Level4_Colico", time = 255f, trash = 16,
+                story = "MAP_L4_STORY", start = new[] { "SEB_L4_START_01", "SEB_L4_START_02" }, mid = "SEB_L4_MID_01",
+                minute = "", treasure = new[] { "SEB_L4_TREASURE_01", "SEB_L4_TREASURE_02", "SEB_L4_TREASURE_03" },
+                lario = "SEB_L4_LARIO_01", success = new[] { "SEB_L4_END_01", "SEB_L4_END_02" }, failHint = "SEB_L4_FAILHINT_01" },
+        };
+
+        static string LevelPath(LevelDef def) => $"{LevelsDataDir}/{def.file}.asset";
+
+        /// <summary>
+        /// New level assets get everything. Existing ones only get fields that are still empty
+        /// (added in a later phase), so P's tuning and line choices are kept.
+        /// </summary>
         static void EnsureLevelData()
         {
-            if (AssetDatabase.LoadAssetAtPath<LevelData>(LeccoLevelPath) != null) return; // keep P's tuning
-            var level = LoadOrCreate<LevelData>(LeccoLevelPath);
-            level.id = "LECCO";
-            level.nameIt = "Lecco";
-            level.nameEn = "Lecco";
-            level.day = 1;
-            level.rankIt = "Kayaker Principiante";
-            level.rankEn = "Beginner Kayaker";
-            level.timeLimit = 300f;
-            level.startLines = new[] { "SEB_L1_START_01", "SEB_L1_START_02" };
-            level.midLine = "SEB_L1_MID_01";
-            level.oneMinuteLine = "SEB_L1_MINUTE_01";
-            level.treasureLines = new[] { "SEB_L1_TREASURE_01", "SEB_L1_TREASURE_02", "SEB_L1_TREASURE_03" };
-            level.larioLine = "SEB_L1_LARIO_01";
-            level.successLines = new[] { "SEB_L1_END_01" };
-            level.failHintLine = "SEB_L1_FAILHINT_01";
-            EditorUtility.SetDirty(level);
+            foreach (var def in LevelDefs)
+            {
+                string path = LevelPath(def);
+                bool isNew = AssetDatabase.LoadAssetAtPath<LevelData>(path) == null;
+                var level = LoadOrCreate<LevelData>(path);
+                if (isNew)
+                {
+                    level.id = def.id;
+                    level.nameIt = def.nameIt;
+                    level.nameEn = def.nameEn;
+                    level.day = def.day;
+                    level.rankIt = def.rankIt;
+                    level.rankEn = def.rankEn;
+                    level.timeLimit = def.time;
+                    level.startLines = def.start;
+                    level.midLine = def.mid;
+                    level.oneMinuteLine = def.minute;
+                    level.treasureLines = def.treasure;
+                    level.larioLine = def.lario;
+                    level.successLines = def.success;
+                    level.failHintLine = def.failHint;
+                }
+                if (string.IsNullOrEmpty(level.sceneName)) level.sceneName = def.scene;
+                if (string.IsNullOrEmpty(level.previewLineId)) level.previewLineId = def.story;
+                if (level.previewTrashCount == 0) level.previewTrashCount = def.trash;
+                EditorUtility.SetDirty(level);
+            }
         }
 
         static void BuildLeccoScene(Scene scene, Materials mats, GameObject kayakPrefab, TrashType[] types)
@@ -79,6 +130,7 @@ namespace CleanWaters.EditorTools
             SetField(flow, "fader", kayakGo.GetComponentInChildren<ScreenFader>(true));
             SetField(flow, "station", station);
             SetField(flow, "treasure", treasure);
+            SetField(flow, "menus", kayakGo.GetComponent<KayakMenus>());
 
             EditorSceneManager.SaveScene(scene, ScenesDir + "/Level1_Lecco.unity");
         }

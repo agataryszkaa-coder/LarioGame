@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364266c70f2dc3bbe9513e05cd585376, type: 3}
+  m_Name: Character_Bob
+  m_EditorClassIdentifier: CleanWaters::CleanWaters.Meta.CharacterData
+  id: BOB
+  nameLineId: UI_CHAR_BOB
+  kindLineId: UI_CHAR_BOB_KIND
+  price: 180
+  upgradeCost: 100
+  startSpeed: 3
+  startOverview: 1
+  maxLevel: 6
+  previewModel: {fileID: 311209938203660599, guid: 31da4b2f38655a8ebbe1f45e20db681f, type: 3}
+  color: {r: 0.6, g: 0.42, b: 0.25, a: 1}

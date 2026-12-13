@@ -27,18 +27,32 @@ namespace CleanWaters.EditorTools
             AssetDatabase.CreateAsset(rt, MinimapTexturePath);
         }
 
-        static void BuildKayakUi(Transform kayak, Camera headCamera, Materials mats)
+        /// <summary>What <see cref="BuildKayakUi"/> made, for the menus built after it.</summary>
+        struct KayakUi
         {
-            BuildHud(kayak);
+            public LevelHud hud;
+            public RecapBoard recap;
+            public ScreenFader fader;
+            public MinimapCamera minimapCamera;
+            public RectTransform minimapCanvas;
+        }
+
+        static KayakUi BuildKayakUi(Transform kayak, Camera headCamera, Materials mats)
+        {
+            var ui = new KayakUi
+            {
+                hud = BuildHud(kayak),
+                recap = BuildRecapBoard(kayak),
+                fader = BuildFader(headCamera.transform),
+            };
             BuildTrashCard(kayak);
-            BuildRecapBoard(kayak);
-            BuildFader(headCamera.transform);
-            BuildMinimap(kayak, headCamera, mats);
+            ui.minimapCamera = BuildMinimap(kayak, headCamera, mats, out ui.minimapCanvas);
+            return ui;
         }
 
         // ---------------------------------------------------------------- HUD on the deck
 
-        static void BuildHud(Transform kayak)
+        static LevelHud BuildHud(Transform kayak)
         {
             // Lies on the deck in front of the player, tilted to face the eyes.
             var canvas = UiCanvas(kayak, "HUD", new Vector2(900f, 240f), new Vector3(0f, 0.42f, 0.62f), new Vector3(40f, 0f, 0f));
@@ -78,6 +92,7 @@ namespace CleanWaters.EditorTools
             SetField(hud, "coinsText", coins);
             SetField(hud, "coinsGainText", gain);
             SetField(hud, "doneButton", done);
+            return hud;
         }
 
         // ---------------------------------------------------------------- trash card
@@ -112,7 +127,7 @@ namespace CleanWaters.EditorTools
 
         // ---------------------------------------------------------------- recap board
 
-        static void BuildRecapBoard(Transform kayak)
+        static RecapBoard BuildRecapBoard(Transform kayak)
         {
             var canvas = UiCanvas(kayak, "Recap Board", new Vector2(1200f, 900f), new Vector3(0f, 1.15f, 2.1f), Vector3.zero);
             var board = UiPanel(canvas, "Board", Vector2.zero, new Vector2(1200f, 900f), PanelColor);
@@ -139,11 +154,12 @@ namespace CleanWaters.EditorTools
             SetField(recap, "retryButton", retry);
             SetField(recap, "continueButton", cont);
             SetField(recap, "continueLabel", cont.GetComponentInChildren<LocalizedText>());
+            return recap;
         }
 
         // ---------------------------------------------------------------- fade
 
-        static void BuildFader(Transform headCamera)
+        static ScreenFader BuildFader(Transform headCamera)
         {
             // The one thing glued to the face: a black square 12 cm in front of the eyes.
             var canvas = UiCanvas(headCamera, "Screen Fader", new Vector2(1000f, 1000f), new Vector3(0f, 0f, 0.12f), Vector3.zero);
@@ -155,11 +171,12 @@ namespace CleanWaters.EditorTools
 
             var fader = canvas.gameObject.AddComponent<ScreenFader>();
             SetField(fader, "group", group);
+            return fader;
         }
 
         // ---------------------------------------------------------------- mini-map on the bow
 
-        static void BuildMinimap(Transform kayak, Camera headCamera, Materials mats)
+        static MinimapCamera BuildMinimap(Transform kayak, Camera headCamera, Materials mats, out RectTransform canvasRect)
         {
             var texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(MinimapTexturePath);
 
@@ -200,6 +217,8 @@ namespace CleanWaters.EditorTools
             var raw = mapGo.AddComponent<RawImage>();
             raw.texture = texture;
             raw.raycastTarget = false;
+            canvasRect = canvas;
+            return minimap;
         }
 
         // ---------------------------------------------------------------- UI helpers

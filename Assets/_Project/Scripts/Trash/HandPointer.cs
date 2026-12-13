@@ -39,6 +39,9 @@ namespace CleanWaters.Trash
         [SerializeField] float targetWidth = 0.012f;
 
         public Hand Hand => hand;
+
+        /// <summary>Off = trash cannot be picked (after collecting ends, while the lake map is open). Buttons still work.</summary>
+        public bool AllowTrash { get; set; } = true;
         public TrashItem TrashTarget { get; private set; }
         public IPointerTarget UiTarget { get; private set; }
         bool HasTarget => TrashTarget != null || UiTarget != null;
@@ -94,7 +97,7 @@ namespace CleanWaters.Trash
                 end = start + dir * hit.distance;
 
                 var item = hit.collider.GetComponentInParent<TrashItem>();
-                if (item != null && item.CanBePicked && (item.IsFocused || !settings.requireFocusToPick))
+                if (item != null && AllowTrash && item.CanBePicked && (item.IsFocused || !settings.requireFocusToPick))
                 {
                     trash = item;
                     end = item.transform.position;

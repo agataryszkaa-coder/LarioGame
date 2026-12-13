@@ -37,9 +37,12 @@ namespace CleanWaters.EditorTools
         const string DataDir = Root + "/Data";
         const string TrashDataDir = DataDir + "/Trash";
         const string LevelsDataDir = DataDir + "/Levels";
+        const string CharactersDataDir = DataDir + "/Characters";
+        const string ResourcesDir = Root + "/Resources";
         const string MaterialsDir = Root + "/Materials";
         const string PrefabsDir = Root + "/Prefabs";
         const string TrashPrefabsDir = PrefabsDir + "/Trash";
+        const string CharacterPrefabsDir = PrefabsDir + "/Characters";
         const string ScenesDir = Root + "/Scenes";
         const string LocalizationDir = Root + "/Localization";
         const string VoiceItDir = Root + "/Audio/Voice/IT";
@@ -55,6 +58,7 @@ namespace CleanWaters.EditorTools
         const int TrashLayerIndex = 6;
         const int PointableLayerIndex = 7;   // world buttons, sorting bins
         const int MinimapLayerIndex = 8;     // icons only the mini-map camera sees
+        const int OverlayLayerIndex = 9;     // the only layer drawn while the lake map is open
 
         [MenuItem("Clean Waters/Setup/Build Greybox Content")]
         public static void BuildAll()
@@ -63,6 +67,7 @@ namespace CleanWaters.EditorTools
             EnsureLayer(TrashLayerIndex, TrashLayerName);
             EnsureLayer(PointableLayerIndex, "Pointable");
             EnsureLayer(MinimapLayerIndex, "MinimapIcons");
+            EnsureLayer(OverlayLayerIndex, "Overlay");
 
             // 1. Assets that must exist before anything references them.
             {
@@ -74,6 +79,8 @@ namespace CleanWaters.EditorTools
                 BuildTrashTypes(mats, trashSettings);
                 EnsureLevelData();
                 EnsureMinimapTexture();
+                EnsureCharacters(mats);
+                EnsureGameConfig();
                 AssetDatabase.SaveAssets();
             }
 
@@ -126,7 +133,7 @@ namespace CleanWaters.EditorTools
 
         static void EnsureFolders()
         {
-            foreach (var dir in new[] { DataDir, TrashDataDir, LevelsDataDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, ScenesDir,
+            foreach (var dir in new[] { DataDir, TrashDataDir, LevelsDataDir, CharactersDataDir, ResourcesDir, MaterialsDir, PrefabsDir, TrashPrefabsDir, CharacterPrefabsDir, ScenesDir,
                          LocalizationDir, Root + "/Audio", Root + "/Audio/Voice", VoiceItDir, VoiceEnDir })
             {
                 if (AssetDatabase.IsValidFolder(dir)) continue;
@@ -158,6 +165,7 @@ namespace CleanWaters.EditorTools
             public readonly Material plastic, bag, sunglasses, glass, jar, ceramic, phone, hairdryer;
             public readonly Material binMultileggero, binVetro, binIndifferenziato, binRaee, dock, building, roof, treasure, tray;
             public readonly Material minimapDot, minimapKayak;
+            public readonly Material mapGround, mapWater, mapMountain, mapArea, mapOutline, cloud, padlock, rune, bob, ada;
 
             public Materials()
             {
@@ -195,6 +203,17 @@ namespace CleanWaters.EditorTools
                 tray = Unlit("SortingTray", new Color(1f, 1f, 0.8f));
                 minimapDot = Unlit("Minimap_Dot", new Color(1f, 0.85f, 0.1f));
                 minimapKayak = Unlit("Minimap_Kayak", Color.white);
+
+                mapGround = Lit("Map_Ground", new Color(0.42f, 0.6f, 0.35f));
+                mapWater = Lit("Map_Water", new Color(0.2f, 0.5f, 0.8f), smoothness: 0.85f);
+                mapMountain = Lit("Map_Mountain", new Color(0.55f, 0.55f, 0.52f));
+                mapArea = Unlit("Map_Area", new Color(0.35f, 0.7f, 0.95f)); // colour set per area at runtime
+                mapOutline = Unlit("Map_Outline", Color.white);
+                cloud = Lit("Map_Cloud", new Color(0.95f, 0.96f, 1f));
+                padlock = Lit("Padlock", new Color(0.2f, 0.2f, 0.22f), smoothness: 0.6f);
+                rune = Lit("Character_Rune", new Color(0.95f, 0.55f, 0.2f));
+                bob = Lit("Character_Bob", new Color(0.45f, 0.32f, 0.2f));
+                ada = Lit("Character_Ada", new Color(0.62f, 0.66f, 0.7f));
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -480,10 +499,13 @@ namespace CleanWaters.EditorTools
             kayak.AddComponent<TrashRewards>();
 
             // --- Phase 4: HUD, trash cards, recap board, fade, mini-map
-            BuildKayakUi(kayak.transform, camera.GetComponent<Camera>(), mats);
+            var ui = BuildKayakUi(kayak.transform, camera.GetComponent<Camera>(), mats);
 
-            // --- Sebastian: subtitles on the kayak + the narrator (moves to the GameManager in Phase 5)
+            // --- Sebastian: subtitles on the kayak + the narrator
             BuildNarrator(kayak.transform, dialogue);
+
+            // --- Phase 5: lake map, characters screen, bow buttons, character stats
+            BuildKayakMeta(kayak.transform, camera.GetComponent<Camera>(), mover, ui, mats);
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(kayak, PrefabsDir + "/Kayak.prefab");
             Object.DestroyImmediate(kayak);

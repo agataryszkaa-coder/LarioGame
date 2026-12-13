@@ -16,6 +16,9 @@ MonoBehaviour:
   nameIt: Lecco
   nameEn: Lecco
   day: 1
+  sceneName: Level1_Lecco
+  previewLineId: MAP_L1_STORY
+  previewTrashCount: 10
   rankIt: Kayaker Principiante
   rankEn: Beginner Kayaker
   timeLimit: 300
