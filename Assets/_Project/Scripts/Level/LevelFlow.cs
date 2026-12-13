@@ -122,8 +122,28 @@ namespace CleanWaters.Level
         public void Continue()
         {
             if (Current != State.Recap && Current != State.Done) return;
+            if (StorySceneAfterWin() is string story)
+            {
+                StartCoroutine(LoadStory(story));
+                return;
+            }
             if (menus != null) menus.OpenMap();
             else SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        /// <summary>The interlude / feast to play now, or null (not won, none, or already seen when "once").</summary>
+        public string StorySceneAfterWin()
+        {
+            if (!Result.Won || string.IsNullOrEmpty(level.afterWinScene)) return null;
+            if (level.afterWinOnce && GameSession.HasFlag(GameSession.SeenFlag(level.afterWinScene))) return null;
+            return level.afterWinScene;
+        }
+
+        IEnumerator LoadStory(string sceneName)
+        {
+            Narrator?.StopAll();
+            yield return fader.FadeOut();
+            if (GameManager.Instance != null) GameManager.Instance.LoadScene(sceneName);
         }
 
         // ------------------------------------------------------------------ state machine

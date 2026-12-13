@@ -34,6 +34,8 @@ namespace CleanWaters.EditorTools
             public float larioStrength, larioSeconds; // each Lario moment a little longer (GDD)
             public string larioFollowUp;
             public bool larioSweep;
+            public string afterWin;     // story scene after a win (Phase 9)
+            public bool afterWinOnce;
         }
 
         // GDD "Lake map" + level pages. Lines that do not exist in the CSV yet stay empty.
@@ -49,12 +51,13 @@ namespace CleanWaters.EditorTools
                 story = "MAP_L2_STORY", start = new[] { "SEB_L2_START_01", "SEB_L2_START_02" }, mid = "SEB_L2_MID_01",
                 minute = "", treasure = new[] { "SEB_L2_TREASURE_01", "SEB_L2_TREASURE_02", "SEB_L2_TREASURE_03" },
                 lario = "SEB_L2_LARIO_01", success = new[] { "SEB_L2_END_01" }, failHint = "SEB_L2_FAILHINT_01" },
-            new LevelDef { id = "COMO", larioStrength = 0.3f, larioSeconds = 3.5f, larioFollowUp = "SEB_L3_LARIO_02", larioSweep = true, file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
+            new LevelDef { id = "COMO", larioStrength = 0.3f, larioSeconds = 3.5f, larioFollowUp = "SEB_L3_LARIO_02", larioSweep = true,
+                afterWin = "Interlude_Night", afterWinOnce = true, file = "Level_Como", nameIt = "Como", nameEn = "Como", day = 3,
                 rankIt = "Custode Esperto", rankEn = "Advanced Janitor", scene = "Level3_Como", time = 270f, trash = 14,
                 story = "MAP_L3_STORY", start = new[] { "SEB_L3_START_01", "SEB_L3_START_02", "SEB_L3_START_03" }, mid = "SEB_L3_MID_01",
                 minute = "", treasure = new[] { "SEB_L3_TREASURE_01", "SEB_L3_TREASURE_02", "SEB_L3_TREASURE_03" },
                 lario = "SEB_L3_LARIO_01", success = new[] { "SEB_L3_END_01" }, failHint = "SEB_L3_FAILHINT_01" },
-            new LevelDef { id = "COLICO", larioStrength = 0.35f, larioSeconds = 4.5f, file = "Level_Colico", nameIt = "Colico", nameEn = "Colico", day = 4,
+            new LevelDef { id = "COLICO", larioStrength = 0.35f, larioSeconds = 4.5f, afterWin = "Finale_Feast", file = "Level_Colico", nameIt = "Colico", nameEn = "Colico", day = 4,
                 rankIt = "Esploratore del Lago Pro", rankEn = "Pro Lake Explorer", scene = "Level4_Colico", time = 255f, trash = 16,
                 story = "MAP_L4_STORY", start = new[] { "SEB_L4_START_01", "SEB_L4_START_02" }, mid = "SEB_L4_MID_01",
                 minute = "", treasure = new[] { "SEB_L4_TREASURE_01", "SEB_L4_TREASURE_02", "SEB_L4_TREASURE_03" },
@@ -99,6 +102,12 @@ namespace CleanWaters.EditorTools
                 {
                     level.larioFollowUpLine = def.larioFollowUp;
                     level.larioSweep = def.larioSweep;
+                }
+                // Phase 9: the night interlude after Como (once), the Feast after Colico (filled once).
+                if (string.IsNullOrEmpty(level.afterWinScene) && !string.IsNullOrEmpty(def.afterWin))
+                {
+                    level.afterWinScene = def.afterWin;
+                    level.afterWinOnce = def.afterWinOnce;
                 }
                 // Lario strength/length: only replaced while still the untouched defaults (0.25 / 2 s).
                 if (isNew || Mathf.Approximately(level.larioSeconds, 2f) && Mathf.Approximately(level.larioHapticStrength, 0.25f))
@@ -339,11 +348,14 @@ namespace CleanWaters.EditorTools
 
         static TreasureRiser BuildTreasure(Materials mats) =>
             // Lecco's secret: an old wooden boat, hidden under the water ahead of the dock.
-            MakeTreasure("LECCO", "Treasure Boat", boat =>
-            {
-                Visual(PrimitiveType.Cube, "Hull", boat, new Vector3(0f, 0.15f, 0f), new Vector3(1.4f, 0.4f, 4f), mats.treasure);
-                Visual(PrimitiveType.Cube, "Bow", boat, new Vector3(0f, 0.3f, 2.1f), new Vector3(0.8f, 0.5f, 0.5f), mats.treasure);
-                Visual(PrimitiveType.Cube, "Bench", boat, new Vector3(0f, 0.35f, 0f), new Vector3(1.3f, 0.06f, 0.35f), mats.dock);
-            });
+            MakeTreasure("LECCO", "Treasure Boat", boat => TreasureBoatModel(boat, mats));
+
+        // The four treasure models are shared with the Feast's stands (Phase 9).
+        static void TreasureBoatModel(Transform boat, Materials mats)
+        {
+            Visual(PrimitiveType.Cube, "Hull", boat, new Vector3(0f, 0.15f, 0f), new Vector3(1.4f, 0.4f, 4f), mats.treasure);
+            Visual(PrimitiveType.Cube, "Bow", boat, new Vector3(0f, 0.3f, 2.1f), new Vector3(0.8f, 0.5f, 0.5f), mats.treasure);
+            Visual(PrimitiveType.Cube, "Bench", boat, new Vector3(0f, 0.35f, 0f), new Vector3(1.3f, 0.06f, 0.35f), mats.dock);
+        }
     }
 }

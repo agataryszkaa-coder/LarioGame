@@ -158,6 +158,9 @@ namespace CleanWaters.Core
 
         public static bool HasFlag(string flag) => Data.flags.Contains(flag);
 
+        /// <summary>The flag a story scene (interlude, finale) sets once it has been watched.</summary>
+        public static string SeenFlag(string sceneName) => "SEEN_" + sceneName;
+
         // ------------------------------------------------------------------ practice area (tutorial)
 
         public const int PracticeFirstItemCoins = 50;

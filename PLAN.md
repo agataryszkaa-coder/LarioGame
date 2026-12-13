@@ -521,6 +521,17 @@ block Phases 0–3.
 - Como's lakefront lamps stay on once switched on (saved). Colico's fog comes back on replays (it is the level's challenge).
 - Varenna's rank is still "Pescatore / Fisherman" from the GDD proposal: the team must confirm.
 
+**Decided by A in Phase 9 (change if the team disagrees):**
+- The night and the Feast are **scenes of their own**, loaded by Continue after the win (not cutscenes inside the level).
+- The night plays after the **first** Como win only. The Feast plays after **every** Colico win (it is the ending),
+  but after the first time it can be skipped to the credits.
+- Skip = **hold B** (same as the tutorial). The night's replay is a **moon on the lake map**, shown once it was seen.
+- The Feast waits 30 s for the stands, then goes on. Stands stay pointable during the credits, for fun.
+- After the night, the player sees the map. Closing it leaves them on the still lake at dawn, and the bow buttons reopen it.
+- **Not done yet (cheap to add later):** townspeople throwing cups in bins and waving, fish jumping, a real sparkle
+  effect on the water (the `sparkle` slot on FeastFinale is empty), a quieter voice for Sebastian at night (that is in the recording).
+- Credits show placeholder names: the team must fill `UI_CREDITS`.
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

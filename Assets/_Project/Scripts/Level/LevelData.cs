@@ -46,6 +46,12 @@ namespace CleanWaters.Level
         [Header("Lario moment after the treasure (Phase 7 makes the full effect)")]
         [Range(0f, 1f)] public float larioHapticStrength = 0.25f;
         [Min(0f)] public float larioSeconds = 2f;
+        [Header("Story scene after a win (Phase 9)")]
+        [Tooltip("Played when 'Continue' is pressed after a won level, before the lake map (Como: the night interlude; Colico: the feast).")]
+        public string afterWinScene;
+        [Tooltip("Only the first time (the interlude). Off = after every win (the feast).")]
+        public bool afterWinOnce;
+
         [Tooltip("A second line after the Lario line (Como: 'Did I say something?'). Empty = none.")]
         public string larioFollowUpLine;
         [Tooltip("The vibration passes from the left controller to the right (Como: a slow wave rolling across).")]

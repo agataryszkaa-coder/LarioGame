@@ -128,6 +128,18 @@ namespace CleanWaters.Core
             SceneManager.LoadScene(level.sceneName);
         }
 
+        /// <summary>Load any scene from Build Settings (story scenes). Saves first.</summary>
+        public void LoadScene(string sceneName)
+        {
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogWarning($"[GameManager] Scene '{sceneName}' is not in Build Settings.");
+                return;
+            }
+            if (dirty) SaveNow();
+            SceneManager.LoadScene(sceneName);
+        }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // Desk keys (the XR simulator uses most letters): F9 = +100 coins.
         static void DebugKeys()

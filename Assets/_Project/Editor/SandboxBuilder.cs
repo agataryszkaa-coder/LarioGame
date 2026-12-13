@@ -133,6 +133,9 @@ namespace CleanWaters.EditorTools
             // 5. Levels 2–4 (Phase 8).
             BuildLevels234();
 
+            // 6. The night interlude and the Feast (Phase 9).
+            BuildStoryScenes();
+
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene(IntroScenePath, true), // first = what the headset starts with
@@ -140,6 +143,8 @@ namespace CleanWaters.EditorTools
                 new EditorBuildSettingsScene(ScenesDir + "/Level2_Varenna.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Level3_Como.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Level4_Colico.unity", true),
+                new EditorBuildSettingsScene(InterludeScenePath, true),
+                new EditorBuildSettingsScene(FeastScenePath, true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Kayak.unity", true),
                 new EditorBuildSettingsScene(ScenesDir + "/Sandbox_Szymon.unity", true),
             };
@@ -188,6 +193,7 @@ namespace CleanWaters.EditorTools
             public readonly Material gullWhite, gullGrey, beak, statue, waterDull, skyGrey, larioRing, tutorialCircle;
             public readonly Material bird, binGreen, person1, person2, person3;
             public readonly Material trashWarning, fogPatch, currentArrow, marble, brass, copper, bronze, lamp, sand, reed, sail, houseColors1, houseColors2, houseColors3;
+            public readonly Material nightSky, star, moonPath, moonDisk, flagGreen, stand;
 
             public Materials()
             {
@@ -272,6 +278,14 @@ namespace CleanWaters.EditorTools
                 houseColors1 = Lit("House_Ochre", new Color(0.92f, 0.65f, 0.3f));
                 houseColors2 = Lit("House_Pink", new Color(0.92f, 0.6f, 0.62f));
                 houseColors3 = Lit("House_Blue", new Color(0.55f, 0.7f, 0.85f));
+
+                // Phase 9: the night interlude and the Feast.
+                nightSky = NightSky("Sky_Night");
+                star = Unlit("Star", new Color(0.95f, 0.95f, 1f));
+                moonPath = FadingUnlit("Moon_Path");
+                moonDisk = Unlit("Moon", new Color(0.95f, 0.95f, 0.85f));
+                flagGreen = Lit("Flag_Green", new Color(0.2f, 0.6f, 0.3f));
+                stand = Lit("Feast_Stand", new Color(0.92f, 0.88f, 0.8f));
             }
 
             static Material Lit(string name, Color color, float smoothness = 0.2f)
@@ -306,6 +320,33 @@ namespace CleanWaters.EditorTools
                 m.SetFloat("_AtmosphereThickness", 0.55f);
                 m.SetFloat("_Exposure", 0.85f);
                 m.SetFloat("_SunSize", 0.02f);
+                return m;
+            }
+
+            /// <summary>Dark blue night sky; its "sun" disk is the moon (the moonlight is the scene's directional light).</summary>
+            static Material NightSky(string name)
+            {
+                var m = LoadOrCreateMaterial(name, "Skybox/Procedural");
+                m.SetColor("_SkyTint", new Color(0.12f, 0.16f, 0.3f));
+                m.SetColor("_GroundColor", new Color(0.03f, 0.04f, 0.07f));
+                m.SetFloat("_AtmosphereThickness", 0.4f);
+                m.SetFloat("_Exposure", 0.25f);
+                m.SetFloat("_SunSize", 0.05f);
+                return m;
+            }
+
+            /// <summary>Unlit, transparent, colour (and alpha) set per renderer at runtime.</summary>
+            static Material FadingUnlit(string name)
+            {
+                var m = LoadOrCreateMaterial(name, "Universal Render Pipeline/Unlit");
+                m.SetColor("_BaseColor", new Color(0.85f, 0.9f, 1f, 0.3f));
+                m.SetFloat("_Surface", 1f);
+                m.SetFloat("_Blend", 0f);
+                m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_ZWrite", 0f);
+                m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
                 return m;
             }
 

@@ -15,7 +15,9 @@ VR kayak game for Meta Quest built with Unity.
 - Unity project = the repository root (made from the Unity **VR template**: URP + OpenXR + XR Interaction Toolkit 3.5).
 - All our own work lives in `Assets/_Project/` (Scripts, Data, Prefabs, Scenes, Materials, Tests…).
 - Scenes:
-  - `Assets/_Project/Scenes/Level1_Lecco.unity`: **the first real level** (Phase 4, greybox), first in Build Settings.
+  - `Assets/_Project/Scenes/Intro.unity`: language, intro, tutorial, practice (Phase 6), **first in Build Settings**.
+  - `Assets/_Project/Scenes/Level1_Lecco.unity` … `Level4_Colico.unity`: the four levels (Phases 4 and 8, greybox).
+  - `Assets/_Project/Scenes/Interlude_Night.unity`, `Finale_Feast.unity`: the story scenes (Phase 9).
   - `Assets/_Project/Scenes/Sandbox_Kayak.unity`: lake, kayak, paddle, 10 trash items (Phases 1–2).
   - `Assets/_Project/Scenes/Sandbox_Szymon.unity`: hello cube (Phase 0).
 - Tuning lives in ScriptableObjects, **not** on components:
@@ -110,6 +112,23 @@ Every level: kayak at the start facing the town, sorting dock on the right, trea
 - **Comfort: waves on/off** (`ComfortSettings.WavesOn`, saved; the settings menu comes in Phase 10).
   Off = wakes, currents and the breeze never move or turn the kayak. Only the trash moves.
 - Currents and wakes are "moving water": the kayak is carried along (sideways too), and paddling works on top.
+
+## Night interlude and the Feast (Phase 9)
+Two story scenes, `Interlude_Night` and `Finale_Feast` (built by the builder, in Build Settings). Scripts in `Scripts/Story`.
+A level's `LevelData.afterWinScene` says which one plays when you press **Continue** after a win
+(Como → the night, only the first time; Colico → the Feast, after every win). Seen = flag `SEEN_<scene>` in the save.
+- **The night** (`NightInterlude`, ~90 s): night near Como, stars, moon, lakefront lamps. The kayak does not move.
+  Sebastian lands on the bow and tells the legend. The Lario is only felt: wind, the ring of waves, brighter moonlight,
+  soft vibration. Then three gusts toward Colico, each drawing a path of moonlight on the water (`MoonPath`).
+  Dawn, then the lake map opens with Colico unlocked.
+  The first time there is no skip. After that, **hold B** skips to the map. A **moon on the lake map**
+  (between Como and Colico, `MapStoryMarker`) replays it once it has been seen.
+- **The Feast** (`FeastFinale`): the kayak at the sunny Lecco shore (always the clean look), four stands with the
+  treasures and a sign each, flags, townspeople walking. Sebastian lands. **Point at a stand + trigger**: he tells
+  its story and the stand lights up. After all four (or 30 s): the kind lines, "Look over there", the big Lario
+  (flags flutter, people cheer, the treasures glint, the longest soft vibration), the last lines. He flies off, the logo
+  rises again, then the credits panel: **Play again** (lake map) / **Quit**. Hold B skips to the credits after the first time.
+- Credits names are placeholders: edit `UI_CREDITS` in `Localization/Dialogue.csv` (`<br>` = new line).
 
 ## Dialogue and voices (Phase 3)
 - **All texts** are in `Assets/_Project/Localization/Dialogue.csv`, columns `id, speaker, it, en, notes`.

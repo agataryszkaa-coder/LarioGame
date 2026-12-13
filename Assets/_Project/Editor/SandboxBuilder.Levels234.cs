@@ -67,16 +67,7 @@ namespace CleanWaters.EditorTools
             BuildFerry(mats, level.mover);
             new GameObject("First RAEE Line").AddComponent<FirstItemLine>(); // defaults: RAEE, SEB_L2_RAEE_01
 
-            var treasure = MakeTreasure("VARENNA", "Treasure Marble Statue", statue =>
-            {
-                // A woman holding a shell, lying on her side among stones (invented, GDD).
-                Visual(PrimitiveType.Capsule, "Body", statue, new Vector3(0f, 0.35f, 0f), new Vector3(0.6f, 0.9f, 0.5f), mats.marble)
-                    .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
-                Visual(PrimitiveType.Sphere, "Head", statue, new Vector3(1.05f, 0.4f, 0f), Vector3.one * 0.38f, mats.marble);
-                Visual(PrimitiveType.Sphere, "Shell", statue, new Vector3(0.2f, 0.75f, 0.2f), new Vector3(0.45f, 0.12f, 0.35f), mats.marble);
-                Visual(PrimitiveType.Cube, "Stone 1", statue, new Vector3(-0.9f, 0.1f, 0.5f), new Vector3(0.6f, 0.3f, 0.5f), mats.mountain);
-                Visual(PrimitiveType.Cube, "Stone 2", statue, new Vector3(0.6f, 0.08f, -0.6f), new Vector3(0.5f, 0.25f, 0.4f), mats.mountain);
-            });
+            var treasure = MakeTreasure("VARENNA", "Treasure Marble Statue", statue => MarbleStatueModel(statue, mats));
 
             FinishLevelScene(level, mats, LevelAssetPath("VARENNA"), treasure);
             EditorSceneManager.SaveScene(scene, ScenesDir + "/Level2_Varenna.unity");
@@ -168,17 +159,7 @@ namespace CleanWaters.EditorTools
 
             new GameObject("Glass Sinking").AddComponent<GlassSinking>();
 
-            var treasure = MakeTreasure("COMO", "Treasure Electric Machine", machine =>
-            {
-                Visual(PrimitiveType.Cube, "Base", machine, new Vector3(0f, 0.2f, 0f), new Vector3(2.4f, 0.4f, 1.6f), mats.copper);
-                for (int i = 0; i < 2; i++)
-                    Visual(PrimitiveType.Cylinder, $"Wheel {i + 1}", machine, new Vector3(-0.6f + i * 1.2f, 1f, 0f), new Vector3(1.1f, 0.05f, 1.1f), mats.brass)
-                        .transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-                for (int i = 0; i < 4; i++)
-                    Visual(PrimitiveType.Cylinder, $"Glass Jar {i + 1}", machine, new Vector3(-0.9f + i * 0.6f, 0.65f, 0.6f), new Vector3(0.3f, 0.25f, 0.3f), mats.glass);
-                Visual(PrimitiveType.Cylinder, "Electrophorus", machine, new Vector3(0f, 0.45f, -0.5f), new Vector3(0.8f, 0.05f, 0.8f), mats.brass);
-                Visual(PrimitiveType.Cube, "Crank", machine, new Vector3(1.3f, 1f, 0f), new Vector3(0.1f, 0.6f, 0.1f), mats.brass);
-            });
+            var treasure = MakeTreasure("COMO", "Treasure Electric Machine", machine => ElectricMachineModel(machine, mats));
             BuildMachineSwitch(mats, treasure);
 
             FinishLevelScene(level, mats, LevelAssetPath("COMO"), treasure);
@@ -345,16 +326,7 @@ namespace CleanWaters.EditorTools
             var breeze = new GameObject("Breeze").AddComponent<Breeze>();
             SetField(breeze, "kayak", level.mover);
 
-            var treasure = MakeTreasure("COLICO", "Treasure Cannon", cannon =>
-            {
-                Visual(PrimitiveType.Cylinder, "Barrel", cannon, new Vector3(0f, 0.55f, 0f), new Vector3(0.45f, 1.3f, 0.45f), mats.bronze)
-                    .transform.localRotation = Quaternion.Euler(80f, 0f, 0f);
-                Visual(PrimitiveType.Cube, "Carriage", cannon, new Vector3(0f, 0.3f, -0.3f), new Vector3(0.8f, 0.35f, 1.4f), mats.treasure);
-                Visual(PrimitiveType.Cylinder, "Wheel L", cannon, new Vector3(-0.5f, 0.35f, -0.3f), new Vector3(0.7f, 0.05f, 0.7f), mats.treasure)
-                    .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
-                Visual(PrimitiveType.Cylinder, "Wheel R", cannon, new Vector3(0.5f, 0.35f, -0.3f), new Vector3(0.7f, 0.05f, 0.7f), mats.treasure)
-                    .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
-            });
+            var treasure = MakeTreasure("COLICO", "Treasure Cannon", cannon => CannonModel(cannon, mats));
 
             var flow = FinishLevelScene(level, mats, LevelAssetPath("COLICO"), treasure);
             SetField(fog, "flow", flow);
@@ -416,6 +388,42 @@ namespace CleanWaters.EditorTools
             var fog = root.AddComponent<FogPatches>();
             SetArray(fog, "patches", renderers.Cast<Object>().ToArray());
             return fog;
+        }
+
+        // ---------------------------------------------------------------- treasure models (also on the Feast stands)
+
+        static void MarbleStatueModel(Transform statue, Materials mats)
+        {
+            // A woman holding a shell, lying on her side among stones (invented, GDD).
+            Visual(PrimitiveType.Capsule, "Body", statue, new Vector3(0f, 0.35f, 0f), new Vector3(0.6f, 0.9f, 0.5f), mats.marble)
+                .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            Visual(PrimitiveType.Sphere, "Head", statue, new Vector3(1.05f, 0.4f, 0f), Vector3.one * 0.38f, mats.marble);
+            Visual(PrimitiveType.Sphere, "Shell", statue, new Vector3(0.2f, 0.75f, 0.2f), new Vector3(0.45f, 0.12f, 0.35f), mats.marble);
+            Visual(PrimitiveType.Cube, "Stone 1", statue, new Vector3(-0.9f, 0.1f, 0.5f), new Vector3(0.6f, 0.3f, 0.5f), mats.mountain);
+            Visual(PrimitiveType.Cube, "Stone 2", statue, new Vector3(0.6f, 0.08f, -0.6f), new Vector3(0.5f, 0.25f, 0.4f), mats.mountain);
+        }
+
+        static void ElectricMachineModel(Transform machine, Materials mats)
+        {
+            Visual(PrimitiveType.Cube, "Base", machine, new Vector3(0f, 0.2f, 0f), new Vector3(2.4f, 0.4f, 1.6f), mats.copper);
+            for (int i = 0; i < 2; i++)
+                Visual(PrimitiveType.Cylinder, $"Wheel {i + 1}", machine, new Vector3(-0.6f + i * 1.2f, 1f, 0f), new Vector3(1.1f, 0.05f, 1.1f), mats.brass)
+                    .transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            for (int i = 0; i < 4; i++)
+                Visual(PrimitiveType.Cylinder, $"Glass Jar {i + 1}", machine, new Vector3(-0.9f + i * 0.6f, 0.65f, 0.6f), new Vector3(0.3f, 0.25f, 0.3f), mats.glass);
+            Visual(PrimitiveType.Cylinder, "Electrophorus", machine, new Vector3(0f, 0.45f, -0.5f), new Vector3(0.8f, 0.05f, 0.8f), mats.brass);
+            Visual(PrimitiveType.Cube, "Crank", machine, new Vector3(1.3f, 1f, 0f), new Vector3(0.1f, 0.6f, 0.1f), mats.brass);
+        }
+
+        static void CannonModel(Transform cannon, Materials mats)
+        {
+            Visual(PrimitiveType.Cylinder, "Barrel", cannon, new Vector3(0f, 0.55f, 0f), new Vector3(0.45f, 1.3f, 0.45f), mats.bronze)
+                .transform.localRotation = Quaternion.Euler(80f, 0f, 0f);
+            Visual(PrimitiveType.Cube, "Carriage", cannon, new Vector3(0f, 0.3f, -0.3f), new Vector3(0.8f, 0.35f, 1.4f), mats.treasure);
+            Visual(PrimitiveType.Cylinder, "Wheel L", cannon, new Vector3(-0.5f, 0.35f, -0.3f), new Vector3(0.7f, 0.05f, 0.7f), mats.treasure)
+                .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            Visual(PrimitiveType.Cylinder, "Wheel R", cannon, new Vector3(0.5f, 0.35f, -0.3f), new Vector3(0.7f, 0.05f, 0.7f), mats.treasure)
+                .transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
         }
     }
 }

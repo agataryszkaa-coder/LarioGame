@@ -194,6 +194,9 @@ namespace CleanWaters.EditorTools
             for (int i = 0; i < areas.Length; i++)
                 areas[i] = BuildMapArea(r, map, AssetDatabase.LoadAssetAtPath<LevelData>(LevelPath(LevelDefs[i])), positions[i], mats);
 
+            // The moon between Como and Colico: replays the night interlude once seen (Phase 9).
+            var storyMarker = BuildStoryMarker(r, map, new Vector2(-0.6f, 0.45f), mats);
+
             // Title at the top, Close at the bottom (GDD).
             var title = UiCanvas(r, "Title", new Vector2(1000f, 140f), new Vector3(0f, 0.3f, 1.75f), new Vector3(20f, 0f, 0f));
             var titleText = UiText(title, "Text", Vector2.zero, new Vector2(1000f, 140f), 90f, "UI_LAKE_MAP");
@@ -218,6 +221,7 @@ namespace CleanWaters.EditorTools
             SetLayerRecursive(root, OverlayLayerIndex);
             foreach (var b in root.GetComponentsInChildren<WorldButton>(true)) b.gameObject.layer = PointableLayerIndex;
             foreach (var a in areas) a.gameObject.layer = PointableLayerIndex;
+            storyMarker.gameObject.layer = PointableLayerIndex;
 
             SetField(map, "mapRoot", root);
             SetArray(map, "areas", areas);

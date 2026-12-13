@@ -156,6 +156,21 @@ namespace CleanWaters.Meta
             StartCoroutine(LoadRoutine(area));
         }
 
+        /// <summary>Fade and load a story scene (the night interlude marker).</summary>
+        public void LoadScene(string sceneName)
+        {
+            if (!IsOpen || IsBusy) return;
+            StartCoroutine(LoadSceneRoutine(sceneName));
+        }
+
+        IEnumerator LoadSceneRoutine(string sceneName)
+        {
+            IsBusy = true;
+            Narrator?.StopAll();
+            yield return fader.FadeOut();
+            GameManager.Instance.LoadScene(sceneName);
+        }
+
         IEnumerator LoadRoutine(MapArea area)
         {
             IsBusy = true;

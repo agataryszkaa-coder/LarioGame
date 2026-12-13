@@ -162,3 +162,13 @@ UI_CHAR_BOB_KIND,UI,"Nutria","Nutria",Open question Q3: nutria or grebe?
 UI_CHAR_ADA,UI,"Ada","Ada",
 UI_CHAR_ADA_KIND,UI,"Airone cenerino","Grey heron",
 UI_SKIP_HOLD,UI,"Tieni premuto B per saltare","Hold B to skip",Intro and tutorial: hold B (a short press repeats the instruction)
+UI_NIGHT_REPLAY,UI,"La notte del Lario","The night of the Lario",Lake map: moon marker that replays the night interlude (after the first viewing)
+UI_STAND_BOAT,UI,"La barca · Lecco","The boat · Lecco",Feast stand sign
+UI_STAND_STATUE,UI,"La statua · Varenna","The statue · Varenna",Feast stand sign
+UI_STAND_MACHINE,UI,"La macchina · Como","The machine · Como",Feast stand sign
+UI_STAND_CANNON,UI,"Il cannone · Colico","The cannon · Colico",Feast stand sign
+UI_THANKS,UI,"Grazie per aver giocato","Thanks for playing",Feast credits
+UI_CREDITS_TITLE,UI,"Un gioco di","A game by",Feast credits
+UI_CREDITS,UI,"Membro 1 · Membro 2<br>Membro 3 · Membro 4","Team member 1 · Team member 2<br>Team member 3 · Team member 4",Feast credits: PLACEHOLDER names (put the 4 team members here)
+UI_PLAY_AGAIN,UI,"Gioca ancora","Play again",Feast: back to the lake map
+UI_QUIT,UI,"Esci","Quit",Feast: close the game

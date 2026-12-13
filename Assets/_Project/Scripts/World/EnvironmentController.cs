@@ -17,6 +17,8 @@ namespace CleanWaters.World
         [SerializeField] CloudLayer clouds;
         [Tooltip("Seconds for a full change from polluted to clean (smaller steps take less).")]
         [SerializeField, Min(0.1f)] float fullChangeSeconds = 12f;
+        [Tooltip("-1 = follow the save. 0..1 = always show this look (the Feast: 1, the lake is clean).")]
+        [SerializeField, Range(-1f, 1f)] float forceProgress = -1f;
 
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         static readonly int Smoothness = Shader.PropertyToID("_Smoothness");
@@ -60,7 +62,7 @@ namespace CleanWaters.World
 
         void Start()
         {
-            TargetProgress = EnvironmentState.LakeProgress();
+            Retarget();
             ShownProgress = TargetProgress;
             Apply(ShownProgress);
         }
@@ -72,7 +74,7 @@ namespace CleanWaters.World
             Apply(ShownProgress);
         }
 
-        void Retarget() => TargetProgress = EnvironmentState.LakeProgress();
+        void Retarget() => TargetProgress = forceProgress >= 0f ? forceProgress : EnvironmentState.LakeProgress();
 
         /// <summary>Jump straight to the target (scene start, tests).</summary>
         public void ShowNow()

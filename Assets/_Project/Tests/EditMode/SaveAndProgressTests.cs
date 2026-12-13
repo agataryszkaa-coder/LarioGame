@@ -293,6 +293,24 @@ namespace CleanWaters.Tests
         }
 
         [Test]
+        public void StoryScenes_AreInBuildSettings_AndFollowComoAndColico()
+        {
+            var paths = System.Array.ConvertAll(UnityEditor.EditorBuildSettings.scenes, s => s.path);
+            foreach (var scene in new[] { "Interlude_Night", "Finale_Feast" })
+                Assert.IsTrue(System.Array.Exists(paths, p => p.EndsWith("/" + scene + ".unity")), scene);
+
+            var config = Resources.Load<GameConfig>(GameConfig.ResourcePath);
+            var como = config.levels[2];
+            var colico = config.levels[3];
+            Assert.AreEqual("Interlude_Night", como.afterWinScene);
+            Assert.IsTrue(como.afterWinOnce, "the night plays once (then from the map)");
+            Assert.AreEqual("Finale_Feast", colico.afterWinScene);
+            Assert.IsFalse(colico.afterWinOnce, "the Feast after every Colico win");
+            Assert.IsTrue(string.IsNullOrEmpty(config.levels[0].afterWinScene), "Lecco: straight to the map");
+            Assert.AreEqual("SEEN_Interlude_Night", GameSession.SeenFlag("Interlude_Night"));
+        }
+
+        [Test]
         public void BuildSettings_StartWithTheIntroScene()
         {
             var scenes = UnityEditor.EditorBuildSettings.scenes;
