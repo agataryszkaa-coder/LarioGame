@@ -482,6 +482,67 @@ Message bottles, lost paddles + golden skin, night lake.
 These change the code, so please answer them **before Phase 4**. None of them
 block Phases 0–3.
 
+**Decided (Phase 4):**
+- Q1: sorting accuracy counts **first-try** correct answers only.
+- Q2 + retry rule: *collect score* = collected ÷ **target** (target = all items on the
+  first try, minus 1 per failed try, never below half). *Sort score* = first-try correct ÷ collected.
+  **Clean** = both ≥ 80 %, **Polluted** = either < 50 %, otherwise **Partial**.
+  **Won (treasure + next level) = Clean or Partial.** Code: `Level/OutcomeCalculator.cs`.
+- Q6: mini-map lies **on the bow**.
+- Still open: Q3 (Bob nutria/grebe line), Q4 (auto-paddle button), Q5 (snap turn).
+
+**Decided by A in Phase 5 (change if the team disagrees):**
+- The lake map is an overlay inside the level scene, not a separate scene. Fade, then the camera draws only the map.
+- *Continue* and *Map* on the recap board both open the lake map. Buying a character also chooses it.
+- Character bars: speed multiplier = 1 + 0.06 per step (max 1.3 at 6/6). Mini-map radius = 12 m + 7 m per step.
+  The numbers live in `GameConfig`, so tune them after playtests.
+
+**Decided by A in Phase 6 (change if the team disagrees):**
+- The start is **one Unity scene**, `Intro` (GDD Scene 0 + 1 + 2), and it is also the practice area. Returning
+  players skip from the language panel straight to practice, with the menus open.
+- **Skip = hold B for 1.5 s**, because a short press of B already repeats the instruction (design rule).
+- Step 6 does not wait for the 4 items: step 7 (menu buttons) follows right after Sebastian's line ("optional" in the GDD).
+- Practice coins: the first 5 items collected in the practice area are paid (first one 50), counted in the save,
+  so skipping the tutorial still lets you earn them, and replaying never pays twice.
+- Head look-around: at least 5 s **and** 60° of head turning, or 12 s at most (for players who keep still).
+
+**Decided by A in Phase 7 (change if the team disagrees):**
+- The look of the **whole lake** (sky, water, fog, clouds) follows the total progress of all 4 areas, so it adds up
+  ("after each level the whole lake keeps the improvement"). Local life (litter → bin, grebe) follows its own area.
+- An area keeps its **best** result: replaying worse never makes the lake dirtier. Partly restored counts half.
+- The treasure stays at the surface after it was found. Replays don't repeat the treasure lines, only the Lario echo.
+
+**Decided by A in Phase 8 (change if the team disagrees):**
+- One comfort switch, **waves on/off**, covers everything that moves the kayak by itself (ferry wake, currents, breeze).
+  With waves off, only the trash moves. Glass sinking and fog have no off switch: they already have their GDD safety nets
+  (glass comes back after 30 s; fog is light and never hides the mini-map).
+- Currents and wakes are modelled as moving water (the kayak drifts with it); the breeze is a gentle turning push.
+- Glass starts to sink after floating 20–50 s (random per item), so not all glass sinks at once.
+- Como's lakefront lamps stay on once switched on (saved). Colico's fog comes back on replays (it is the level's challenge).
+- Varenna's rank is still "Pescatore / Fisherman" from the GDD proposal: the team must confirm.
+
+**Decided by A in Phase 9 (change if the team disagrees):**
+- The night and the Feast are **scenes of their own**, loaded by Continue after the win (not cutscenes inside the level).
+- The night plays after the **first** Como win only. The Feast plays after **every** Colico win (it is the ending),
+  but after the first time it can be skipped to the credits.
+- Skip = **hold B** (same as the tutorial). The night's replay is a **moon on the lake map**, shown once it was seen.
+- The Feast waits 30 s for the stands, then goes on. Stands stay pointable during the credits, for fun.
+- After the night, the player sees the map. Closing it leaves them on the still lake at dawn, and the bow buttons reopen it.
+- **Not done yet (cheap to add later):** townspeople throwing cups in bins and waving, fish jumping, a real sparkle
+  effect on the water (the `sparkle` slot on FeastFinale is empty), a quieter voice for Sebastian at night (that is in the recording).
+- Credits show placeholder names: the team must fill `UI_CREDITS`.
+
+**Decided by A in Phase 10 (change if the team disagrees):**
+- Q4: auto-paddle uses the trigger too: **hold** it (0.3 s) to glide, a short **click** still picks trash.
+- Q5: there is no stick turning at all (the starter rig's locomotion is off), so the view only turns with the head
+  or with the kayak, smoothly, with the comfort vignette. That covers "snap turn only".
+- Pause = the settings screen (Menu button or the gear under the mini-map). Settings take effect at once and are saved.
+- One comfort vignette, our own (`ComfortVignette`), which the setting can switch off; the XRI tunneling vignette is removed.
+- Hearing: important sounds flash a word above the deck (Wind, Seagull, Ferry, Sparkle). Always on, no setting.
+- **Still to do on the Windows PC / with the team** (cannot be done on Linux):
+  Profiler speed check on the Quest (dev build, read the `[Perf]` log lines), D's audio clips into the `(D)` AudioSources
+  and `Level_*.asset → music`, playtest with the target group and tune timer + coin numbers in the data assets.
+
 1. **Sorting accuracy is always 100%.** Wrong items can be retried until right,
    so "80% sorted correctly" would always pass. My suggestion: count only
    **first-try** correct answers.

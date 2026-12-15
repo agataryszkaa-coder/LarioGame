@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e27b89b5954fd739a8951d57cf649682, type: 3}
+  m_Name: Trash_PlasticBag
+  m_EditorClassIdentifier: Assembly-CSharp::CleanWaters.Trash.TrashType
+  id: PLASTIC_BAG
+  nameIt: Sacchetto di plastica
+  nameEn: Plastic bag
+  bin: 0
+  cardLineId: CARD_PLASTIC_BAG
+  cardTextIt: Pesci e uccelli lo scambiano per cibo.
+  cardTextEn: Fish and birds mistake it for food.
+  coins: 10
+  countsForSummary: 1
+  yearsForSummary: 20
+  yearsIsMinimum: 0
+  sinks: 0
+  prefab: {fileID: 2591623022394889709, guid: 1e8f373dc5f8ba0a5bad221214e03e3c, type: 3}

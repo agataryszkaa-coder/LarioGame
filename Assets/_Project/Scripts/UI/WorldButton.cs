@@ -1,0 +1,69 @@
+using CleanWaters.Core;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace CleanWaters.UI
+{
+    /// <summary>
+    /// A big button on a World Space canvas, pressed by pointing with the aim line and clicking
+    /// the trigger (GDD: every menu works by pointing with either hand).
+    /// Needs a BoxCollider on the "Pointable" layer (the builder adds it).
+    /// </summary>
+    [RequireComponent(typeof(BoxCollider))]
+    public class WorldButton : MonoBehaviour, IPointerTarget
+    {
+        [SerializeField] Image background;
+        [SerializeField] Color normalColor = new Color(0.12f, 0.35f, 0.55f, 0.95f);
+        [SerializeField] Color hoverColor = new Color(0.2f, 0.55f, 0.85f, 1f);
+        [SerializeField] Color disabledColor = new Color(0.3f, 0.3f, 0.3f, 0.7f);
+        [SerializeField] bool interactable = true;
+
+        public UnityEvent onClick = new UnityEvent();
+
+        /// <summary>Code-friendly version of onClick.</summary>
+        public event System.Action Clicked;
+
+        int hovering; // number of hands pointing at it
+
+        public bool Interactable
+        {
+            get => interactable;
+            set { interactable = value; Refresh(); }
+        }
+
+        public bool IsPointable => interactable && isActiveAndEnabled;
+
+        void OnEnable() => Refresh();
+
+        void OnDisable() => hovering = 0;
+
+        public void OnPointerEnter(Hand hand)
+        {
+            hovering++;
+            Refresh();
+        }
+
+        public void OnPointerExit(Hand hand)
+        {
+            hovering = Mathf.Max(0, hovering - 1);
+            Refresh();
+        }
+
+        public void OnPointerClick(Hand hand) => Click();
+
+        /// <summary>Press the button from code (tests, keyboard shortcuts).</summary>
+        public void Click()
+        {
+            if (!interactable) return;
+            onClick.Invoke();
+            Clicked?.Invoke();
+        }
+
+        void Refresh()
+        {
+            if (background == null) return;
+            background.color = !interactable ? disabledColor : hovering > 0 ? hoverColor : normalColor;
+        }
+    }
+}

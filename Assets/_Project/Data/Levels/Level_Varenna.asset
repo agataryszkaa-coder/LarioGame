@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a3ba41ce147a4db1915ca71dc212fab, type: 3}
+  m_Name: Level_Varenna
+  m_EditorClassIdentifier: CleanWaters::CleanWaters.Level.LevelData
+  id: VARENNA
+  nameIt: Varenna
+  nameEn: Varenna
+  day: 2
+  sceneName: Level2_Varenna
+  previewLineId: MAP_L2_STORY
+  previewTrashCount: 12
+  rankIt: Pescatore
+  rankEn: Fisherman
+  timeLimit: 285
+  timeBonusCoinsPer30s: 2
+  startLines:
+  - SEB_L2_START_01
+  - SEB_L2_START_02
+  midLine: SEB_L2_MID_01
+  oneMinuteLine: 
+  treasureLines:
+  - SEB_L2_TREASURE_01
+  - SEB_L2_TREASURE_02
+  - SEB_L2_TREASURE_03
+  larioLine: SEB_L2_LARIO_01
+  successLines:
+  - SEB_L2_END_01
+  failHintLine: SEB_L2_FAILHINT_01
+  larioHapticStrength: 0.25
+  larioSeconds: 3
+  music: {fileID: 0}
+  afterWinScene: 
+  afterWinOnce: 0
+  larioFollowUpLine: 
+  larioSweep: 0

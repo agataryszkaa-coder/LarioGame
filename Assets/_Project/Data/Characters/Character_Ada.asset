@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364266c70f2dc3bbe9513e05cd585376, type: 3}
+  m_Name: Character_Ada
+  m_EditorClassIdentifier: CleanWaters::CleanWaters.Meta.CharacterData
+  id: ADA
+  nameLineId: UI_CHAR_ADA
+  kindLineId: UI_CHAR_ADA_KIND
+  price: 400
+  upgradeCost: 100
+  startSpeed: 2
+  startOverview: 5
+  maxLevel: 6
+  previewModel: {fileID: 5050033977560568391, guid: b73caac65d05f72b39aab5ea8fde5150, type: 3}
+  color: {r: 0.62, g: 0.66, b: 0.7, a: 1}
