@@ -1,4 +1,4 @@
-# Clean Waters
+# Clean Waters Project
 
 VR kayak game for Meta Quest built with Unity.
 
