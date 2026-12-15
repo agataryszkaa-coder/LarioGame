@@ -25,20 +25,20 @@ namespace CleanWaters.Kayak
 
         [Header("Comfort caps (GDD)")]
         [Tooltip("Top speed, m/s, before the character speed multiplier.")]
-        [Min(0.1f)] public float maxSpeed = 3f;
+        [Min(0.1f)] public float maxSpeed = 5f;
 
         [Tooltip("Top turn speed in degrees per second. GDD comfort rule: about 30.")]
-        [Min(1f)] public float maxTurnSpeed = 30f;
+        [Min(1f)] public float maxTurnSpeed = 50f;
 
         [Header("Paddle")]
         [Tooltip("Push strength (N) for each m/s of blade speed through the water.")]
-        [Min(0f)] public float forcePerBladeSpeed = 70f;
+        [Min(0f)] public float forcePerBladeSpeed = 50f;
 
         [Tooltip("Blade moves slower than this (m/s)? Ignored, so a shaking hand does not move the boat.")]
         [Min(0f)] public float minBladeSpeed = 0.15f;
 
         [Tooltip("Any stroke faster than the threshold pushes at least this hard (N). Accessibility: weak strokes still count.")]
-        [Min(0f)] public float minPushForce = 30f;
+        [Min(0f)] public float minPushForce = 20f;
 
         [Tooltip("No single blade pushes harder than this (N).")]
         [Min(0f)] public float maxPushForce = 260f;

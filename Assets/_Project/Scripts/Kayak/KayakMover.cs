@@ -14,7 +14,7 @@ namespace CleanWaters.Kayak
         [SerializeField] KayakSettings settings;
 
         [Tooltip("Set by the chosen character later (Rune gentle, Bob strong). Multiplies push and top speed.")]
-        [SerializeField, Min(0.1f)] float speedMultiplier = 1f;
+        [SerializeField, Min(0.1f)] float speedMultiplier = 1.3f;
 
         Rigidbody body;
         Vector3 pendingForce;   // pushes collected this physics step
@@ -29,7 +29,7 @@ namespace CleanWaters.Kayak
         public float SpeedMultiplier
         {
             get => speedMultiplier;
-            set => speedMultiplier = Mathf.Max(0.1f, value);
+            set => speedMultiplier = Mathf.Max(0.3f, value);
         }
 
         /// <summary>Forward speed in m/s (negative when going backwards).</summary>
