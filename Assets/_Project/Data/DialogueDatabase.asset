@@ -20,4 +20,100 @@ MonoBehaviour:
   - speaker: Narrator
     displayName: 
     color: {r: 1, g: 1, b: 1, a: 1}
-  voiceClips: []
+  voiceClips:
+  - lineId: SEB_INTRO_01_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 6c9ab580fc0714f63aed6c200a467cd2, type: 3}
+  - lineId: SEB_INTRO_02_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 2de177759fb6a45fba13f5985b24b06b, type: 3}
+  - lineId: SEB_INTRO_03_EN
+    language: 1
+    clip: {fileID: 8300000, guid: e33be10dbfda64161ab10c7ab58278ce, type: 3}
+  - lineId: SEB_INTRO_04_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 0ac17289d2fb149f59fce0829e481ca7, type: 3}
+  - lineId: SEB_INTRO_05_EN
+    language: 1
+    clip: {fileID: 8300000, guid: ea345cc452d9347bbb9dd227c48e4288, type: 3}
+  - lineId: SEB_INTRO_06_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 05f12fc10ba9141a5b58c970b45327a6, type: 3}
+  - lineId: SEB_INTRO_07_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 1059ff10476c948bf9b75ecfb6e519ef, type: 3}
+  - lineId: SEB_INTRO_01_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 9ee39efd52cb74cc6bcafc31d6107952, type: 3}
+  - lineId: SEB_INTRO_02_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 710f61a1b280c471e9d0454d4afd44a2, type: 3}
+  - lineId: SEB_INTRO_03_IT
+    language: 0
+    clip: {fileID: 8300000, guid: b1287f94bf5fd42f5b1d6467660a0ab5, type: 3}
+  - lineId: SEB_INTRO_04_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 44c4693307a154b7996163aa83794c1a, type: 3}
+  - lineId: SEB_INTRO_05_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 9818a6ab6bc9e4b78a4a5efc0ced3983, type: 3}
+  - lineId: SEB_INTRO_06_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 37285ffe20cbf498d9b649c9e005348e, type: 3}
+  - lineId: SEB_INTRO_07_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 17e9cb9c221974d2f842ddc00d351944, type: 3}
+  - lineId: SEB_TUTORIAL_01_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 65864d38c76184fa6afb1783c4d45b5b, type: 3}
+  - lineId: SEB_TUTORIAL_02_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 01b6d80fa3fa447ba83b2823027f3770, type: 3}
+  - lineId: SEB_TUTORIAL_03_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 5cf0d4c9879e34e02a8e85d1bcac7b71, type: 3}
+  - lineId: SEB_TUTORIAL_04_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 21f3e5a196f844147b02c1e983ffee53, type: 3}
+  - lineId: SEB_TUTORIAL_05_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 0ac17289d2fb149f59fce0829e481ca7, type: 3}
+  - lineId: SEB_TUTORIAL_06_EN
+    language: 1
+    clip: {fileID: 8300000, guid: 4c2835d16479d4a9baecbcc5da57d62c, type: 3}
+  - lineId: SEB_TUTORIAL_07_EN
+    language: 1
+    clip: {fileID: 8300000, guid: f91d9c4ffbcfb4e10a4c19e84687bfe0, type: 3}
+  - lineId: SEB_TUTORIAL_08_EN
+    language: 1
+    clip: {fileID: 8300000, guid: b2c94238257ca4237be245a54eca82b8, type: 3}
+  - lineId: SEB_TUTORIAL_09_EN
+    language: 1
+    clip: {fileID: 8300000, guid: df5071bd010f24647827c60f9c22c903, type: 3}
+  - lineId: SEB_TUTORIAL_01_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 394ba030e9c5c453591b60ec5b7b2385, type: 3}
+  - lineId: SEB_TUTORIAL_02_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 8238af6b5945f420e9c781a0d00b5b72, type: 3}
+  - lineId: SEB_TUTORIAL_03_IT
+    language: 0
+    clip: {fileID: 8300000, guid: a51ce2ba6e57b4117be732acb75d797e, type: 3}
+  - lineId: SEB_TUTORIAL_04_IT
+    language: 0
+    clip: {fileID: 8300000, guid: efa5ae6efbed84baf9bdc2d948b246f1, type: 3}
+  - lineId: SEB_TUTORIAL_04_IT
+    language: 0
+    clip: {fileID: 8300000, guid: e97fb211710d746b687f52dc8655277d, type: 3}
+  - lineId: SEB_TUTORIAL_05_IT
+    language: 0
+    clip: {fileID: 8300000, guid: a73c2538b65e148a9ba79d20472f6847, type: 3}
+  - lineId: SEB_TUTORIAL_06_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 13b940c35feb342dcb58762c2c48f050, type: 3}
+  - lineId: SEB_TUTORIAL_07_IT
+    language: 0
+    clip: {fileID: 8300000, guid: 1bbb1c343509045a09fefd88759e9d8d, type: 3}
+  - lineId: SEB_TUTORIAL_08_IT
+    language: 0
+    clip: {fileID: 8300000, guid: b33225e847fba4ee1bb75da1d8ffa7de, type: 3}
