@@ -2507,7 +2507,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CleanWaters::CleanWaters.Kayak.PaddleBlade
   tip: {fileID: 217937614523663273}
   hand: 0
-  splashSound: {fileID: 0}
+  splashSound: {fileID: 5027295478795410220}
 --- !u!1 &795359000942264507
 GameObject:
   m_ObjectHideFlags: 0
@@ -10961,9 +10961,9 @@ MonoBehaviour:
     m_Reference: {fileID: -1758520528963094988, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   gripPressedThreshold: 0.5
   paddleRoot: {fileID: 500000551189476001}
-  shaft: {fileID: 0}
-  leftBlade: {fileID: 0}
-  rightBlade: {fileID: 0}
+  shaft: {fileID: 6486133246398689306}
+  leftBlade: {fileID: 1265524772527415448}
+  rightBlade: {fileID: 4895728456569581776}
   restPose: {fileID: 7102585353706796354}
   restLength: 2.2
 --- !u!1 &3504195814790504956
@@ -20652,7 +20652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CleanWaters::CleanWaters.Kayak.PaddleBlade
   tip: {fileID: 1357548228276828648}
   hand: 1
-  splashSound: {fileID: 0}
+  splashSound: {fileID: 6176505785897454330}
 --- !u!82 &6176505785897454330
 AudioSource:
   m_ObjectHideFlags: 0

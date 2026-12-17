@@ -32,6 +32,10 @@ namespace CleanWaters.Intro
         [Tooltip("Step 6: four more items (2 bottles, 2 bags).")]
         [SerializeField] TrashType[] moreTrash;
 
+        [Header("Circle path")]
+        [Tooltip("Steps 1-3: where each circle appears on the water. Move these points in the Scene view. An empty slot uses the distance and angle below, measured from the kayak.")]
+        [SerializeField] Transform[] circleSpots;
+
         [Header("Distances (m) and angles")]
         [SerializeField, Min(3f)] float forwardCircleDistance = 10f;
         [SerializeField, Min(3f)] float turnCircleDistance = 9f;
@@ -108,14 +112,14 @@ namespace CleanWaters.Intro
         IEnumerator PaddleForward()
         {
             hints.Show(ControllerHints.Button.Grip);
-            yield return ReachCircle(0f, forwardCircleDistance, "SEB_TUT_01", "SEB_TUT_01_REPEAT");
+            yield return ReachCircle(0, 0f, forwardCircleDistance, "SEB_TUT_01", "SEB_TUT_01_REPEAT");
             hints.Show(ControllerHints.Button.None);
         }
 
         // Step 2 and 3: a circle to the right, then one to the left.
-        IEnumerator TurnRight() => ReachCircle(turnAngle, turnCircleDistance, "SEB_TUT_02", null);
+        IEnumerator TurnRight() => ReachCircle(1, turnAngle, turnCircleDistance, "SEB_TUT_02", null);
 
-        IEnumerator TurnLeft() => ReachCircle(-turnAngle, turnCircleDistance, "SEB_TUT_03", null);
+        IEnumerator TurnLeft() => ReachCircle(2, -turnAngle, turnCircleDistance, "SEB_TUT_03", null);
 
         // Step 4: a bottle floats near the kayak. Let go of the grip, point, trigger.
         IEnumerator FirstTrash()
@@ -161,15 +165,34 @@ namespace CleanWaters.Intro
 
         // ------------------------------------------------------------------ helpers
 
-        /// <summary>Show the circle at an angle from the kayak's nose and wait until the kayak is inside.</summary>
-        IEnumerator ReachCircle(float angleFromBow, float distance, string lineId, string repeatId)
+        /// <summary>
+        /// Show the circle at its spot and wait until the kayak is inside. Without a spot it appears
+        /// at an angle from the kayak's nose.
+        /// </summary>
+        IEnumerator ReachCircle(int spot, float angleFromBow, float distance, string lineId, string repeatId)
         {
             var dir = Quaternion.Euler(0f, kayak.transform.eulerAngles.y + angleFromBow, 0f) * Vector3.forward;
-            circle.ShowAt(kayak.transform.position + dir * distance);
+            bool hasSpot = circleSpots != null && spot < circleSpots.Length && circleSpots[spot] != null;
+            circle.ShowAt(hasSpot ? circleSpots[spot].position : kayak.transform.position + dir * distance);
             Narrator?.SayInstruction(lineId, repeatId);
             while (!circle.Contains(kayak.transform.position)) yield return null;
             circle.Hide();
             Narrator?.ClearInstruction();
+        }
+
+        // Scene view only: the kayak's route through the circles.
+        void OnDrawGizmos()
+        {
+            if (circleSpots == null || circle == null || kayak == null) return;
+            Gizmos.color = Color.cyan;
+            Vector3 from = kayak.transform.position;
+            foreach (var spot in circleSpots)
+            {
+                if (spot == null) continue;
+                Gizmos.DrawLine(from, spot.position);
+                Gizmos.DrawWireSphere(spot.position, circle.Radius);
+                from = spot.position;
+            }
         }
 
         IEnumerator WaitForNarrator()

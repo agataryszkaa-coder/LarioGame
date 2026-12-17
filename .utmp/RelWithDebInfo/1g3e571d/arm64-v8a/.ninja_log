@@ -1,0 +1,10 @@
+# ninja log v5
+61	2640	8191796545019384	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	c11a235c69d0d2c9
+47	2653	8191796545130366	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	6d93b581b6c5f5c5
+1	2690	8191796545522113	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	bcd31193debf7c1f
+83	2713	8191796545716753	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	d97a3c70465ec54b
+24	2797	8191796546560292	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	5fc61caae2aafe02
+110	2965	8191796548257579	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	c21a132870b77310
+35	3055	8191796549176128	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	c257ff3f78d081e1
+13	3200	8191796550631845	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	68b0fd97a902d28
+3200	3403	8191796552638262	C:/Users/pauli/Documents/GitHub/LarioGame/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/1g3e571d/obj/arm64-v8a/libgame.so	280fcdfba5cb41bd

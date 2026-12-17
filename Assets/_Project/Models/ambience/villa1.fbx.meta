@@ -3,7 +3,12 @@ guid: bf1501803892fcf4d840a9855c4e7e88
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lake Como _ Terracotta and painted plaster
+    second: {fileID: 2100000, guid: f712daa83668a1644a8f49f1e5d3fc90, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

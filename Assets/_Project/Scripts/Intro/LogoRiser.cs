@@ -5,7 +5,7 @@ namespace CleanWaters.Intro
 {
     /// <summary>
     /// Scene 1, point 2: the game logo rises slowly from behind the mountains, in the direction
-    /// the player is looking, and stays in the sky.
+    /// the player is looking (or in a fixed direction), and stays in the sky.
     /// </summary>
     public class LogoRiser : MonoBehaviour
     {
@@ -14,6 +14,12 @@ namespace CleanWaters.Intro
         [SerializeField] float startHeight = -25f;
         [SerializeField] float endHeight = 55f;
         [SerializeField, Min(0.1f)] float riseSeconds = 7f;
+
+        [Header("Direction")]
+        [Tooltip("On: always rise in the direction below, wherever the player looks. Off: where the player looks.")]
+        [SerializeField] bool useFixedDirection;
+        [Tooltip("Compass direction from the player, degrees. Same numbers as the kayak's Rotation Y.")]
+        [SerializeField] float directionDegrees;
 
         public bool HasRisen { get; private set; }
 
@@ -54,6 +60,7 @@ namespace CleanWaters.Intro
 
         void Place(Vector3 viewer, Vector3 forward, float height)
         {
+            if (useFixedDirection) forward = Quaternion.Euler(0f, directionDegrees, 0f) * Vector3.forward;
             forward.y = 0f;
             if (forward.sqrMagnitude < 1e-4f) forward = Vector3.forward;
             forward.Normalize();
