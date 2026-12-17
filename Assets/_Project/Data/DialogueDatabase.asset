@@ -42,6 +42,78 @@ MonoBehaviour:
   - lineId: SEB_FAIL_TARGET_01
     language: 1
     clip: {fileID: 8300000, guid: 0f5f9e9f57c3b4513a3886bbe4418652, type: 3}
+  - lineId: SEB_FEAST_01
+    language: 0
+    clip: {fileID: 8300000, guid: d678d4922648b476095b6a807a676dd5, type: 3}
+  - lineId: SEB_FEAST_01
+    language: 1
+    clip: {fileID: 8300000, guid: 5d2cda23022454b15b0a1239ffbb7e1b, type: 3}
+  - lineId: SEB_FEAST_02
+    language: 0
+    clip: {fileID: 8300000, guid: b8d166b382ab04a259260ead78b9ba7e, type: 3}
+  - lineId: SEB_FEAST_02
+    language: 1
+    clip: {fileID: 8300000, guid: e41160c7343234c8cb73cbf29ffbab2e, type: 3}
+  - lineId: SEB_FEAST_03
+    language: 0
+    clip: {fileID: 8300000, guid: 6832cf935fa2e48728b403ebfd0ad11d, type: 3}
+  - lineId: SEB_FEAST_03
+    language: 1
+    clip: {fileID: 8300000, guid: 8045370b651fa4a97ae7a97dafeda7e0, type: 3}
+  - lineId: SEB_FEAST_04
+    language: 0
+    clip: {fileID: 8300000, guid: 120cf219d27c2404da1466bdd00164a6, type: 3}
+  - lineId: SEB_FEAST_04
+    language: 1
+    clip: {fileID: 8300000, guid: 9b7cf896831d549fbab0172335657843, type: 3}
+  - lineId: SEB_FEAST_05
+    language: 0
+    clip: {fileID: 8300000, guid: bf64a43e4c29943f29162f77b7a10c23, type: 3}
+  - lineId: SEB_FEAST_05
+    language: 1
+    clip: {fileID: 8300000, guid: c615807fa46364e9eaf4c8e9fdbf69f6, type: 3}
+  - lineId: SEB_FEAST_06
+    language: 0
+    clip: {fileID: 8300000, guid: a1f9a288741b2419ea38eee54ee6fe31, type: 3}
+  - lineId: SEB_FEAST_06
+    language: 1
+    clip: {fileID: 8300000, guid: 54ed160dbdb5843a99ebf41d05166dff, type: 3}
+  - lineId: SEB_FEAST_07
+    language: 0
+    clip: {fileID: 8300000, guid: 044cdeb1043ac4c0baf99b32f00f5d00, type: 3}
+  - lineId: SEB_FEAST_07
+    language: 1
+    clip: {fileID: 8300000, guid: 182157b0b82c34b84883a05a641a462d, type: 3}
+  - lineId: SEB_FEAST_08
+    language: 0
+    clip: {fileID: 8300000, guid: 52f2cbda086e34e56b2ba843fdd6295e, type: 3}
+  - lineId: SEB_FEAST_08
+    language: 1
+    clip: {fileID: 8300000, guid: ae1e8bffdb3734e74bdf0ceb1aad25d6, type: 3}
+  - lineId: SEB_FEAST_09
+    language: 0
+    clip: {fileID: 8300000, guid: 728a51cd1986e4fce9c461741a06096c, type: 3}
+  - lineId: SEB_FEAST_09
+    language: 1
+    clip: {fileID: 8300000, guid: 48eb48b11ca1f4a9bb6e30324fc11ace, type: 3}
+  - lineId: SEB_FEAST_10
+    language: 0
+    clip: {fileID: 8300000, guid: f131405465e434bb5b34001b1b6a0b12, type: 3}
+  - lineId: SEB_FEAST_10
+    language: 1
+    clip: {fileID: 8300000, guid: 1ae99be794fb94051a1b2575c8b6aff1, type: 3}
+  - lineId: SEB_FEAST_11
+    language: 0
+    clip: {fileID: 8300000, guid: 18c6bd8abcbc14baa947c9ab40380f03, type: 3}
+  - lineId: SEB_FEAST_11
+    language: 1
+    clip: {fileID: 8300000, guid: 2fe9ee00838744d4abe7f417a7106e54, type: 3}
+  - lineId: SEB_FEAST_12
+    language: 0
+    clip: {fileID: 8300000, guid: 82dedaab8d7e3475fab1c46d09335867, type: 3}
+  - lineId: SEB_FEAST_12
+    language: 1
+    clip: {fileID: 8300000, guid: 2e9c92bf63f784403b47d2c4d1867a26, type: 3}
   - lineId: SEB_INTRO_01
     language: 0
     clip: {fileID: 8300000, guid: d95c44a9083354b9bbf1210cad21359c, type: 3}
@@ -282,12 +354,120 @@ MonoBehaviour:
   - lineId: SEB_L3_TREASURE_03
     language: 1
     clip: {fileID: 8300000, guid: f9023d406137b4769a840f47457c77dd, type: 3}
+  - lineId: SEB_L4_END_01
+    language: 0
+    clip: {fileID: 8300000, guid: 79f494514ac8a42b88984ddb2f972fb2, type: 3}
+  - lineId: SEB_L4_END_01
+    language: 1
+    clip: {fileID: 8300000, guid: 18de85504b84d48c9bd172e95d79d672, type: 3}
+  - lineId: SEB_L4_END_02
+    language: 0
+    clip: {fileID: 8300000, guid: a13e4f6ad04484d20afedba79aff6b26, type: 3}
+  - lineId: SEB_L4_END_02
+    language: 1
+    clip: {fileID: 8300000, guid: 773f805cc9e824467a57f00cad4d655e, type: 3}
+  - lineId: SEB_L4_FAILHINT_01
+    language: 0
+    clip: {fileID: 8300000, guid: b9a9bbdce5ff046599817d17618cb826, type: 3}
+  - lineId: SEB_L4_FAILHINT_01
+    language: 1
+    clip: {fileID: 8300000, guid: 2456b2c39b5d34bd49bad6d43d5461b4, type: 3}
+  - lineId: SEB_L4_LARIO_01
+    language: 0
+    clip: {fileID: 8300000, guid: eece216fda0374dad995fe40a94381ce, type: 3}
+  - lineId: SEB_L4_LARIO_01
+    language: 1
+    clip: {fileID: 8300000, guid: f05831313dc4243ec8385258f118a1fc, type: 3}
+  - lineId: SEB_L4_MID_01
+    language: 0
+    clip: {fileID: 8300000, guid: a1374f8ceabce456a9017bfd16c6f551, type: 3}
+  - lineId: SEB_L4_MID_01
+    language: 1
+    clip: {fileID: 8300000, guid: c103841b9a10142149f106de9fcb1da0, type: 3}
+  - lineId: SEB_L4_START_01
+    language: 0
+    clip: {fileID: 8300000, guid: cc0f6a0f4b7c140f48d3d1bae0491881, type: 3}
+  - lineId: SEB_L4_START_01
+    language: 1
+    clip: {fileID: 8300000, guid: a796db0b6497c4a61990ea603c82dd16, type: 3}
+  - lineId: SEB_L4_START_02
+    language: 0
+    clip: {fileID: 8300000, guid: d7ee2674a95854649889a880885d6e71, type: 3}
+  - lineId: SEB_L4_START_02
+    language: 1
+    clip: {fileID: 8300000, guid: acc92eebc8b214d6ebba62d6e3de270f, type: 3}
+  - lineId: SEB_L4_TREASURE_01
+    language: 0
+    clip: {fileID: 8300000, guid: 69eb0e6d7a8e24b52ac844898ff530b2, type: 3}
+  - lineId: SEB_L4_TREASURE_01
+    language: 1
+    clip: {fileID: 8300000, guid: 0cf01703fa315445d990299d8e3d64a9, type: 3}
+  - lineId: SEB_L4_TREASURE_02
+    language: 0
+    clip: {fileID: 8300000, guid: ea7c608ba65c947d18310cea08f7a17c, type: 3}
+  - lineId: SEB_L4_TREASURE_02
+    language: 1
+    clip: {fileID: 8300000, guid: 192d91adf41a5484d91d8e57bb14be78, type: 3}
+  - lineId: SEB_L4_TREASURE_03
+    language: 0
+    clip: {fileID: 8300000, guid: a49e29e7babdf48ea87a3b84323228fc, type: 3}
+  - lineId: SEB_L4_TREASURE_03
+    language: 1
+    clip: {fileID: 8300000, guid: 5324192ded5c946b99c7f36a87d8d845, type: 3}
   - lineId: SEB_MAP_01
     language: 0
     clip: {fileID: 8300000, guid: 67d70bdf7c83443a5800c6f8f0bc2749, type: 3}
   - lineId: SEB_MAP_01
     language: 1
     clip: {fileID: 8300000, guid: 0a02dd75029da4a61b74db598637f3ad, type: 3}
+  - lineId: SEB_NIGHT_01
+    language: 0
+    clip: {fileID: 8300000, guid: 695d82861bef146cfa378516f723adff, type: 3}
+  - lineId: SEB_NIGHT_01
+    language: 1
+    clip: {fileID: 8300000, guid: 415afe42823f1463bb7f00165d0cc331, type: 3}
+  - lineId: SEB_NIGHT_02
+    language: 0
+    clip: {fileID: 8300000, guid: e9d113e80999245fcb833f94bb8cfadf, type: 3}
+  - lineId: SEB_NIGHT_02
+    language: 1
+    clip: {fileID: 8300000, guid: 0c0657c95f9524deeb276c4c2716fa10, type: 3}
+  - lineId: SEB_NIGHT_03
+    language: 0
+    clip: {fileID: 8300000, guid: 6a895f5a6bd364ff7959352cd5280862, type: 3}
+  - lineId: SEB_NIGHT_03
+    language: 1
+    clip: {fileID: 8300000, guid: ad5011ec142e3411ba7958522315c2f9, type: 3}
+  - lineId: SEB_NIGHT_04
+    language: 0
+    clip: {fileID: 8300000, guid: ee10ad800534e47f7941c5c7ea58c44f, type: 3}
+  - lineId: SEB_NIGHT_04
+    language: 1
+    clip: {fileID: 8300000, guid: f23af416c9e184ab4b33bb4350706981, type: 3}
+  - lineId: SEB_NIGHT_05
+    language: 0
+    clip: {fileID: 8300000, guid: d3ae62151192143ed9b9efa2d6fde9f3, type: 3}
+  - lineId: SEB_NIGHT_05
+    language: 1
+    clip: {fileID: 8300000, guid: c96f9ae1465c04680b10b04162f431a1, type: 3}
+  - lineId: SEB_NIGHT_06
+    language: 0
+    clip: {fileID: 8300000, guid: 19036c93609fd45ebb30a818e0733115, type: 3}
+  - lineId: SEB_NIGHT_06
+    language: 1
+    clip: {fileID: 8300000, guid: a1aa0871386494af7a87f64d4faa90b4, type: 3}
+  - lineId: SEB_NIGHT_07
+    language: 0
+    clip: {fileID: 8300000, guid: 560eee2744e4d404d99f505ade558cdb, type: 3}
+  - lineId: SEB_NIGHT_07
+    language: 1
+    clip: {fileID: 8300000, guid: 36811a722efeb42fd8b809804cd088f2, type: 3}
+  - lineId: SEB_NIGHT_08
+    language: 0
+    clip: {fileID: 8300000, guid: 8712b123378224c87b73e55ad95c6ae0, type: 3}
+  - lineId: SEB_NIGHT_08
+    language: 1
+    clip: {fileID: 8300000, guid: 8a1ae033d642b4bacb89b48a05c77843, type: 3}
   - lineId: SEB_SORT_WRONG_CERAMIC_MUG
     language: 0
     clip: {fileID: 8300000, guid: bc7a0aadd4ec34b37942cf9fc7b0e0d3, type: 3}
