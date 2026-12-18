@@ -18,6 +18,11 @@ namespace CleanWaters.UI
         [SerializeField] Color hoverColor = new Color(0.2f, 0.55f, 0.85f, 1f);
         [SerializeField] Color disabledColor = new Color(0.3f, 0.3f, 0.3f, 0.7f);
         [SerializeField] bool interactable = true;
+        [Tooltip("Optional: picture shown while a hand points at the button (same size as the normal picture). Empty = only the colour changes.")]
+        [SerializeField] Sprite hoverSprite;
+
+        Sprite normalSprite;
+        bool normalSpriteKnown;
 
         public UnityEvent onClick = new UnityEvent();
 
@@ -63,7 +68,12 @@ namespace CleanWaters.UI
         void Refresh()
         {
             if (background == null) return;
-            background.color = !interactable ? disabledColor : hovering > 0 ? hoverColor : normalColor;
+            bool hovered = interactable && hovering > 0;
+            background.color = !interactable ? disabledColor : hovered ? hoverColor : normalColor;
+
+            if (hoverSprite == null) return;
+            if (!normalSpriteKnown) { normalSprite = background.sprite; normalSpriteKnown = true; }
+            background.sprite = hovered ? hoverSprite : normalSprite;
         }
     }
 }

@@ -19,6 +19,12 @@ namespace CleanWaters.UI
         [Tooltip("The panel grows with the text (optional).")]
         [SerializeField] RectTransform panelRect;
 
+        [Header("Name tag (optional)")]
+        [Tooltip("A separate tag above the panel that shows the speaker's name. Hidden when the narrator speaks. Empty = the name is written in front of the line instead.")]
+        [SerializeField] GameObject nameTag;
+        [Tooltip("The text inside the name tag.")]
+        [SerializeField] TMP_Text nameLabel;
+
         float baseFontSize;
         Vector2 basePanelSize;
 
@@ -53,6 +59,16 @@ namespace CleanWaters.UI
         /// <summary>Show a line. speakerName may be empty (narrator: no name).</summary>
         public void Show(string speakerName, Color speakerColor, string text)
         {
+            if (nameLabel != null)
+            {
+                bool hasName = !string.IsNullOrEmpty(speakerName);
+                nameLabel.text = hasName ? speakerName : string.Empty;
+                if (nameTag != null) nameTag.SetActive(hasName);
+                label.text = text;
+                panel.SetActive(true);
+                return;
+            }
+
             label.text = string.IsNullOrEmpty(speakerName)
                 ? text
                 : $"<b><color=#{ColorUtility.ToHtmlStringRGB(speakerColor)}>{speakerName}:</color></b> {text}";
