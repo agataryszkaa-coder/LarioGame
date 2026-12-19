@@ -3,7 +3,12 @@ guid: 164f5b1c67350d949ba71c5762075527
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bin-multileggero
+    second: {fileID: 2100000, guid: cce085f937c496744b8865326610416f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

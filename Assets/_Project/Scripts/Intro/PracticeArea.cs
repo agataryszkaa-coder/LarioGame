@@ -72,8 +72,13 @@ namespace CleanWaters.Intro
             var pos = kayak.position + dir * distance;
             pos.x = Mathf.Clamp(pos.x, transform.position.x - areaHalfSize, transform.position.x + areaHalfSize);
             pos.z = Mathf.Clamp(pos.z, transform.position.z - areaHalfSize, transform.position.z + areaHalfSize);
-            pos.y = Lake.WaterHeight;
+            return SpawnAt(type, pos);
+        }
 
+        /// <summary>Place one item on the water at a fixed world position (Y is set to the water).</summary>
+        public TrashItem SpawnAt(TrashType type, Vector3 pos)
+        {
+            pos.y = Lake.WaterHeight;
             var go = Instantiate(type.prefab, pos, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f), transform);
             var item = go.GetComponent<TrashItem>();
             spawned.Add(item);

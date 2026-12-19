@@ -44,6 +44,20 @@ namespace CleanWaters.Intro
         [SerializeField, Min(1f)] float firstTrashDistance = 5f;
         [SerializeField, Min(2f)] float moreTrashDistance = 9f;
 
+        [Header("Trash spots (world positions)")]
+        [Tooltip("On: steps 4 and 6 put the trash at the spots below instead of around the kayak (keeps it off the mountains). Select Tutorial to see the spots as yellow balls in the Scene view.")]
+        [SerializeField] bool useTrashSpots = true;
+        [Tooltip("Step 4: the first bottle. Y is ignored (it floats on the water).")]
+        [SerializeField] Vector3 firstTrashSpot = new Vector3(-44.3f, 0f, -28.4f);
+        [Tooltip("Step 6: one spot per item in More Trash, in the same order. Missing spots fall back to around the kayak.")]
+        [SerializeField] Vector3[] moreTrashSpots =
+        {
+            new Vector3(-46.5f, 0f, -32.6f),
+            new Vector3(-51.6f, 0f, -29.7f),
+            new Vector3(-52.0f, 0f, -35.1f),
+            new Vector3(-56.6f, 0f, -33.2f),
+        };
+
         delegate IEnumerator StepRoutine();
 
         struct Step
@@ -125,7 +139,9 @@ namespace CleanWaters.Intro
         IEnumerator FirstTrash()
         {
             hud.gameObject.SetActive(true); // coins appear with the first trash
-            bottle = practice.SpawnAround(firstTrash, 0f, firstTrashDistance);
+            bottle = useTrashSpots
+                ? practice.SpawnAt(firstTrash, firstTrashSpot)
+                : practice.SpawnAround(firstTrash, 0f, firstTrashDistance);
             Narrator?.Say("SEB_TUT_04");
             Narrator?.SayInstruction("SEB_TUT_05");
             hints.Show(ControllerHints.Button.Trigger);
@@ -148,7 +164,12 @@ namespace CleanWaters.Intro
         {
             float[] angles = { -70f, -25f, 25f, 70f };
             for (int i = 0; i < moreTrash.Length; i++)
-                practice.SpawnAround(moreTrash[i], angles[i % angles.Length], moreTrashDistance + i % 2 * 3f);
+            {
+                if (useTrashSpots && moreTrashSpots != null && i < moreTrashSpots.Length)
+                    practice.SpawnAt(moreTrash[i], moreTrashSpots[i]);
+                else
+                    practice.SpawnAround(moreTrash[i], angles[i % angles.Length], moreTrashDistance + i % 2 * 3f);
+            }
             minimap.SetActive(true);
             Narrator?.Say("SEB_TUT_07");
             yield return WaitForNarrator();
@@ -193,6 +214,17 @@ namespace CleanWaters.Intro
                 Gizmos.DrawWireSphere(spot.position, circle.Radius);
                 from = spot.position;
             }
+        }
+
+        // Scene view, Tutorial selected: the trash spots (big ball = first bottle).
+        void OnDrawGizmosSelected()
+        {
+            if (!useTrashSpots) return;
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawSphere(new Vector3(firstTrashSpot.x, 0.3f, firstTrashSpot.z), 0.8f);
+            if (moreTrashSpots == null) return;
+            foreach (var p in moreTrashSpots)
+                Gizmos.DrawSphere(new Vector3(p.x, 0.3f, p.z), 0.5f);
         }
 
         IEnumerator WaitForNarrator()
