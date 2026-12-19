@@ -21,6 +21,90 @@ MonoBehaviour:
     displayName: 
     color: {r: 1, g: 1, b: 1, a: 1}
   voiceClips:
+  - lineId: CARD_CERAMIC_MUG
+    language: 0
+    clip: {fileID: 8300000, guid: 89fd02644eec84bfe866255a68dc496e, type: 3}
+  - lineId: CARD_CERAMIC_MUG
+    language: 1
+    clip: {fileID: 8300000, guid: ba847b40dca554995a43be630d95eaae, type: 3}
+  - lineId: CARD_GLASS_BOTTLE
+    language: 0
+    clip: {fileID: 8300000, guid: 966aa10964b5e4ec38eb4a00b0f93114, type: 3}
+  - lineId: CARD_GLASS_BOTTLE
+    language: 1
+    clip: {fileID: 8300000, guid: 691d4255cb5964ad7bf9c4fe5d10718a, type: 3}
+  - lineId: CARD_GLASS_JAR
+    language: 0
+    clip: {fileID: 8300000, guid: 72326821c094b4a05840a5b815466380, type: 3}
+  - lineId: CARD_GLASS_JAR
+    language: 1
+    clip: {fileID: 8300000, guid: ea2aff5402beb45adb7c6fb02d6ae904, type: 3}
+  - lineId: CARD_OLD_HAIRDRYER
+    language: 0
+    clip: {fileID: 8300000, guid: 640cf969a5ab4469a88ad161ecc04ca8, type: 3}
+  - lineId: CARD_OLD_HAIRDRYER
+    language: 1
+    clip: {fileID: 8300000, guid: dff844560d8634fdca791e5835713302, type: 3}
+  - lineId: CARD_OLD_PHONE
+    language: 0
+    clip: {fileID: 8300000, guid: ea37a39cd4634429f8cc0a4c23127461, type: 3}
+  - lineId: CARD_OLD_PHONE
+    language: 1
+    clip: {fileID: 8300000, guid: 6983b280e06ad49d2b1d6f1d2d7954f4, type: 3}
+  - lineId: CARD_PLASTIC_BAG
+    language: 0
+    clip: {fileID: 8300000, guid: 4c8496d41bd0d418cad80f53797c6150, type: 3}
+  - lineId: CARD_PLASTIC_BAG
+    language: 1
+    clip: {fileID: 8300000, guid: 38b0410a8562e487082f5a3df3d1d946, type: 3}
+  - lineId: CARD_PLASTIC_BOTTLE
+    language: 0
+    clip: {fileID: 8300000, guid: 23d2cabdd7b914754ad201285cfb8943, type: 3}
+  - lineId: CARD_PLASTIC_BOTTLE
+    language: 1
+    clip: {fileID: 8300000, guid: 08e10a97eda9f4f49b93e7f2bbbc908d, type: 3}
+  - lineId: CARD_SUNGLASSES
+    language: 0
+    clip: {fileID: 8300000, guid: 8eb7f52294206496f9ab021d712d05aa, type: 3}
+  - lineId: CARD_SUNGLASSES
+    language: 1
+    clip: {fileID: 8300000, guid: b979adedb4b65451fbd718d59f98992f, type: 3}
+  - lineId: MAP_L1_STORY
+    language: 0
+    clip: {fileID: 8300000, guid: dace67720bc2b454383a0d5de9158f4b, type: 3}
+  - lineId: MAP_L1_STORY
+    language: 1
+    clip: {fileID: 8300000, guid: 626787eb8bd174091acfccbf8b05c360, type: 3}
+  - lineId: MAP_L2_STORY
+    language: 0
+    clip: {fileID: 8300000, guid: 226b8291a31324a7da69ae5e7d5f10e7, type: 3}
+  - lineId: MAP_L2_STORY
+    language: 1
+    clip: {fileID: 8300000, guid: 08cb30047d213430789249c63df77910, type: 3}
+  - lineId: MAP_L3_STORY
+    language: 0
+    clip: {fileID: 8300000, guid: e526b130803c64d36b2a5065578ed4cb, type: 3}
+  - lineId: MAP_L3_STORY
+    language: 1
+    clip: {fileID: 8300000, guid: 040ee946c60af469e971264168ed004b, type: 3}
+  - lineId: MAP_L4_STORY
+    language: 0
+    clip: {fileID: 8300000, guid: 3f7fc2351d7fd49e28d11d4ee8cafe57, type: 3}
+  - lineId: MAP_L4_STORY
+    language: 1
+    clip: {fileID: 8300000, guid: d491845c44ab3437b8da863a6df0f1e5, type: 3}
+  - lineId: NAR_LANG_01
+    language: 0
+    clip: {fileID: 8300000, guid: 67f52bea93bb543c98a2023a9fc398c4, type: 3}
+  - lineId: NAR_LANG_01
+    language: 1
+    clip: {fileID: 8300000, guid: 64b19c40c6df84427a12275ba7251c23, type: 3}
+  - lineId: SEB_ALLDONE_01
+    language: 0
+    clip: {fileID: 8300000, guid: ae83792d3f9de448688633a5a0ceca91, type: 3}
+  - lineId: SEB_ALLDONE_01
+    language: 1
+    clip: {fileID: 8300000, guid: f17e6e0b6ae6d46c49d5c887527466de, type: 3}
   - lineId: SEB_CHAR_01
     language: 0
     clip: {fileID: 8300000, guid: 4564daf90a0b8420489a23aa56af9037, type: 3}
@@ -117,6 +201,54 @@ MonoBehaviour:
   - lineId: SEB_FEAST_12
     language: 1
     clip: {fileID: 8300000, guid: 2d1391cf419db42e9bf8860bf6896794, type: 3}
+  - lineId: SEB_GOTODOCK_01
+    language: 0
+    clip: {fileID: 8300000, guid: 0021efa792ba94c339d4753df35c2044, type: 3}
+  - lineId: SEB_GOTODOCK_01
+    language: 1
+    clip: {fileID: 8300000, guid: 10005a8d846c9430185296cb496e3d44, type: 3}
+  - lineId: SEB_INTRO_01
+    language: 0
+    clip: {fileID: 8300000, guid: cf79306da3d5e4946a875fa167fc0db7, type: 3}
+  - lineId: SEB_INTRO_01
+    language: 1
+    clip: {fileID: 8300000, guid: da44e2f23cf7e477785fbe6db305a6a6, type: 3}
+  - lineId: SEB_INTRO_02
+    language: 0
+    clip: {fileID: 8300000, guid: 7bab37ad62a6f4473a8b96daaf47248c, type: 3}
+  - lineId: SEB_INTRO_02
+    language: 1
+    clip: {fileID: 8300000, guid: aebedfb29b20d4564be923cbd1e79f81, type: 3}
+  - lineId: SEB_INTRO_03
+    language: 0
+    clip: {fileID: 8300000, guid: 33e9de126a8224df882f9cb509721b59, type: 3}
+  - lineId: SEB_INTRO_03
+    language: 1
+    clip: {fileID: 8300000, guid: f8d2a0c429b23402e866c7742b9cfcce, type: 3}
+  - lineId: SEB_INTRO_04
+    language: 0
+    clip: {fileID: 8300000, guid: e40688841c5e64d25ae15094359695c7, type: 3}
+  - lineId: SEB_INTRO_04
+    language: 1
+    clip: {fileID: 8300000, guid: 86aa1b74eb3214a73a8a4187e20494af, type: 3}
+  - lineId: SEB_INTRO_05
+    language: 0
+    clip: {fileID: 8300000, guid: 48cda3c62f1724316810ab83ed0f83bd, type: 3}
+  - lineId: SEB_INTRO_05
+    language: 1
+    clip: {fileID: 8300000, guid: d4919049b429e42989fc02e6fb6d8ff2, type: 3}
+  - lineId: SEB_INTRO_06
+    language: 0
+    clip: {fileID: 8300000, guid: 082c79717198440c89ab530e6c74397d, type: 3}
+  - lineId: SEB_INTRO_06
+    language: 1
+    clip: {fileID: 8300000, guid: 0fc36f02603d4488d95ff06e653f89d1, type: 3}
+  - lineId: SEB_INTRO_07
+    language: 0
+    clip: {fileID: 8300000, guid: 3e544551be8b24a20b2d8f364787ac46, type: 3}
+  - lineId: SEB_INTRO_07
+    language: 1
+    clip: {fileID: 8300000, guid: ec0c4c3d50a3d452a868884b7ec6c95f, type: 3}
   - lineId: SEB_L1_END_01
     language: 1
     clip: {fileID: 8300000, guid: 2d9ade06e8e694bbfaa46bc94ab601c4, type: 3}
@@ -363,12 +495,117 @@ MonoBehaviour:
   - lineId: SEB_NIGHT_08
     language: 1
     clip: {fileID: 8300000, guid: e7d9caf3a01654886bb4147f301f8734, type: 3}
+  - lineId: SEB_SORT_INTRO_01
+    language: 0
+    clip: {fileID: 8300000, guid: 2611327498f6a487da525f3e0f888e46, type: 3}
+  - lineId: SEB_SORT_INTRO_01
+    language: 1
+    clip: {fileID: 8300000, guid: 28a9051102b5e45c3be7a17849fe4737, type: 3}
+  - lineId: SEB_SORT_INTRO_01_REPEAT
+    language: 0
+    clip: {fileID: 8300000, guid: 26e8b6af59a8e478c9fc7464dafeb3dd, type: 3}
+  - lineId: SEB_SORT_INTRO_01_REPEAT
+    language: 1
+    clip: {fileID: 8300000, guid: fd353e601a4f44b72903d5e1d1ecf369, type: 3}
   - lineId: SEB_SORT_WRONG_CERAMIC_MUG
     language: 0
     clip: {fileID: 8300000, guid: 21101f76b618c47f18faffd399e91ea0, type: 3}
   - lineId: SEB_SORT_WRONG_CERAMIC_MUG
     language: 1
     clip: {fileID: 8300000, guid: adc933015c271498286a8016a187c114, type: 3}
+  - lineId: SEB_SORT_WRONG_GENERIC
+    language: 0
+    clip: {fileID: 8300000, guid: 9ba79aa703ad644d6bf18042ca78306c, type: 3}
+  - lineId: SEB_SORT_WRONG_GENERIC
+    language: 1
+    clip: {fileID: 8300000, guid: 2737c80fe1dc94c5e892e39ea1ce6cdd, type: 3}
+  - lineId: SEB_SORT_WRONG_GLASS_JAR
+    language: 0
+    clip: {fileID: 8300000, guid: 4aec5cab622eb41db801831e19b9bc8c, type: 3}
+  - lineId: SEB_SORT_WRONG_GLASS_JAR
+    language: 1
+    clip: {fileID: 8300000, guid: d4bb47de7da0b4b26834ba84b2b2fbde, type: 3}
+  - lineId: SEB_SUMMARY_01
+    language: 0
+    clip: {fileID: 8300000, guid: edfedb470207c4526acce49b3bd51b77, type: 3}
   - lineId: SEB_SUMMARY_01
     language: 1
     clip: {fileID: 8300000, guid: 1b7f38a9b6f874f808dfdba8fff2f9ff, type: 3}
+  - lineId: SEB_TIMEUP_01
+    language: 0
+    clip: {fileID: 8300000, guid: dbe075504c390471ca4de1a326270c73, type: 3}
+  - lineId: SEB_TIMEUP_01
+    language: 1
+    clip: {fileID: 8300000, guid: b1f39435d62b84091897d5440cc3b2ef, type: 3}
+  - lineId: SEB_TUT_01
+    language: 0
+    clip: {fileID: 8300000, guid: d3445d7c4403040189ac47b7a7a3c1f1, type: 3}
+  - lineId: SEB_TUT_01
+    language: 1
+    clip: {fileID: 8300000, guid: 6a634a55d393a4b7dafaea3190cf858b, type: 3}
+  - lineId: SEB_TUT_01_REPEAT
+    language: 0
+    clip: {fileID: 8300000, guid: 628c088a1850142adb208ff881fe7994, type: 3}
+  - lineId: SEB_TUT_01_REPEAT
+    language: 1
+    clip: {fileID: 8300000, guid: fc456985f48c54eeb878171173a4c61a, type: 3}
+  - lineId: SEB_TUT_02
+    language: 0
+    clip: {fileID: 8300000, guid: ecff5f3204ef4477e88bef542221c044, type: 3}
+  - lineId: SEB_TUT_02
+    language: 1
+    clip: {fileID: 8300000, guid: 62bcbcfe79a924733904d8d2c7de5c1c, type: 3}
+  - lineId: SEB_TUT_03
+    language: 0
+    clip: {fileID: 8300000, guid: 0b7b37a94eab44d2a987e5c94ad1e535, type: 3}
+  - lineId: SEB_TUT_03
+    language: 1
+    clip: {fileID: 8300000, guid: 0ac9f8d95330e48a8a3deea00a306324, type: 3}
+  - lineId: SEB_TUT_04
+    language: 0
+    clip: {fileID: 8300000, guid: 158cb1db098044847ad300638d1f268d, type: 3}
+  - lineId: SEB_TUT_04
+    language: 1
+    clip: {fileID: 8300000, guid: c11723d5c1f73407bab035724a1e2a97, type: 3}
+  - lineId: SEB_TUT_05
+    language: 0
+    clip: {fileID: 8300000, guid: d666d185340e349748c5d81d066f19ed, type: 3}
+  - lineId: SEB_TUT_05
+    language: 1
+    clip: {fileID: 8300000, guid: 5b6588f5d880d4bd28292637b82ddf15, type: 3}
+  - lineId: SEB_TUT_06
+    language: 0
+    clip: {fileID: 8300000, guid: 88669980306a143d589547a4f8cab593, type: 3}
+  - lineId: SEB_TUT_06
+    language: 1
+    clip: {fileID: 8300000, guid: 3d7663a6691a9465fbe78a37ef972952, type: 3}
+  - lineId: SEB_TUT_07
+    language: 0
+    clip: {fileID: 8300000, guid: ac81adc992c9b4d48b5d123585a844f0, type: 3}
+  - lineId: SEB_TUT_07
+    language: 1
+    clip: {fileID: 8300000, guid: 77b37e8ce37624f74a0b9f7abf7b3dae, type: 3}
+  - lineId: SEB_TUT_08
+    language: 0
+    clip: {fileID: 8300000, guid: 509b2746131ac47839b0b1b64d89b4b6, type: 3}
+  - lineId: SEB_TUT_08
+    language: 1
+    clip: {fileID: 8300000, guid: ea533cf2958a24f388dbdfbc6750acae, type: 3}
+  - lineId: UI_LOCKED
+    language: 0
+    clip: {fileID: 8300000, guid: a30b1597257b544748eee533fe7d0501, type: 3}
+  - lineId: UI_LOCKED
+    language: 1
+    clip: {fileID: 8300000, guid: 8d0c27f54b4b44d32bea59413af7bb46, type: 3}
+  - lineId: UI_NIGHT_REPLAY
+    language: 0
+    clip: {fileID: 8300000, guid: f0cef264b6ed248e587036a5f29994c3, type: 3}
+  - lineId: UI_NIGHT_REPLAY
+    language: 1
+    clip: {fileID: 8300000, guid: b1bf1cc4401fc4ca891a4dd2418ce416, type: 3}
+  - lineId: UI_THANKS
+    language: 0
+    clip: {fileID: 8300000, guid: 57ba09360b37948e9a56057a76048f9f, type: 3}
+  - lineId: UI_THANKS
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
