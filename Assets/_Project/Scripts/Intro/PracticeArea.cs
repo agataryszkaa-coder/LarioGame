@@ -30,6 +30,7 @@ namespace CleanWaters.Intro
         [SerializeField, Min(5f)] float areaHalfSize = 40f;
 
         readonly List<TrashItem> spawned = new List<TrashItem>();
+        readonly List<Vector3> respawnSpots = new List<Vector3>();
         float nextRespawn;
 
         public bool RespawnOn { get; private set; }
@@ -52,8 +53,31 @@ namespace CleanWaters.Intro
         {
             if (!RespawnOn || Time.time < nextRespawn) return;
             nextRespawn = Time.time + respawnSeconds;
-            if (TrashItem.Floating.Count < keepFloating && practiceTypes.Length > 0)
-                SpawnAround(RandomType(), Random.Range(0f, 360f));
+            if (TrashItem.Floating.Count >= keepFloating || practiceTypes.Length == 0) return;
+            if (respawnSpots.Count > 0) SpawnAtFreeSpot(RandomType());
+            else SpawnAround(RandomType(), Random.Range(0f, 360f));
+        }
+
+        /// <summary>Practice respawns reuse the spots of the hand-placed tutorial trash (never random places).</summary>
+        public void AddRespawnSpot(Vector3 position)
+        {
+            position.y = Lake.WaterHeight;
+            respawnSpots.Add(position);
+        }
+
+        /// <summary>A random hand-placed spot that is not right under the kayak and has no trash on it.</summary>
+        void SpawnAtFreeSpot(TrashType type)
+        {
+            var free = new List<Vector3>();
+            foreach (var spot in respawnSpots)
+            {
+                if (kayak != null && Vector3.Distance(kayak.position, spot) < minDistance * 0.5f) continue;
+                bool taken = false;
+                foreach (var item in TrashItem.Floating)
+                    if (item != null && Vector3.Distance(item.transform.position, spot) < 1.5f) { taken = true; break; }
+                if (!taken) free.Add(spot);
+            }
+            if (free.Count > 0) SpawnAt(type, free[Random.Range(0, free.Count)]);
         }
 
         public TrashType RandomType() => practiceTypes[Random.Range(0, practiceTypes.Length)];

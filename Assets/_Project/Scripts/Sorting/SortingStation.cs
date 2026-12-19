@@ -56,6 +56,7 @@ namespace CleanWaters.Sorting
         public void Begin(KayakCargo kayakCargo)
         {
             cargo = kayakCargo;
+            ShowTableSpot();
             waiting.Clear();
             foreach (var item in cargo.Items) waiting.Enqueue(item);
             SortedCount = 0;
@@ -133,6 +134,21 @@ namespace CleanWaters.Sorting
             Current = waiting.Dequeue();
             Current.gameObject.SetActive(true);
             Current.MoveTo(table, tableScale, TrashItem.State.Presented);
+        }
+
+        /// <summary>
+        /// Items sit on the Table while waiting: if it was switched off in the scene (to hide the old tray),
+        /// the items would be invisible. Switch it back on, but keep its own visuals (tray) hidden.
+        /// </summary>
+        void ShowTableSpot()
+        {
+            if (table == null || table.gameObject.activeInHierarchy) return;
+            bool wasHidden = !table.gameObject.activeSelf;
+            for (var t = table; t != null && t != transform.parent; t = t.parent)
+                if (!t.gameObject.activeSelf) t.gameObject.SetActive(true);
+            if (wasHidden)
+                foreach (var r in table.GetComponentsInChildren<Renderer>(true))
+                    r.enabled = false;
         }
 
         void ReturnToTable() => Current.MoveTo(table, tableScale, TrashItem.State.Presented);

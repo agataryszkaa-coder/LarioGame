@@ -44,7 +44,13 @@ namespace CleanWaters.Intro
         [SerializeField, Min(1f)] float firstTrashDistance = 5f;
         [SerializeField, Min(2f)] float moreTrashDistance = 9f;
 
-        [Header("Trash spots (world positions)")]
+        [Header("Hand-placed trash (used when set)")]
+        [Tooltip("Step 4: a trash item you placed in the scene (e.g. a Trash_PlasticBottle prefab). Hidden until step 4, then it appears where you put it.")]
+        [SerializeField] TrashItem placedFirstTrash;
+        [Tooltip("Step 6: an empty object holding the trash items you placed for this step. Hidden until step 6, then they all appear where you put them.")]
+        [SerializeField] GameObject placedMoreTrash;
+
+        [Header("Trash spots (world positions) - only when nothing is placed by hand")]
         [Tooltip("On: steps 4 and 6 put the trash at the spots below instead of around the kayak (keeps it off the mountains). Select Tutorial to see the spots as yellow balls in the Scene view.")]
         [SerializeField] bool useTrashSpots = true;
         [Tooltip("Step 4: the first bottle. Y is ignored (it floats on the water).")]
@@ -95,6 +101,17 @@ namespace CleanWaters.Intro
                 new Step { name = "Menu buttons", run = MenuButtons },
             };
             circle.Hide();
+            // Hand-placed trash stays hidden (and is not counted as floating) until its step.
+            if (placedFirstTrash != null) placedFirstTrash.gameObject.SetActive(false);
+            if (placedMoreTrash != null) placedMoreTrash.SetActive(false);
+        }
+
+        /// <summary>Show hand-placed trash where it was put, and remember those spots for practice respawns.</summary>
+        void Reveal(GameObject go)
+        {
+            go.SetActive(true);
+            foreach (var item in go.GetComponentsInChildren<TrashItem>())
+                practice.AddRespawnSpot(item.transform.position);
         }
 
         /// <summary>Run all steps in order.</summary>
@@ -139,9 +156,15 @@ namespace CleanWaters.Intro
         IEnumerator FirstTrash()
         {
             hud.gameObject.SetActive(true); // coins appear with the first trash
-            bottle = useTrashSpots
-                ? practice.SpawnAt(firstTrash, firstTrashSpot)
-                : practice.SpawnAround(firstTrash, 0f, firstTrashDistance);
+            if (placedFirstTrash != null)
+            {
+                Reveal(placedFirstTrash.gameObject);
+                bottle = placedFirstTrash;
+            }
+            else
+                bottle = useTrashSpots
+                    ? practice.SpawnAt(firstTrash, firstTrashSpot)
+                    : practice.SpawnAround(firstTrash, 0f, firstTrashDistance);
             Narrator?.Say("SEB_TUT_04");
             Narrator?.SayInstruction("SEB_TUT_05");
             hints.Show(ControllerHints.Button.Trigger);
@@ -163,7 +186,8 @@ namespace CleanWaters.Intro
         IEnumerator MoreTrashAndMap()
         {
             float[] angles = { -70f, -25f, 25f, 70f };
-            for (int i = 0; i < moreTrash.Length; i++)
+            if (placedMoreTrash != null) Reveal(placedMoreTrash);
+            else for (int i = 0; i < moreTrash.Length; i++)
             {
                 if (useTrashSpots && moreTrashSpots != null && i < moreTrashSpots.Length)
                     practice.SpawnAt(moreTrash[i], moreTrashSpots[i]);
@@ -219,7 +243,7 @@ namespace CleanWaters.Intro
         // Scene view, Tutorial selected: the trash spots (big ball = first bottle).
         void OnDrawGizmosSelected()
         {
-            if (!useTrashSpots) return;
+            if (!useTrashSpots || placedFirstTrash != null || placedMoreTrash != null) return;
             Gizmos.color = Color.yellow;
             Gizmos.DrawSphere(new Vector3(firstTrashSpot.x, 0.3f, firstTrashSpot.z), 0.8f);
             if (moreTrashSpots == null) return;
