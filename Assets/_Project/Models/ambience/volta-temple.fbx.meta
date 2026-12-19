@@ -3,7 +3,17 @@ guid: e02bd511d110a644e899882b88544db6
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_0
+    second: {fileID: 2100000, guid: 808246a3548d8404a9574e8314a04b33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Warm cream limestone - drum
+    second: {fileID: 2100000, guid: 04b018d7db5e14d569a23c21717ffae2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

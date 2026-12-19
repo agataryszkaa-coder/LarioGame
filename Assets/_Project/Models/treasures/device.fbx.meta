@@ -3,7 +3,17 @@ guid: b038d7dc61c7a314b9d69c29ba0cd06f
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Aqua
+    second: {fileID: 2100000, guid: 8d3d9c31915154eae891c4fb00f62d2a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brass
+    second: {fileID: 2100000, guid: 53f125e2ff9bd4845b2af6800185d65a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
