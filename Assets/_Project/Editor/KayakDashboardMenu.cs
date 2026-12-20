@@ -61,10 +61,13 @@ namespace CleanWaters.EditorTools
         static void Build()
         {
             var art = AssetDatabase.LoadAssetAtPath<DashboardArt>(ArtPath);
-            if (!EditorUtility.DisplayDialog("Kayak dashboard",
-                    "Rebuild the dashboard in Prefabs/Kayak" + (art != null ? " with the pictures from Dashboard Art?" : " (no Dashboard Art yet: layout only)?") +
-                    "\n\nA backup is saved in Library/Backups.", "Build", "Cancel"))
-                return;
+            // 0 = pictures only (keeps what you moved/resized by hand), 1 = cancel, 2 = pictures + reset layout.
+            int choice = EditorUtility.DisplayDialogComplex("Kayak dashboard",
+                "Update the dashboard in Prefabs/Kayak" + (art != null ? " with the pictures from Dashboard Art." : " (no Dashboard Art yet).") +
+                "\n\n'Pictures only' keeps the positions and sizes you set by hand.\n'Reset layout' puts everything back to the default layout." +
+                "\n\nA backup is saved in Library/Backups.", "Pictures only", "Cancel", "Reset layout");
+            if (choice == 1) return;
+            doLayout = choice == 2;
 
             System.IO.Directory.CreateDirectory("Library/Backups");
             System.IO.File.Copy(PrefabPath, "Library/Backups/Kayak.before-dashboard.prefab", true);
@@ -76,11 +79,15 @@ namespace CleanWaters.EditorTools
                 var minimap = Find(root.transform, "Minimap") as RectTransform;
                 if (hud == null || minimap == null) { Say("Could not find the HUD or Minimap object in the Kayak prefab."); return; }
 
+                // First build ever: always lay out.
+                if (hud.Find("Dashboard Panel") == null) doLayout = true;
+
                 // The HUD canvas is the dashboard.
+                if (doLayout) {
                 hud.localPosition = Position;
                 hud.localRotation = Quaternion.Euler(TiltDegrees, 0f, 0f);
                 hud.localScale = Vector3.one * Scale;
-                hud.sizeDelta = CanvasSize;
+                hud.sizeDelta = CanvasSize; }
 
                 // Panel behind the row.
                 var panel = Child(hud, "Dashboard Panel");
@@ -91,9 +98,12 @@ namespace CleanWaters.EditorTools
                 Picture(panelImg, art?.panel, new Color(0.65f, 0.8f, 0.82f, 0.95f));
 
                 // Mini-map in the middle (it is hidden outside levels by the story scripts, as before).
-                minimap.SetParent(hud, false);
-                minimap.localRotation = Quaternion.identity;
-                minimap.localScale = Vector3.one;
+                if (minimap.parent != hud || doLayout)
+                {
+                    minimap.SetParent(hud, false);
+                    minimap.localRotation = Quaternion.identity;
+                    minimap.localScale = Vector3.one;
+                }
                 Rect(minimap, MinimapPos, new Vector2(MinimapSize, MinimapSize));
                 minimap.SetSiblingIndex(1);
                 var frame = minimap.Find("Frame (D)") as RectTransform;
@@ -176,10 +186,11 @@ namespace CleanWaters.EditorTools
                 if (done != null)
                 {
                     Rect(done, DonePos, done.sizeDelta);
-                    done.localRotation = Quaternion.Euler(0f, DoneTurnDegrees, 0f);
+                    if (doLayout) done.localRotation = Quaternion.Euler(0f, DoneTurnDegrees, 0f);
                     done.SetAsLastSibling();
+                    var turn = done.localRotation;
                     if (art != null && art.finishButton != null) PictureButton(done, DonePos, done.sizeDelta, art.finishButton, art.finishButtonHover);
-                    done.localRotation = Quaternion.Euler(0f, DoneTurnDegrees, 0f);
+                    done.localRotation = doLayout ? Quaternion.Euler(0f, DoneTurnDegrees, 0f) : turn;
                 }
 
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
@@ -198,6 +209,7 @@ namespace CleanWaters.EditorTools
         {
             var t = (from.Find(name) ?? to.Find(name)) as RectTransform;
             if (t == null) { Debug.LogWarning($"[Dashboard] '{name}' not found."); return null; }
+            if (t.parent == to) return t; // already moved: keep hand changes
             t.SetParent(to, false);
             t.localRotation = Quaternion.identity;
             t.localScale = Vector3.one;
@@ -261,8 +273,12 @@ namespace CleanWaters.EditorTools
 
         static Image Img(GameObject go) => go.TryGetComponent<Image>(out var i) ? i : go.AddComponent<Image>();
 
+        static bool doLayout = true;
+
+        /// <summary>Position and size (skipped in "Pictures only" mode so hand changes survive).</summary>
         static void Rect(RectTransform t, Vector2 pos, Vector2 size)
         {
+            if (!doLayout) return;
             t.anchorMin = t.anchorMax = t.pivot = new Vector2(0.5f, 0.5f);
             t.sizeDelta = size;
             t.anchoredPosition3D = new Vector3(pos.x, pos.y, 0f);
@@ -272,6 +288,7 @@ namespace CleanWaters.EditorTools
 
         static void Fill(RectTransform t)
         {
+            if (!doLayout) return;
             t.anchorMin = Vector2.zero; t.anchorMax = Vector2.one;
             t.offsetMin = t.offsetMax = Vector2.zero;
             t.localRotation = Quaternion.identity;
