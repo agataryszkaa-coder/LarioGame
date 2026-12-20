@@ -39,11 +39,17 @@ namespace CleanWaters.Meta
             lakeMap.Closed -= RestoreButtons;
         }
 
+        [Tooltip("Off: during a level the buttons stay on the dashboard, dimmed and not clickable. On: they disappear.")]
+        [SerializeField] bool hideWhileUnavailable = false;
+
         public void SetAvailable(bool available)
         {
             Available = available;
-            mapButton.gameObject.SetActive(available);
-            charactersButton.gameObject.SetActive(available);
+            foreach (var b in new[] { mapButton, charactersButton })
+            {
+                b.gameObject.SetActive(available || !hideWhileUnavailable);
+                b.Interactable = available;
+            }
         }
 
         public void OpenMap()
