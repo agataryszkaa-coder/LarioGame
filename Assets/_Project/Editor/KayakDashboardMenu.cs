@@ -20,7 +20,7 @@ namespace CleanWaters.EditorTools
         const string ArtPath = "Assets/_Project/UI/Dashboard Art.asset";
 
         // Placement on the kayak (m, kayak-local). Change and run again to adjust.
-        static readonly Vector3 Position = new Vector3(0f, 0.38f, 0.8f);
+        static readonly Vector3 Position = new Vector3(0f, 0.5f, 0.8f);
         const float TiltDegrees = 45f;          // 0 = upright, 90 = flat on the deck
         const float Scale = 0.0008f;            // 1 UI unit = 0.8 mm → panel ≈ 0.85 m wide
 
