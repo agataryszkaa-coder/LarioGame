@@ -101,7 +101,7 @@ namespace CleanWaters.Level
             var music = kayak.GetComponentInChildren<MusicPlayer>();
             if (music != null) music.Play(level.music); // a soft loop per level (D adds the clips)
             hud.SetTotal(Total);
-            if (menus != null) menus.SetAvailable(false);
+            if (menus != null && !menus.UsableDuringLevels) menus.SetAvailable(false);
             GoTo(State.Arrival);
         }
 

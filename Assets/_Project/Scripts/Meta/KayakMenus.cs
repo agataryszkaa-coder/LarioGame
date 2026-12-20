@@ -41,6 +41,10 @@ namespace CleanWaters.Meta
 
         [Tooltip("Off: during a level the buttons stay on the dashboard, dimmed and not clickable. On: they disappear.")]
         [SerializeField] bool hideWhileUnavailable = false;
+        [Tooltip("On: Characters and Lake map stay clickable while a level runs.")]
+        [SerializeField] bool usableDuringLevels = true;
+
+        public bool UsableDuringLevels => usableDuringLevels;
 
         public void SetAvailable(bool available)
         {

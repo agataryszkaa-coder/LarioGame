@@ -237,6 +237,7 @@ namespace CleanWaters.EditorTools
                     so.FindProperty("normalColor").colorValue = Color.white;
                     so.FindProperty("hoverColor").colorValue = hover != null ? Color.white : new Color(0.8f, 1f, 1f, 1f);
                     so.FindProperty("hoverSprite").objectReferenceValue = hover;
+                    so.FindProperty("disabledColor").colorValue = new Color(0.8f, 0.8f, 0.8f, 1f); // slightly dimmed, not see-through
                     so.ApplyModifiedPropertiesWithoutUndo();
                 }
                 foreach (Transform child in button)
