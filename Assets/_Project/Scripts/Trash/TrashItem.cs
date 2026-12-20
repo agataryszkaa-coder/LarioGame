@@ -102,7 +102,19 @@ namespace CleanWaters.Trash
             floatingPosition.y = Lake.WaterHeight;
             floatingRotation = transform.rotation;
             baseScale = transform.localScale;
+
+            // Longest side of the item as it floats, m (so sorting can show every item at the same real size).
+            FloatingSize = 0f;
+            foreach (var r in renderers)
+                if (r != null)
+                {
+                    var s = r.bounds.size;
+                    FloatingSize = Mathf.Max(FloatingSize, s.x, s.y, s.z);
+                }
         }
+
+        /// <summary>Longest side of the item in the water, in metres (0 if it has no renderer).</summary>
+        public float FloatingSize { get; private set; }
 
         void OnEnable()
         {

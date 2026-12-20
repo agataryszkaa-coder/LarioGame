@@ -23,6 +23,9 @@ namespace CleanWaters.Sorting
         [SerializeField] Transform table;
         [Tooltip("Size of items on the table, relative to their floating size (bigger = easier to see and grab).")]
         [SerializeField, Min(0.1f)] float tableScale = 1.6f;
+        [Tooltip("Longest side of an item on the table, m. Every item is shown at this size, however big it floats " +
+                 "in the water. 0 = use Table Scale (relative to its water size) instead.")]
+        [SerializeField, Min(0f)] float tableItemSize = 0.5f;
         [Tooltip("On: the Table is put in front of the Berth when sorting starts, so you only need to move/turn the Berth " +
                  "(the kayak's spot and facing). Offset = right, up, forward from the Berth, m.")]
         [SerializeField] bool tableFollowsBerth = true;
@@ -127,7 +130,7 @@ namespace CleanWaters.Sorting
                 bin.PlayRight();
                 foreach (var b in bins) b.SetHint(false);
                 cargo.Remove(item);
-                item.MoveTo(bin.Mouth, 0.4f, TrashItem.State.Sorted, it => it.gameObject.SetActive(false));
+                item.MoveTo(bin.Mouth, TableScaleFor(item) * 0.4f, TrashItem.State.Sorted, it => it.gameObject.SetActive(false));
                 ItemSorted?.Invoke(item, firstTry);
                 PresentNext();
                 return;
@@ -163,7 +166,7 @@ namespace CleanWaters.Sorting
 
             Current = waiting.Dequeue();
             Current.gameObject.SetActive(true);
-            Current.MoveTo(table, tableScale, TrashItem.State.Presented);
+            Current.MoveTo(table, TableScaleFor(Current), TrashItem.State.Presented);
         }
 
         /// <summary>
@@ -181,7 +184,14 @@ namespace CleanWaters.Sorting
                     r.enabled = false;
         }
 
-        void ReturnToTable() => Current.MoveTo(table, tableScale, TrashItem.State.Presented);
+        void ReturnToTable() => Current.MoveTo(table, TableScaleFor(Current), TrashItem.State.Presented);
+
+        /// <summary>Size on the table relative to the item's water size.</summary>
+        float TableScaleFor(TrashItem item)
+        {
+            if (tableItemSize <= 0f || item.FloatingSize <= 0.001f) return tableScale;
+            return tableItemSize / item.FloatingSize;
+        }
 
         SortingBin NearestBin(Vector3 position)
         {
