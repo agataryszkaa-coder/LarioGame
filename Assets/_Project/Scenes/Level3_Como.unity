@@ -2192,6 +2192,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kayak
       objectReference: {fileID: 0}
+    - target: {fileID: 3300470067215200641, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: a966705ec05284ca1a72eb1f0262968e, type: 3}
+    - target: {fileID: 3300470067215200641, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3300470067215200641, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3300470067215200641, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3484698985797169932, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6773524347152011703, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2239,6 +2259,22 @@ PrefabInstance:
     - target: {fileID: 7094726150373505134, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
       propertyPath: m_RenderMode
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7122013152948116538, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: a7fd4b34dd3dcd24ca2bf82de93b2c07, type: 2}
+    - target: {fileID: 7122013152948116538, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -7017351802512324555, guid: a7fd4b34dd3dcd24ca2bf82de93b2c07, type: 2}
+    - target: {fileID: 7122013152948116538, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8874692439898116550, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_CullTransparentMesh
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
