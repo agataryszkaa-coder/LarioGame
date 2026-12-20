@@ -29,12 +29,12 @@ namespace CleanWaters.EditorTools
         public Sprite finishButtonHover;
 
         [Header("Trash counter (top left)")]
+        [Tooltip("Whole badge picture, icon included; the number is written on it.")]
         public Sprite counterBadge;
-        public Sprite trashIcon;
 
         [Header("Coins (top right)")]
+        [Tooltip("Whole badge picture, icon included; the number is written on it.")]
         public Sprite coinsBadge;
-        public Sprite coinIcon;
 
         [Header("Timer (top middle)")]
         public Sprite timeBarBack;

@@ -29,10 +29,14 @@ namespace CleanWaters.EditorTools
         static readonly Vector2 PanelPos = new Vector2(0f, -80f), PanelSize = new Vector2(1060f, 270f);
         static readonly Vector2 MinimapPos = new Vector2(0f, -80f);
         const float MinimapSize = 330f;
-        static readonly Vector2 LakeMapPos = new Vector2(-360f, -80f), SideButtonSize = new Vector2(300f, 230f);
+        static readonly Vector2 LakeMapPos = new Vector2(-360f, -80f), SideButtonSize = new Vector2(330f, 270f); // same height as the panel
         static readonly Vector2 CharactersPos = new Vector2(360f, -80f);
         static readonly Vector2 CounterPos = new Vector2(-330f, 145f), BadgeSize = new Vector2(260f, 90f);
         static readonly Vector2 CoinsPos = new Vector2(330f, 145f);
+        // Number positions inside the badges (x from the badge centre). The badge pictures hold the icons.
+        static readonly Vector2 CounterTextOffset = new Vector2(-40f, 0f), CoinsTextOffset = new Vector2(40f, 0f);
+        static readonly Vector2 BadgeTextSize = new Vector2(160f, 80f);
+        static readonly Vector2 TimeTextOffset = new Vector2(0f, -25f);
         static readonly Vector2 TimePos = new Vector2(0f, 205f), TimeSize = new Vector2(380f, 110f);
         static readonly Vector2 SettingsPos = new Vector2(0f, -290f);
         static readonly Vector2 DonePos = new Vector2(760f, -150f);
@@ -94,8 +98,21 @@ namespace CleanWaters.EditorTools
                 minimap.SetSiblingIndex(1);
                 var frame = minimap.Find("Frame (D)") as RectTransform;
                 if (frame != null) { Fill(frame); Picture(frame.GetComponent<Image>(), art?.minimapFrame, null); }
-                var map = minimap.Find("Map") as RectTransform;
-                if (map != null) Rect(map, Vector2.zero, new Vector2(MinimapSize - 30f, MinimapSize - 30f));
+                var map = (minimap.Find("Map") ?? minimap.Find("Map Mask/Map")) as RectTransform;
+                if (map != null)
+                {
+                    // Round map: the square camera picture is cut to a circle by a mask.
+                    var mask = Child(minimap, "Map Mask");
+                    Rect(mask, Vector2.zero, new Vector2(MinimapSize - 30f, MinimapSize - 30f));
+                    var maskImg = Img(mask.gameObject);
+                    maskImg.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+                    maskImg.raycastTarget = false;
+                    var m = mask.TryGetComponent<Mask>(out var existing) ? existing : mask.gameObject.AddComponent<Mask>();
+                    m.showMaskGraphic = false;
+                    map.SetParent(mask, false);
+                    Fill(map);
+                    if (frame != null) frame.SetAsLastSibling(); // frame drawn over the map edge
+                }
 
                 // Lake map / characters / settings buttons: out of the mini-map so they stay visible everywhere.
                 PictureButton(Move(minimap, hud, "Lake Map Button"), LakeMapPos, SideButtonSize, art?.lakeMapButton, art?.lakeMapButtonHover);
@@ -110,9 +127,9 @@ namespace CleanWaters.EditorTools
                     Rect(counter, CounterPos, BadgeSize);
                     Picture(Img(counter.gameObject), art?.counterBadge, null);
                     var count = counter.Find("Count") as RectTransform;
-                    if (count != null) Rect(count, new Vector2(-30f, 0f), new Vector2(170f, 80f));
+                    if (count != null) { Rect(count, CounterTextOffset, BadgeTextSize); Center(count); }
                     var icon = counter.Find("Icon (D) Bottle") as RectTransform;
-                    if (icon != null) { Rect(icon, new Vector2(90f, 0f), new Vector2(80f, 80f)); Picture(icon.GetComponent<Image>(), art?.trashIcon, null); }
+                    if (icon != null) icon.gameObject.SetActive(false); // the badge picture has the icon
                 }
 
                 // Time and coins: the old box becomes an invisible holder; its parts go to their own places.
@@ -136,7 +153,7 @@ namespace CleanWaters.EditorTools
                             if (fill != null) Picture(fill.GetComponent<Image>(), art?.timeBarFill, null, false);
                         }
                         var timeText = time.Find("Time Text") as RectTransform;
-                        if (timeText != null) Rect(timeText, new Vector2(0f, -25f), new Vector2(360f, 60f));
+                        if (timeText != null) { Rect(timeText, TimeTextOffset, new Vector2(360f, 60f)); Center(timeText); }
                     }
 
                     var badge = Child(timeAndCoins, "Coins Badge");
@@ -147,9 +164,9 @@ namespace CleanWaters.EditorTools
                     Picture(badgeImg, art?.coinsBadge, new Color(0.05f, 0.08f, 0.12f, 0.85f));
 
                     var coinIcon = timeAndCoins.Find("Icon (D) Coin") as RectTransform;
-                    if (coinIcon != null) { Rect(coinIcon, CoinsPos + new Vector2(-90f, 0f), new Vector2(80f, 80f)); Picture(coinIcon.GetComponent<Image>(), art?.coinIcon, null); }
+                    if (coinIcon != null) coinIcon.gameObject.SetActive(false); // the badge picture has the icon
                     var coins = timeAndCoins.Find("Coins") as RectTransform;
-                    if (coins != null) Rect(coins, CoinsPos + new Vector2(30f, 0f), new Vector2(170f, 80f));
+                    if (coins != null) { Rect(coins, CoinsPos + CoinsTextOffset, BadgeTextSize); Center(coins); }
                     var gain = timeAndCoins.Find("Coins Gain") as RectTransform;
                     if (gain != null) Rect(gain, CoinsPos + new Vector2(30f, 70f), new Vector2(150f, 50f));
                 }
@@ -224,6 +241,11 @@ namespace CleanWaters.EditorTools
             if (img == null) return;
             if (sprite != null) { img.sprite = sprite; img.color = Color.white; img.preserveAspect = keepShape; img.type = Image.Type.Simple; }
             else if (colorWithout.HasValue && img.sprite == null) img.color = colorWithout.Value;
+        }
+
+        static void Center(RectTransform t)
+        {
+            if (t.TryGetComponent<TMPro.TMP_Text>(out var text)) text.alignment = TMPro.TextAlignmentOptions.Center;
         }
 
         static RectTransform Child(Transform parent, string name)
