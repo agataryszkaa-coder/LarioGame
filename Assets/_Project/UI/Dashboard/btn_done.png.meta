@@ -1,15 +1,15 @@
 fileFormatVersion: 2
-guid: 851c2e18c93c11e428a10001fb7a44b0
+guid: 53815de2272af498d911416845948cb0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4645235485877713914
-    second: btn_map_hover_0
+      213: 8694477125004386891
+    second: btn_done_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -42,20 +42,20 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 0
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 1
+  alphaIsTransparency: 0
   spriteTessellationDetail: -1
   textureType: 8
   textureShape: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: btn_map_hover_0
+      name: btn_done_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 800
-        height: 400
+        width: 480
+        height: 240
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: afbb7c91011377040800000000000000
-      internalID: 4645235485877713914
+      spriteID: b4265af31ecf8a870800000000000000
+      internalID: 8694477125004386891
       vertices: []
       indices: 
       edges: []
