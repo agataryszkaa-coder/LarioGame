@@ -23,6 +23,10 @@ namespace CleanWaters.Sorting
         [SerializeField] Transform table;
         [Tooltip("Size of items on the table, relative to their floating size (bigger = easier to see and grab).")]
         [SerializeField, Min(0.1f)] float tableScale = 1.6f;
+        [Tooltip("On: the Table is put in front of the Berth when sorting starts, so you only need to move/turn the Berth " +
+                 "(the kayak's spot and facing). Offset = right, up, forward from the Berth, m.")]
+        [SerializeField] bool tableFollowsBerth = true;
+        [SerializeField] Vector3 tableOffset = new Vector3(0f, 0.62f, 0.45f);
         [Tooltip("An item let go within this distance of a bin's opening counts as dropped in it, m.")]
         [SerializeField, Min(0.05f)] float dropRadius = 0.35f;
         [SerializeField, Min(1)] int wrongTriesBeforeGlow = 2;
@@ -36,7 +40,27 @@ namespace CleanWaters.Sorting
         KayakCargo cargo;
         int wrongTriesThisItem;
 
-        public Transform Berth => berth;
+        public Transform Berth { get { EnsureSpots(); return berth; } }
+
+        /// <summary>
+        /// If the Berth or Table link was lost (e.g. cleared in a scene), make them here instead of
+        /// failing: Berth at the Sorting Dock's own position and facing, Table in front of the Berth.
+        /// </summary>
+        void EnsureSpots()
+        {
+            if (berth == null)
+            {
+                Debug.LogWarning($"[{name}] No Berth set: using a spot in front of the dock. Set Sorting Station → Berth.", this);
+                berth = new GameObject("Berth (auto)").transform;
+                berth.SetParent(transform, false);
+            }
+            if (table == null)
+            {
+                table = new GameObject("Table (auto)").transform;
+                table.SetParent(transform, false);
+                table.localPosition = tableOffset;
+            }
+        }
         public IReadOnlyList<SortingBin> Bins => bins;
         public TrashItem Current { get; private set; }
         public bool IsRunning { get; private set; }
@@ -56,7 +80,13 @@ namespace CleanWaters.Sorting
         public void Begin(KayakCargo kayakCargo)
         {
             cargo = kayakCargo;
+            EnsureSpots();
             ShowTableSpot();
+            if (tableFollowsBerth && table != null && berth != null)
+            {
+                var yaw = Quaternion.Euler(0f, berth.eulerAngles.y, 0f);
+                table.SetPositionAndRotation(berth.position + yaw * tableOffset, yaw);
+            }
             waiting.Clear();
             foreach (var item in cargo.Items) waiting.Enqueue(item);
             SortedCount = 0;

@@ -36,6 +36,12 @@ namespace CleanWaters.Sorting
         [SerializeField] Color hintColor = new Color(1f, 0.95f, 0.2f);
         [SerializeField, Min(0f)] float outlineWidth = 0.025f;
 
+        [Header("Model")]
+        [Tooltip("On: the area you point at is the bin model's own shape (its mesh), not a box.")]
+        [SerializeField] bool colliderFromModel = true;
+        [Tooltip("The old floating name tag (child called \"Label\").")]
+        [SerializeField] bool showLabel = false;
+
         static readonly int ColorId = Shader.PropertyToID("_Color");
         static readonly int WidthId = Shader.PropertyToID("_Width");
         static readonly Dictionary<Mesh, Mesh> smoothed = new Dictionary<Mesh, Mesh>();
@@ -56,7 +62,14 @@ namespace CleanWaters.Sorting
         void Awake()
         {
             if (lid != null) lidClosed = lid.localRotation;
-            BuildOutline();
+            if (!showLabel)
+            {
+                var label = transform.Find("Label");
+                if (label != null) label.gameObject.SetActive(false);
+            }
+            var model = ModelRenderers();
+            BuildOutline(model);
+            if (colliderFromModel) BuildColliders(model);
             RefreshGlow();
         }
 
@@ -124,11 +137,64 @@ namespace CleanWaters.Sorting
 
         // ---------- outline ----------
 
-        void BuildOutline()
+        /// <summary>
+        /// The bin's model: the Outline Renderers list if filled, else a model placed inside this bin
+        /// (any mesh except the old Body/Lid/Glow/Label pieces), else the model in the scene around the Mouth.
+        /// </summary>
+        Renderer[] ModelRenderers()
+        {
+            if (outlineRenderers != null && outlineRenderers.Length > 0) return outlineRenderers;
+            var own = new List<Renderer>();
+            foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
+                if (!IsOldPart(r.transform)) own.Add(r);
+            return own.Count > 0 ? own.ToArray() : FindModelRenderers();
+        }
+
+        bool IsOldPart(Transform t)
+        {
+            for (; t != null && t != transform; t = t.parent)
+            {
+                if (t.name == "Body" || t.name == "Lid Pivot" || t.name == "Lid" || t.name == "Label" || t.name.StartsWith("Outline")) return true;
+                if (glow != null && t == glow.transform) return true;
+                if (lid != null && t == lid) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Pointing area = the model's shape. Replaces the bin's box collider.</summary>
+        void BuildColliders(Renderer[] model)
+        {
+            int made = 0;
+            foreach (var r in model)
+            {
+                if (r == null || !r.TryGetComponent<MeshFilter>(out var mf) || mf.sharedMesh == null) continue;
+                GameObject holder;
+                if (r.transform.IsChildOf(transform)) holder = r.gameObject;
+                else
+                {
+                    // Model sits elsewhere in the scene: a copy of its shape inside the bin, so pointing finds this bin.
+                    holder = new GameObject("Collider (runtime)");
+                    holder.transform.SetParent(transform, false);
+                    holder.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation);
+                    var ls = transform.lossyScale;
+                    var rs = r.transform.lossyScale;
+                    holder.transform.localScale = new Vector3(rs.x / ls.x, rs.y / ls.y, rs.z / ls.z);
+                }
+                holder.layer = gameObject.layer;
+                var mc = holder.AddComponent<MeshCollider>();
+                mc.sharedMesh = mf.sharedMesh;
+                mc.convex = true;      // needed for a trigger; a bin is close to its convex shape anyway
+                mc.isTrigger = true;   // only for pointing, nothing bumps into it
+                made++;
+            }
+            if (made > 0)
+                foreach (var box in GetComponents<BoxCollider>()) box.enabled = false;
+        }
+
+        void BuildOutline(Renderer[] sources)
         {
             var material = Resources.Load<Material>("BinOutline");
             if (material == null) return;
-            var sources = outlineRenderers != null && outlineRenderers.Length > 0 ? outlineRenderers : FindModelRenderers();
             foreach (var src in sources)
             {
                 if (src == null || !src.TryGetComponent<MeshFilter>(out var mf) || mf.sharedMesh == null) continue;
