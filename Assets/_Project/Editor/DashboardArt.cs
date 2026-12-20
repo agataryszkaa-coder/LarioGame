@@ -23,6 +23,11 @@ namespace CleanWaters.EditorTools
         [Tooltip("Finish button (beside the dashboard, not on it).")]
         public Sprite finishButton;
 
+        [Header("Hover pictures (shown while pointing at the button; same size as the normal one)")]
+        public Sprite lakeMapButtonHover;
+        public Sprite charactersButtonHover;
+        public Sprite finishButtonHover;
+
         [Header("Trash counter (top left)")]
         public Sprite counterBadge;
         public Sprite trashIcon;

@@ -98,8 +98,8 @@ namespace CleanWaters.EditorTools
                 if (map != null) Rect(map, Vector2.zero, new Vector2(MinimapSize - 30f, MinimapSize - 30f));
 
                 // Lake map / characters / settings buttons: out of the mini-map so they stay visible everywhere.
-                PictureButton(Move(minimap, hud, "Lake Map Button"), LakeMapPos, SideButtonSize, art?.lakeMapButton);
-                PictureButton(Move(minimap, hud, "Characters Button"), CharactersPos, SideButtonSize, art?.charactersButton);
+                PictureButton(Move(minimap, hud, "Lake Map Button"), LakeMapPos, SideButtonSize, art?.lakeMapButton, art?.lakeMapButtonHover);
+                PictureButton(Move(minimap, hud, "Characters Button"), CharactersPos, SideButtonSize, art?.charactersButton, art?.charactersButtonHover);
                 var settings = Move(minimap, hud, "Settings Button");
                 if (settings != null) Rect(settings, SettingsPos, settings.sizeDelta);
 
@@ -161,7 +161,7 @@ namespace CleanWaters.EditorTools
                     Rect(done, DonePos, done.sizeDelta);
                     done.localRotation = Quaternion.Euler(0f, DoneTurnDegrees, 0f);
                     done.SetAsLastSibling();
-                    if (art != null && art.finishButton != null) PictureButton(done, DonePos, done.sizeDelta, art.finishButton);
+                    if (art != null && art.finishButton != null) PictureButton(done, DonePos, done.sizeDelta, art.finishButton, art.finishButtonHover);
                     done.localRotation = Quaternion.Euler(0f, DoneTurnDegrees, 0f);
                 }
 
@@ -188,7 +188,7 @@ namespace CleanWaters.EditorTools
         }
 
         /// <summary>A WorldButton whose whole face is a picture: no blue box, no label/icon, collider fits it.</summary>
-        static void PictureButton(RectTransform button, Vector2 pos, Vector2 size, Sprite sprite)
+        static void PictureButton(RectTransform button, Vector2 pos, Vector2 size, Sprite sprite, Sprite hover = null)
         {
             if (button == null) return;
             Rect(button, pos, size);
@@ -203,7 +203,8 @@ namespace CleanWaters.EditorTools
                 {
                     var so = new SerializedObject(wb);
                     so.FindProperty("normalColor").colorValue = Color.white;
-                    so.FindProperty("hoverColor").colorValue = new Color(0.8f, 1f, 1f, 1f);
+                    so.FindProperty("hoverColor").colorValue = hover != null ? Color.white : new Color(0.8f, 1f, 1f, 1f);
+                    so.FindProperty("hoverSprite").objectReferenceValue = hover;
                     so.ApplyModifiedPropertiesWithoutUndo();
                 }
                 foreach (Transform child in button)
