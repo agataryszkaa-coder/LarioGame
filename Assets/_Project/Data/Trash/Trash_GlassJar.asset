@@ -19,6 +19,7 @@ MonoBehaviour:
   cardLineId: CARD_GLASS_JAR
   cardTextIt: Si ricicla all'infinito, ma solo senza coperchio.
   cardTextEn: It can be recycled forever, but only without its lid.
+  cardImage: {fileID: 21300000, guid: 8a3f660fcd4574f9fad26f2395ee2663, type: 3}
   coins: 20
   countsForSummary: 1
   yearsForSummary: 1000

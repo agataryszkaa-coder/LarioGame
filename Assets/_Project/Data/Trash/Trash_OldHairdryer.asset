@@ -21,6 +21,7 @@ MonoBehaviour:
     Va al centro di raccolta."
   cardTextEn: Even broken, it's full of metal and wires that can be recovered. It
     goes to the collection centre.
+  cardImage: {fileID: 21300000, guid: 4e9492ab93d584e79997997ca9447cfa, type: 3}
   coins: 30
   countsForSummary: 0
   yearsForSummary: 0
