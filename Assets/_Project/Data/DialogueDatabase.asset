@@ -525,12 +525,6 @@ MonoBehaviour:
   - lineId: SEB_SORT_WRONG_GLASS_JAR
     language: 1
     clip: {fileID: 8300000, guid: d4bb47de7da0b4b26834ba84b2b2fbde, type: 3}
-  - lineId: SEB_SUMMARY_01
-    language: 0
-    clip: {fileID: 8300000, guid: edfedb470207c4526acce49b3bd51b77, type: 3}
-  - lineId: SEB_SUMMARY_01
-    language: 1
-    clip: {fileID: 8300000, guid: 1b7f38a9b6f874f808dfdba8fff2f9ff, type: 3}
   - lineId: SEB_TIMEUP_01
     language: 0
     clip: {fileID: 8300000, guid: dbe075504c390471ca4de1a326270c73, type: 3}

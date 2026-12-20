@@ -723,6 +723,10 @@ MonoBehaviour:
   glow: {fileID: 989449697}
   rightSound: {fileID: 70765521}
   wrongSound: {fileID: 70765520}
+  outlineRenderers: []
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  hintColor: {r: 1, g: 0.95, b: 0.2, a: 1}
+  outlineWidth: 0.025
 --- !u!1001 &106005481
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1441,6 +1445,10 @@ MonoBehaviour:
   glow: {fileID: 1789184432}
   rightSound: {fileID: 207353907}
   wrongSound: {fileID: 207353906}
+  outlineRenderers: []
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  hintColor: {r: 1, g: 0.95, b: 0.2, a: 1}
+  outlineWidth: 0.025
 --- !u!1001 &227704033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2073,6 +2081,10 @@ MonoBehaviour:
   glow: {fileID: 431770168}
   rightSound: {fileID: 258916670}
   wrongSound: {fileID: 258916669}
+  outlineRenderers: []
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  hintColor: {r: 1, g: 0.95, b: 0.2, a: 1}
+  outlineWidth: 0.025
 --- !u!1001 &263213786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10643,6 +10655,10 @@ MonoBehaviour:
   glow: {fileID: 1582366445}
   rightSound: {fileID: 1824837103}
   wrongSound: {fileID: 1824837102}
+  outlineRenderers: []
+  hoverColor: {r: 1, g: 1, b: 1, a: 1}
+  hintColor: {r: 1, g: 0.95, b: 0.2, a: 1}
+  outlineWidth: 0.025
 --- !u!1001 &1840959117
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12731,7 +12747,7 @@ Transform:
   m_GameObject: {fileID: 2143439840}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 46.1, y: 0, z: 68.5}
   m_LocalScale: {x: 0.2667, y: 0.1, z: 0.2667}
   m_ConstrainProportionsScale: 0
   m_Children: []
