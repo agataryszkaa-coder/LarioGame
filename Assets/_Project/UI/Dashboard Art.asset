@@ -17,12 +17,12 @@ MonoBehaviour:
   lakeMapButton: {fileID: 21300000, guid: 6fd02d77e4355e34c8e5da726e5e78a7, type: 3}
   charactersButton: {fileID: 21300000, guid: ffe68eeaf1052c949991ecf69f35f21f, type: 3}
   finishButton: {fileID: 21300000, guid: 53815de2272af498d911416845948cb0, type: 3}
+  settingsButton: {fileID: -1655109142887154325, guid: dd59caba9023e49c7bfebf50fc549d83, type: 3}
   lakeMapButtonHover: {fileID: 21300000, guid: 851c2e18c93c11e428a10001fb7a44b0, type: 3}
   charactersButtonHover: {fileID: 21300000, guid: 23be367963276044e899ac6679264fd0, type: 3}
   finishButtonHover: {fileID: 21300000, guid: 67f31a53106354e7e900edd0f044429e, type: 3}
+  settingsButtonHover: {fileID: 3068204852066508349, guid: 1156a31c304d448e381c0093bc86b523, type: 3}
   counterBadge: {fileID: 21300000, guid: 306841106752fe1499e499cc90175f09, type: 3}
-  trashIcon: {fileID: 0}
   coinsBadge: {fileID: 21300000, guid: 9b70604e9638ac64fa68276afe1e580b, type: 3}
-  coinIcon: {fileID: 0}
   timeBarBack: {fileID: 21300000, guid: a69a9df67eb174cfc92e10b954603063, type: 3}
   timeBarFill: {fileID: 21300000, guid: c9762df5abe1649d5b9ba6e7c29b9046, type: 3}
