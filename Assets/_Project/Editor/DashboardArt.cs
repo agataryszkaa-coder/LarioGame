@@ -1,0 +1,38 @@
+using UnityEngine;
+
+namespace CleanWaters.EditorTools
+{
+    /// <summary>
+    /// The pictures for the kayak dashboard. Fill the slots, then run Clean Waters → Kayak → Build Dashboard.
+    /// Empty slots keep what is there now. PNGs must be imported as Texture Type "Sprite (2D and UI)".
+    /// </summary>
+    [CreateAssetMenu(fileName = "Dashboard Art", menuName = "Clean Waters/Dashboard Art")]
+    public class DashboardArt : ScriptableObject
+    {
+        [Header("Main panel")]
+        [Tooltip("The long white-edged panel behind the map button, mini-map and character button.")]
+        public Sprite panel;
+        [Tooltip("Round frame around the mini-map.")]
+        public Sprite minimapFrame;
+
+        [Header("Buttons on the panel")]
+        [Tooltip("Left: the island picture that opens the main lake map.")]
+        public Sprite lakeMapButton;
+        [Tooltip("Right: the character picture that opens the characters screen.")]
+        public Sprite charactersButton;
+        [Tooltip("Finish button (beside the dashboard, not on it).")]
+        public Sprite finishButton;
+
+        [Header("Trash counter (top left)")]
+        public Sprite counterBadge;
+        public Sprite trashIcon;
+
+        [Header("Coins (top right)")]
+        public Sprite coinsBadge;
+        public Sprite coinIcon;
+
+        [Header("Timer (top middle)")]
+        public Sprite timeBarBack;
+        public Sprite timeBarFill;
+    }
+}

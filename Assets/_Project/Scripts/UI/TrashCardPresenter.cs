@@ -48,7 +48,8 @@ namespace CleanWaters.UI
         {
             card.SetActive(false);
             note.SetActive(false);
-            closeButton.Clicked += CloseCard;
+            // The new card design may have no X button: the card still closes when the voice ends.
+            if (closeButton != null) closeButton.Clicked += CloseCard;
         }
 
         void OnEnable() => TrashEvents.OnTrashCollected += OnCollected;

@@ -14,16 +14,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Level2_Varenna.unity
     guid: 7f73bb263cdbc2f5c9627ad016554d0a
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/Level3_Como.unity
     guid: a897dd3a2ee6ec7d689333bf752f1772
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/Level4_Colico.unity
     guid: 99051add775611814ab568e524b4157f
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/Interlude_Night.unity
     guid: a4efc3249abcc448c8cdcb82bde7bfec
-  - enabled: 0
+  - enabled: 1
     path: Assets/_Project/Scenes/Finale_Feast.unity
     guid: 3b7be5d68e17843cfa139ad83ea82b00
   - enabled: 0

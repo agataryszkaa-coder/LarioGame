@@ -20,6 +20,8 @@ namespace CleanWaters.UI
         [SerializeField] TMP_Text timeText;
         [Tooltip("Bar fill: its width shrinks as time runs out (anchor max X = fraction left).")]
         [SerializeField] RectTransform timeFill;
+        [Tooltip("On: \"4:30/5:00\" (time left / level time). Off: just \"4:30\".")]
+        [SerializeField] bool timeShowsTotal = true;
 
         [Header("Coins (right)")]
         [SerializeField] TMP_Text coinsText;
@@ -98,7 +100,13 @@ namespace CleanWaters.UI
             int whole = Mathf.CeilToInt(Mathf.Max(0f, secondsLeft));
             if (whole == lastSecondsShown) return;
             lastSecondsShown = whole;
-            timeText.SetText("{0}:{1:00}", whole / 60, whole % 60);
+            if (timeShowsTotal && secondsTotal > 0f)
+            {
+                int all = Mathf.CeilToInt(secondsTotal);
+                timeText.SetText("{0}:{1:00}/{2}:{3:00}", whole / 60, whole % 60, all / 60, all % 60);
+            }
+            else
+                timeText.SetText("{0}:{1:00}", whole / 60, whole % 60);
         }
 
         void OnCollected(TrashItem item)
