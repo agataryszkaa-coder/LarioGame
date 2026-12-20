@@ -906,6 +906,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -1493,6 +1494,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -2283,6 +2285,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -4123,6 +4126,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -4842,6 +4846,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -6060,6 +6065,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -6737,6 +6743,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -9540,6 +9547,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -10878,6 +10886,8 @@ MonoBehaviour:
   card: {fileID: 5253261119546186249}
   titleText: {fileID: 7122013152948116538}
   bodyText: {fileID: 5393566705875309370}
+  picture: {fileID: 0}
+  pictureIsWholeCard: 0
   closeButton: {fileID: 2780838695608644296}
   cardSecondsWithoutNarrator: 6
   note: {fileID: 4387997438442537769}
@@ -11083,6 +11093,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -12244,6 +12255,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -13042,6 +13054,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -13251,6 +13264,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -13536,6 +13550,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -15472,6 +15487,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -15595,6 +15611,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -16762,6 +16779,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -18715,6 +18733,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -19227,6 +19246,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -19976,6 +19996,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -20870,6 +20891,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -26736,6 +26758,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -27518,6 +27541,8 @@ MonoBehaviour:
   - 1
   - 1.25
   panelRect: {fileID: 1388580063833482160}
+  nameTag: {fileID: 0}
+  nameLabel: {fileID: 0}
 --- !u!1 &6746530583303292279
 GameObject:
   m_ObjectHideFlags: 0
@@ -27710,6 +27735,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -27830,6 +27856,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -28037,6 +28064,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -28505,6 +28533,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -31672,6 +31701,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -33039,6 +33069,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -33363,6 +33394,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -33482,6 +33514,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -33649,6 +33682,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -33768,6 +33802,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -34884,6 +34919,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []
@@ -36127,6 +36163,7 @@ MonoBehaviour:
   hoverColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
   disabledColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.7}
   interactable: 1
+  hoverSprite: {fileID: 0}
   onClick:
     m_PersistentCalls:
       m_Calls: []

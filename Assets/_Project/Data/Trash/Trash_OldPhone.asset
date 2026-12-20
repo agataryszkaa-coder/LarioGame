@@ -21,6 +21,7 @@ MonoBehaviour:
     raccolta.
   cardTextEn: It contains precious metals and harmful substances. It goes to the
     collection centre.
+  cardImage: {fileID: 21300000, guid: 189800f12335b4bfc892cdc9365fc125, type: 3}
   coins: 30
   countsForSummary: 0
   yearsForSummary: 0

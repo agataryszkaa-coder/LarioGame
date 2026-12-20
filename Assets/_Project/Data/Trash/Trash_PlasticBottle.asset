@@ -19,6 +19,7 @@ MonoBehaviour:
   cardLineId: CARD_PLASTIC_BOTTLE
   cardTextIt: Si rompe in microplastiche che possono entrare nella catena alimentare.
   cardTextEn: Breaks down into microplastics that can enter the food chain.
+  cardImage: {fileID: 21300000, guid: c867124efbdd844719de2fccb81c72a3, type: 3}
   coins: 10
   countsForSummary: 1
   yearsForSummary: 450
