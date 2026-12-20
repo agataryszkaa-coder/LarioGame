@@ -3874,6 +3874,7 @@ GameObject:
   - component: {fileID: 367662419}
   - component: {fileID: 367662421}
   - component: {fileID: 367662420}
+  - component: {fileID: 367662422}
   m_Layer: 0
   m_Name: Pontoon Right
   m_TagString: Untagged
@@ -3953,6 +3954,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 367662418}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &367662422
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367662418}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9999999, y: 1, z: 0.99999994}
+  m_Center: {x: 0.00000047683716, y: 0, z: 0}
 --- !u!1001 &369791867
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9529,6 +9551,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058872711}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1062562426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1062562427}
+  - component: {fileID: 1062562428}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1062562427
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062562426}
+  serializedVersion: 2
+  m_LocalRotation: {x: -1.2272983e-17, y: -0.25922725, z: -0.000000030902292, w: 0.9658164}
+  m_LocalPosition: {x: -16.1, y: 0, z: -12.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1884618227}
+  m_LocalEulerAnglesHint: {x: 0, y: -30.048, z: 0}
+--- !u!65 &1062562428
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062562426}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 40, z: 60}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1066373404
 GameObject:
   m_ObjectHideFlags: 0
@@ -11038,6 +11113,7 @@ GameObject:
   - component: {fileID: 1200494692}
   - component: {fileID: 1200494694}
   - component: {fileID: 1200494693}
+  - component: {fileID: 1200494695}
   m_Layer: 0
   m_Name: Lakefront (3)
   m_TagString: Untagged
@@ -11117,6 +11193,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1200494691}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &1200494695
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200494691}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0000006, y: 1, z: 1.0000007}
+  m_Center: {x: 0.000029087067, y: 0, z: 0.000005364418}
 --- !u!1 &1217804650
 GameObject:
   m_ObjectHideFlags: 0
@@ -11381,15 +11478,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fdd3e20b1ee69bf4c9efdd24ee4882a2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.733
+      value: 13.746
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fdd3e20b1ee69bf4c9efdd24ee4882a2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.028
+      value: 0.012
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fdd3e20b1ee69bf4c9efdd24ee4882a2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -24.421
+      value: -24.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fdd3e20b1ee69bf4c9efdd24ee4882a2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11515,7 +11612,7 @@ ParticleSystemRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_RenderMode: 0
+  m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
@@ -11538,7 +11635,7 @@ ParticleSystemRenderer:
   m_VertexStreams: 00010304
   m_UseCustomTrailVertexStreams: 0
   m_TrailVertexStreams: 00010304
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
@@ -11736,7 +11833,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.7, g: 0.85, b: 1, a: 1}
+      maxColor: {r: 1, g: 0.99112576, b: 0.9198113, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -11799,9 +11896,9 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     startSize:
       serializedVersion: 2
-      minMaxState: 3
-      scalar: 0.02
-      minScalar: 0.008
+      minMaxState: 0
+      scalar: 0.01
+      minScalar: 1
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -12493,7 +12590,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 150
+        scalar: 100
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -16799,6 +16896,7 @@ GameObject:
   - component: {fileID: 1357163214}
   - component: {fileID: 1357163216}
   - component: {fileID: 1357163215}
+  - component: {fileID: 1357163217}
   m_Layer: 0
   m_Name: Lakefront
   m_TagString: Untagged
@@ -16878,6 +16976,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1357163213}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &1357163217
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357163213}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0000007, y: 1, z: 1.0000008}
+  m_Center: {x: -0.00000013411045, y: 0, z: 0.000015497208}
 --- !u!1 &1365327137
 GameObject:
   m_ObjectHideFlags: 0
@@ -20348,15 +20467,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 224e2e09405b2b8419c4a17d8d4b3cb1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.484
+      value: 13.465
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 224e2e09405b2b8419c4a17d8d4b3cb1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.045
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 224e2e09405b2b8419c4a17d8d4b3cb1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -24.454
+      value: -24.455
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 224e2e09405b2b8419c4a17d8d4b3cb1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20778,6 +20897,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d677a38eba2b1ba468da32b159734bc1, type: 3}
   m_PrefabInstance: {fileID: 1874322590}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1884618226
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1884618227}
+  m_Layer: 0
+  m_Name: Boundary
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1884618227
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884618226}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -31.9, y: 9.34373, z: -105.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1062562427}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1896371915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21354,6 +21505,7 @@ GameObject:
   - component: {fileID: 1961757077}
   - component: {fileID: 1961757079}
   - component: {fileID: 1961757078}
+  - component: {fileID: 1961757080}
   m_Layer: 0
   m_Name: Lakefront (1)
   m_TagString: Untagged
@@ -21432,6 +21584,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1961757076}
+  m_Mesh: {fileID: -5076798556035486163, guid: bf65382e5e6d14e7f8140e4204ce07e2, type: 3}
+--- !u!64 &1961757080
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961757076}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: -5076798556035486163, guid: bf65382e5e6d14e7f8140e4204ce07e2, type: 3}
 --- !u!1 &1962550143
 GameObject:
@@ -22627,6 +22801,7 @@ GameObject:
   - component: {fileID: 2108566740}
   - component: {fileID: 2108566742}
   - component: {fileID: 2108566741}
+  - component: {fileID: 2108566743}
   m_Layer: 0
   m_Name: Pontoon Left
   m_TagString: Untagged
@@ -22706,6 +22881,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2108566739}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &2108566743
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2108566739}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9999999, y: 1, z: 0.99999994}
+  m_Center: {x: 0.00000047683716, y: 0, z: 0.00000023841858}
 --- !u!1 &2109571502
 GameObject:
   m_ObjectHideFlags: 0
@@ -23177,3 +23373,4 @@ SceneRoots:
   - {fileID: 939252893}
   - {fileID: 227704035}
   - {fileID: 1293651008}
+  - {fileID: 1884618227}
