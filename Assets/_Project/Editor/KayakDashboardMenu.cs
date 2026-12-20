@@ -105,7 +105,7 @@ namespace CleanWaters.EditorTools
                     minimap.localScale = Vector3.one;
                 }
                 Rect(minimap, MinimapPos, new Vector2(MinimapSize, MinimapSize));
-                minimap.SetSiblingIndex(1);
+
                 var frame = minimap.Find("Frame (D)") as RectTransform;
                 if (frame != null) { Fill(frame); Picture(frame.GetComponent<Image>(), art?.minimapFrame, null); }
                 var map = (minimap.Find("Map") ?? minimap.Find("Map Mask/Map")) as RectTransform;
@@ -128,7 +128,7 @@ namespace CleanWaters.EditorTools
                 PictureButton(Move(minimap, hud, "Lake Map Button"), LakeMapPos, SideButtonSize, art?.lakeMapButton, art?.lakeMapButtonHover);
                 PictureButton(Move(minimap, hud, "Characters Button"), CharactersPos, SideButtonSize, art?.charactersButton, art?.charactersButtonHover);
                 var settings = Move(minimap, hud, "Settings Button");
-                if (settings != null) Rect(settings, SettingsPos, settings.sizeDelta);
+                if (settings != null) { if (art != null && art.settingsButton != null) PictureButton(settings, SettingsPos, settings.sizeDelta, art.settingsButton, art.settingsButtonHover); else Rect(settings, SettingsPos, settings.sizeDelta); }
 
                 // Trash counter badge (top left).
                 var counter = hud.Find("Counter") as RectTransform;
@@ -180,6 +180,9 @@ namespace CleanWaters.EditorTools
                     var gain = timeAndCoins.Find("Coins Gain") as RectTransform;
                     if (gain != null) Rect(gain, CoinsPos + new Vector2(30f, 70f), new Vector2(150f, 50f));
                 }
+
+                // Mini-map drawn over the side buttons where they overlap (UI draws lower in the list on top).
+                minimap.SetAsLastSibling();
 
                 // Finish button: beside the dashboard, lower, turned toward the player.
                 var done = hud.Find("Done Button") as RectTransform;
