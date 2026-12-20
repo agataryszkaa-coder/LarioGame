@@ -33,6 +33,8 @@ namespace CleanWaters.Trash
         public string cardLineId;
         [TextArea] public string cardTextIt;
         [TextArea] public string cardTextEn;
+        [Tooltip("Picture of the item shown on its card (a PNG set to Texture Type: Sprite (2D and UI)).")]
+        public Sprite cardImage;
 
         [Header("Rewards and summary")]
         [Min(0)] public int coins = 10;

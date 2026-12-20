@@ -19,6 +19,10 @@ namespace CleanWaters.UI
         [SerializeField] GameObject card;
         [SerializeField] TMP_Text titleText;
         [SerializeField] TMP_Text bodyText;
+        [Tooltip("UI Image on the card that shows the trash type's Card Image (hidden when the type has none).")]
+        [SerializeField] UnityEngine.UI.Image picture;
+        [Tooltip("On: the picture is the whole designed card (text included), so the name/text boxes are hidden when a picture is set.")]
+        [SerializeField] bool pictureIsWholeCard = false;
         [SerializeField] WorldButton closeButton;
         [Tooltip("Used only if there is no narrator in the scene.")]
         [SerializeField, Min(1f)] float cardSecondsWithoutNarrator = 6f;
@@ -28,6 +32,9 @@ namespace CleanWaters.UI
         [SerializeField] TMP_Text noteText;
         [SerializeField, Min(0.5f)] float noteSeconds = 2f;
 
+        Sprite background;
+        Color backgroundColor;
+        bool backgroundKnown;
         string cardLineId;
         float cardHideAt = float.MaxValue;
         float noteHideAt;
@@ -75,6 +82,27 @@ namespace CleanWaters.UI
             note.SetActive(false);
             titleText.text = type.GetName(italian);
             bodyText.text = type.GetCardText(italian);
+            // No Picture set: use the card's own background image.
+            if (picture == null) picture = card.GetComponent<UnityEngine.UI.Image>();
+            bool hasPicture = type.cardImage != null && picture != null;
+            if (picture != null)
+            {
+                if (picture.gameObject == card)
+                {
+                    if (!backgroundKnown) { background = picture.sprite; backgroundColor = picture.color; backgroundKnown = true; }
+                    picture.sprite = hasPicture ? type.cardImage : background;
+                    picture.color = hasPicture ? Color.white : backgroundColor;
+                }
+                else
+                {
+                    picture.sprite = type.cardImage;
+                    picture.gameObject.SetActive(hasPicture);
+                }
+                picture.preserveAspect = true;
+            }
+            bool showText = !(hasPicture && pictureIsWholeCard);
+            titleText.gameObject.SetActive(showText);
+            bodyText.gameObject.SetActive(showText);
             card.SetActive(true);
 
             SetNarrator(Narrator.Instance);
