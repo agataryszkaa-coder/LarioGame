@@ -20,6 +20,8 @@ namespace CleanWaters.Story
             var rng = new System.Random(seed);
             var vertices = new Vector3[count * 4];
             var triangles = new int[count * 6];
+            var uvs = new Vector2[count * 4];
+            var colors = new Color[count * 4];
             float minSin = Mathf.Sin(minElevation * Mathf.Deg2Rad);
             for (int i = 0; i < count; i++)
             {
@@ -37,6 +39,11 @@ namespace CleanWaters.Story
                 vertices[i * 4 + 1] = center + (right - up) * s;
                 vertices[i * 4 + 2] = center + (right + up) * s;
                 vertices[i * 4 + 3] = center + (-right + up) * s;
+                uvs[i * 4 + 0] = new Vector2(0, 0);
+                uvs[i * 4 + 1] = new Vector2(1, 0);
+                uvs[i * 4 + 2] = new Vector2(1, 1);
+                uvs[i * 4 + 3] = new Vector2(0, 1);
+                for (int k = 0; k < 4; k++) colors[i * 4 + k] = Color.white;
                 // Facing the centre (where the player is).
                 triangles[i * 6 + 0] = i * 4 + 0;
                 triangles[i * 6 + 1] = i * 4 + 2;
@@ -48,6 +55,8 @@ namespace CleanWaters.Story
             var mesh = new Mesh { name = "Stars (runtime)" };
             mesh.vertices = vertices;
             mesh.triangles = triangles;
+            mesh.uv = uvs;
+            mesh.colors = colors;
             mesh.bounds = new Bounds(Vector3.zero, Vector3.one * radius * 2.2f);
             GetComponent<MeshFilter>().sharedMesh = mesh;
             StarCount = count;
