@@ -44,3 +44,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 *.slnx
+
+# Unity Android build cache (local only)
+/.utmp/

@@ -14,9 +14,16 @@ namespace CleanWaters.Hazards
     /// </summary>
     public class Ferry : MonoBehaviour
     {
+        [Tooltip("Where the route begins (Varenna). The ferry starts here.")]
         [SerializeField] Transform start;
+        [Tooltip("Where the route ends (Lecco).")]
         [SerializeField] Transform end;
+        [Tooltip("Points the ferry passes between Start and End, in order: it follows a smooth curve through them. " +
+                 "Empty = it uses the children of the route object called \"Point ...\" (sorted by name), or a straight line.")]
+        [SerializeField] Transform[] waypoints;
         [SerializeField, Min(0.5f)] float speed = 6f;
+        [Tooltip("How fast the ferry turns to follow the curve, degrees per second.")]
+        [SerializeField, Min(5f)] float turnSpeed = 25f;
         [Tooltip("Wait at each end before crossing back.")]
         [SerializeField, Min(0f)] float pauseSeconds = 25f;
 
@@ -38,12 +45,18 @@ namespace CleanWaters.Hazards
 
         public const string FirstPassFlag = "FERRY_LINE_SAID";
 
-        float progress;   // 0 = at start, 1 = at end
+        float progress;   // 0 = at start, 1 = at end (along the curve's length)
         int direction = 1;
         float pauseLeft;
 
+        // The route sampled into short straight pieces (world space, flat).
+        const int SamplesPerSegment = 24;
+        readonly System.Collections.Generic.List<Vector3> path = new System.Collections.Generic.List<Vector3>();
+        readonly System.Collections.Generic.List<float> pathDist = new System.Collections.Generic.List<float>();
+        float pathLength = 1f;
+
         public bool IsMoving => pauseLeft <= 0f;
-        public Vector3 Forward => (end.position - start.position).normalized * direction;
+        public Vector3 Forward => transform.forward;
         public float WakeRadius => wakeRadius;
 
         /// <summary>Starting a crossing: horn + the visual cue on the kayak.</summary>
@@ -56,7 +69,8 @@ namespace CleanWaters.Hazards
         void Start()
         {
             pauseLeft = pauseSeconds * 0.3f; // first crossing comes soon
-            Place();
+            BuildPath();
+            Place(snapRotation: true);
         }
 
         void Update()
@@ -65,17 +79,17 @@ namespace CleanWaters.Hazards
             {
                 pauseLeft -= Time.deltaTime;
                 if (pauseLeft <= 0f) SetOff();
+                Place(snapRotation: false); // turns round at the pier while it waits
                 return;
             }
-            float length = Vector3.Distance(start.position, end.position);
-            progress += direction * speed * Time.deltaTime / Mathf.Max(1f, length);
+            progress += direction * speed * Time.deltaTime / Mathf.Max(1f, pathLength);
             if (progress >= 1f || progress <= 0f)
             {
                 progress = Mathf.Clamp01(progress);
                 direction = -direction;
                 pauseLeft = pauseSeconds;
             }
-            Place();
+            Place(snapRotation: false);
             PushTrash(Time.deltaTime);
             Announce();
         }
@@ -87,12 +101,99 @@ namespace CleanWaters.Hazards
                 kayak.AddWaterFlow(away * (kayakWakeSpeed * k));
         }
 
-        void Place()
+        /// <summary>Move to the current point of the curve and turn (smoothly) to face along it.</summary>
+        void Place(bool snapRotation)
         {
-            transform.position = Vector3.Lerp(start.position, end.position, progress);
-            var fwd = (end.position - start.position) * direction;
+            if (path.Count < 2) BuildPath();
+            float d = progress * pathLength;
+            transform.position = PointAt(d);
+
+            // Look a few metres ahead along the travel direction, so it turns into the bends.
+            Vector3 ahead = PointAt(Mathf.Clamp(d + direction * 4f, 0f, pathLength));
+            Vector3 fwd = ahead - transform.position;
+            if (fwd.sqrMagnitude < 1e-4f) fwd = PointAt(Mathf.Clamp(d + direction * 0.5f, 0f, pathLength)) - PointAt(Mathf.Clamp(d - direction * 0.5f, 0f, pathLength));
             fwd.y = 0f;
-            if (fwd.sqrMagnitude > 1e-4f) transform.rotation = Quaternion.LookRotation(fwd);
+            if (fwd.sqrMagnitude < 1e-4f) return;
+            var want = Quaternion.LookRotation(fwd);
+            transform.rotation = snapRotation
+                ? want
+                : Quaternion.RotateTowards(transform.rotation, want, turnSpeed * Time.deltaTime);
+        }
+
+        /// <summary>Start → waypoints → End as a smooth curve (Catmull-Rom), stored as short pieces.</summary>
+        void BuildPath()
+        {
+            var pts = ControlPoints();
+            path.Clear();
+            pathDist.Clear();
+            for (int i = 0; i < pts.Count - 1; i++)
+            {
+                Vector3 p0 = pts[Mathf.Max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Mathf.Min(pts.Count - 1, i + 2)];
+                for (int s = 0; s < SamplesPerSegment; s++)
+                    path.Add(CatmullRom(p0, p1, p2, p3, s / (float)SamplesPerSegment));
+            }
+            path.Add(pts[pts.Count - 1]);
+
+            float total = 0f;
+            pathDist.Add(0f);
+            for (int i = 1; i < path.Count; i++)
+            {
+                total += Vector3.Distance(path[i - 1], path[i]);
+                pathDist.Add(total);
+            }
+            pathLength = Mathf.Max(1f, total);
+        }
+
+        System.Collections.Generic.List<Vector3> ControlPoints()
+        {
+            var pts = new System.Collections.Generic.List<Vector3> { Flat(start.position) };
+            if (waypoints != null && waypoints.Length > 0)
+            {
+                foreach (var w in waypoints) if (w != null) pts.Add(Flat(w.position));
+            }
+            else if (start.parent != null)
+            {
+                var named = new System.Collections.Generic.List<Transform>();
+                foreach (Transform c in start.parent)
+                    if (c.name.StartsWith("Point")) named.Add(c);
+                named.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+                foreach (var w in named) pts.Add(Flat(w.position));
+            }
+            pts.Add(Flat(end.position));
+            return pts;
+        }
+
+        Vector3 Flat(Vector3 p) => new Vector3(p.x, start.position.y, p.z);
+
+        Vector3 PointAt(float distance)
+        {
+            if (path.Count == 0) return start.position;
+            if (distance <= 0f) return path[0];
+            if (distance >= pathDist[pathDist.Count - 1]) return path[path.Count - 1];
+            int lo = 0, hi = pathDist.Count - 1;
+            while (hi - lo > 1)
+            {
+                int mid = (lo + hi) / 2;
+                if (pathDist[mid] <= distance) lo = mid; else hi = mid;
+            }
+            float seg = pathDist[hi] - pathDist[lo];
+            return Vector3.Lerp(path[lo], path[hi], seg > 1e-5f ? (distance - pathDist[lo]) / seg : 0f);
+        }
+
+        static Vector3 CatmullRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+        {
+            float t2 = t * t, t3 = t2 * t;
+            return 0.5f * (2f * p1 + (p2 - p0) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t2 + (3f * p1 - p0 - 3f * p2 + p3) * t3);
+        }
+
+        // Scene view: the route the ferry will follow (yellow).
+        void OnDrawGizmos()
+        {
+            if (start == null || end == null) return;
+            BuildPath();
+            Gizmos.color = new Color(1f, 0.8f, 0.1f);
+            for (int i = 1; i < path.Count; i++) Gizmos.DrawLine(path[i - 1] + Vector3.up * 0.5f, path[i] + Vector3.up * 0.5f);
+            foreach (var p in ControlPoints()) Gizmos.DrawWireSphere(p + Vector3.up * 0.5f, 2f);
         }
 
         void PushTrash(float dt)
@@ -132,7 +233,7 @@ namespace CleanWaters.Hazards
         {
             progress = Mathf.Clamp01(value);
             pauseLeft = 0f;
-            Place();
+            Place(snapRotation: true);
         }
     }
 }
