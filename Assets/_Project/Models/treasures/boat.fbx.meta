@@ -3,7 +3,12 @@ guid: bb851501f9563694095e46cc6af3546b
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LUCIA_lowpoly
+    second: {fileID: 2100000, guid: 1c10fa3fcd007c701b2504c8cc64647f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

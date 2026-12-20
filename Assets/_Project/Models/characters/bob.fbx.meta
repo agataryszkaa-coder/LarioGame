@@ -3,7 +3,12 @@ guid: 6e687a1f4978eaf47bf4ced46d7b2319
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BEAVER_lowpoly
+    second: {fileID: 2100000, guid: f56a229724b7844c986762e9c8ff79a1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
