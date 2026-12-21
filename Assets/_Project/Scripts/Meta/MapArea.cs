@@ -31,6 +31,14 @@ namespace CleanWaters.Meta
         [Tooltip("Finished but only partly restored: water not yet fully blue.")]
         [SerializeField] Color partialColor = new Color(0.3f, 0.6f, 0.7f);
         [SerializeField] GameObject outline;
+        [Tooltip("White outline of the area's island piece, shown only while pointed at.")]
+        [SerializeField] GameObject hoverOutline;
+        [Tooltip("Background behind the city name: grey while the area is locked.")]
+        [SerializeField] UnityEngine.UI.Graphic nameBackground;
+        [SerializeField] Color nameLockedColor = new Color(0.55f, 0.58f, 0.6f);
+        [Tooltip("Optional grey picture for the name while locked (otherwise the colour above is used).")]
+        [SerializeField] Sprite nameLockedSprite;
+        Sprite nameSprite;
         [SerializeField] GameObject padlock;
         [SerializeField] GameObject star;
         [SerializeField] GameObject treasureIcon;
@@ -44,6 +52,8 @@ namespace CleanWaters.Meta
         int hoveredBy;
         Vector3 cloudScale;
         bool cloudScaleKnown;
+        Color nameColor;
+        bool nameColorKnown;
 
         public LevelData Level => level;
         public State CurrentState { get; private set; } = State.Locked;
@@ -76,6 +86,18 @@ namespace CleanWaters.Meta
                 });
                 area.SetPropertyBlock(block);
             }
+            if (nameBackground != null)
+            {
+                if (!nameColorKnown) { nameColor = nameBackground.color; nameColorKnown = true; }
+                if (nameBackground is UnityEngine.UI.Image img && nameLockedSprite != null)
+                {
+                    if (nameSprite == null) nameSprite = img.sprite;
+                    img.sprite = state == State.Locked ? nameLockedSprite : nameSprite;
+                    img.color = Color.white; // the pictures carry their own colours
+                }
+                else
+                    nameBackground.color = state == State.Locked ? nameLockedColor : nameColor;
+            }
             if (padlock != null) padlock.SetActive(state == State.Locked);
             if (star != null) star.SetActive(state == State.Finished);
             if (treasureIcon != null) treasureIcon.SetActive(hasTreasure);
@@ -90,10 +112,15 @@ namespace CleanWaters.Meta
 
         void Update() => UpdateOutline();
 
-        void OnDisable() => hoveredBy = 0;
+        void OnDisable()
+        {
+            hoveredBy = 0;
+            if (hoverOutline != null) hoverOutline.SetActive(false);
+        }
 
         void UpdateOutline()
         {
+            if (hoverOutline != null && hoverOutline.activeSelf != IsHovered) hoverOutline.SetActive(IsHovered);
             if (outline == null) return;
             bool on = CurrentState switch
             {

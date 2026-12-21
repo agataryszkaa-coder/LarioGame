@@ -37,6 +37,11 @@ namespace CleanWaters.Meta
         [SerializeField] TMP_Text previewStory;
         [SerializeField] TMP_Text previewStatus;
         [SerializeField] Vector2 previewOffset = new Vector2(0.75f, 0.35f);
+        [Tooltip("Card background: grey for a locked area.")]
+        [SerializeField] UnityEngine.UI.Graphic previewBackground;
+        [SerializeField] Color previewLockedColor = new Color(0.55f, 0.58f, 0.6f);
+        Color previewColor;
+        bool previewColorKnown;
 
         int savedMask;
         bool kayakWasFrozen;
@@ -189,6 +194,11 @@ namespace CleanWaters.Meta
             previewInfo.text = Format("UI_MAP_PREVIEW", $"{seconds / 60}:{seconds % 60:00}", level.previewTrashCount);
             previewStory.text = string.IsNullOrEmpty(level.previewLineId) ? "" : Localization.Get(level.previewLineId);
             previewStatus.text = StatusText(area);
+            if (previewBackground != null)
+            {
+                if (!previewColorKnown) { previewColor = previewBackground.color; previewColorKnown = true; }
+                previewBackground.color = area.CurrentState == MapArea.State.Locked ? previewLockedColor : previewColor;
+            }
 
             // Beside the area, on the side toward the middle of the map, turned to the player.
             Vector3 local = mapRoot.transform.InverseTransformPoint(area.transform.position);

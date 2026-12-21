@@ -1444,10 +1444,6 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
-    - target: {fileID: 2164001099725491215, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
-      propertyPath: m_TextStyleHashCode
-      value: -1183493901
-      objectReference: {fileID: 0}
     - target: {fileID: 2173069106479545002, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
