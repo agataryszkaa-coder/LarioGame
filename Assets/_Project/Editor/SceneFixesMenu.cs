@@ -290,6 +290,66 @@ namespace CleanWaters.EditorTools
             });
         }
 
+        /// <summary>
+        /// Levels 1 and 2: the treasure model sits like in levels 3 and 4: centred on the treasure object, its bottom at
+        /// the object's height (so it comes up out of the water when it rises), and a readable size.
+        /// Level 1's boat was 3.67 m below the object, so it stayed under water even after rising.
+        /// </summary>
+        [MenuItem("Clean Waters/Levels/Fix Treasures Levels 1 and 2")]
+        static void FixTreasures()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            FitTreasure(ScenesDir + "Level1_Lecco.unity", "boat", 1.6f);
+            FitTreasure(ScenesDir + "Level2_Varenna.unity", "mary", 1.2f);
+        }
+
+        static void FitTreasure(string path, string modelName, float size)
+        {
+            WithScene(path, scene =>
+            {
+                var riser = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Level.TreasureRiser>(true)).FirstOrDefault();
+                if (riser == null) { Debug.LogError("[Treasure] No TreasureRiser in " + path); return 0; }
+                var treasure = (Transform)new SerializedObject(riser).FindProperty("treasure").objectReferenceValue;
+                var model = treasure.Find(modelName);
+                if (model == null) { Debug.LogError("[Treasure] No '" + modelName + "' under " + treasure.name); return 0; }
+                model.gameObject.SetActive(true);
+                var rs = model.GetComponentsInChildren<Renderer>(true);
+                if (rs.Length == 0) return 0;
+                Bounds B() { var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); return b; }
+                var bb = B();
+                float biggest = Mathf.Max(bb.size.x, bb.size.y, bb.size.z);
+                if (biggest > 0.0001f) model.localScale *= size / biggest;
+                bb = B();
+                model.position += new Vector3(treasure.position.x - bb.center.x, treasure.position.y - bb.min.y, treasure.position.z - bb.center.z);
+                foreach (var t in model.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = treasure.gameObject.layer;
+                Debug.Log("[Treasure] " + System.IO.Path.GetFileNameWithoutExtension(path) + ": " + modelName + " is " + size + " m, bottom on the treasure point (" +
+                          treasure.position.x.ToString("0.0") + ", " + treasure.position.z.ToString("0.0") + ").");
+                return 1;
+            });
+        }
+
+        /// <summary>The dashboard sat too high after it was made bigger: lower it, and log the settings screen sizes.</summary>
+        [MenuItem("Clean Waters/Kayak/Lower Dashboard")]
+        static void LowerDashboard()
+        {
+            EditKayak(root =>
+            {
+                var hud = root.transform.Find("HUD") as RectTransform;
+                if (hud != null)
+                {
+                    hud.anchoredPosition = new Vector2(hud.anchoredPosition.x, 0.44f);
+                    Debug.Log("[Dashboard] HUD Pos Y now 0.44");
+                }
+                var settings = root.transform.Find("Settings Screen/Screen") as RectTransform;
+                if (settings != null)
+                {
+                    Debug.Log("[Settings] Screen " + settings.rect.size);
+                    foreach (RectTransform c in settings)
+                        Debug.Log("[Settings]   " + c.name + " size " + c.rect.size + " at " + c.anchoredPosition);
+                }
+            });
+        }
+
         // ------------------------------------------------------------------ helpers
 
         static void EditKayak(System.Action<GameObject> change)

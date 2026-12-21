@@ -219,13 +219,29 @@ namespace CleanWaters.Trash
         }
 
         /// <summary>On: sits still on the surface instead of bobbing (e.g. a scaled-up tutorial item, whose tilt looks huge).</summary>
-        public bool StillOnWater { get => stillOnWater; set => stillOnWater = value; }
+        public bool StillOnWater { get => stillOnWater; set { stillOnWater = value; stillLiftKnown = false; } }
+        float stillLift;
+        bool stillLiftKnown;
 
         void Bob()
         {
             if (stillOnWater)
             {
-                transform.SetPositionAndRotation(floatingPosition + Vector3.down * Depth, floatingRotation);
+                if (!stillLiftKnown)
+                {
+                    // Sit with about 40% of the item above the water, whatever the model's pivot (big tutorial items sank).
+                    transform.SetPositionAndRotation(floatingPosition, floatingRotation);
+                    stillLift = 0f;
+                    bool any = false;
+                    Bounds b = default;
+                    foreach (var r in GetComponentsInChildren<Renderer>())
+                    {
+                        if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+                    }
+                    if (any) stillLift = Mathf.Max(0f, (floatingPosition.y - b.size.y * 0.6f) - b.min.y);
+                    stillLiftKnown = any; // hidden item: measure again once it shows
+                }
+                transform.SetPositionAndRotation(floatingPosition + Vector3.up * (stillLift - Depth), floatingRotation);
                 return;
             }
             float t = Time.time * settings.bobSpeed + bobPhase;
