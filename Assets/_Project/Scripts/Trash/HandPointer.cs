@@ -39,6 +39,10 @@ namespace CleanWaters.Trash
         [SerializeField] float targetWidth = 0.012f;
 
         public Hand Hand => hand;
+        /// <summary>The grip is held (no aim line then).</summary>
+        public bool GripHeld => grip.action != null && grip.action.ReadValue<float>() >= gripReleasedBelow;
+        /// <summary>The controller (start of the aim line).</summary>
+        public Transform Origin => rayOrigin;
 
         /// <summary>Off = trash cannot be picked (after collecting ends, while the lake map is open). Buttons still work.</summary>
         public bool AllowTrash { get; set; } = true;

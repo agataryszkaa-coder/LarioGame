@@ -65,6 +65,20 @@ namespace CleanWaters.UI
             Clicked?.Invoke();
         }
 
+        public Sprite NormalSprite => normalSpriteKnown ? normalSprite : background != null ? background.sprite : null;
+        public Sprite HoverSprite => hoverSprite;
+
+        /// <summary>Change the button's normal and hover pictures (e.g. one card per character).</summary>
+        public void SetSprites(Sprite normal, Sprite hover)
+        {
+            if (background == null) return;
+            normalSprite = normal;
+            normalSpriteKnown = true;
+            hoverSprite = hover;
+            background.sprite = normal;
+            Refresh();
+        }
+
         void Refresh()
         {
             if (background == null) return;

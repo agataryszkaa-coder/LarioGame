@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: 74ad6dc6b1492734aba8680f02d36636
+guid: 0acb1c61a183d6844a81ddd677f42e4f
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rune
+    second: {fileID: 2100000, guid: ac08cd5c473a9e4428d77c844cde068a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

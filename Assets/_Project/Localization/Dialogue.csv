@@ -154,13 +154,18 @@ UI_SELECTED,UI,"In uso","Chosen",
 UI_UPGRADE,UI,"Migliora · {0}","Upgrade · {0}",
 UI_MAX,UI,"Massimo","Max",
 UI_SPEED,UI,"Velocità","Speed",Character bar
-UI_OVERVIEW,UI,"Vista dall'alto","Overview",Character bar (mini-map height)
+UI_OVERVIEW,UI,"Visuale","Vision",Character bar (mini-map height)
 UI_CHAR_RUNE,UI,"Rune","Rune",
 UI_CHAR_RUNE_KIND,UI,"Giovane kayaker","Young kayaker",
 UI_CHAR_BOB,UI,"Bob","Bob",
 UI_CHAR_BOB_KIND,UI,"Nutria","Nutria",Open question Q3: nutria or grebe?
 UI_CHAR_ADA,UI,"Ada","Ada",
 UI_CHAR_ADA_KIND,UI,"Airone cenerino","Grey heron",
+UI_CHOOSE_CHARACTER,UI,"Scegli il tuo personaggio","Choose your character",Characters screen title (new design)
+UI_BOUGHT,UI,"Comprato","Bought",Character card: owned but not in use
+UI_CHAR_RUNE_DESC,UI,"Ecologista del posto e la prima volontaria che fa la differenza. Ama le rane e il kayak.","Local eco-enthusiast and the first volunteer who makes a change. Loves frogs and kayaking.",Character card description
+UI_CHAR_BOB_DESC,UI,"Bob la nutria è uno straniero che ha trovato casa nel lago di Como. I turisti adorano dargli da mangiare, e lui li adora.","Bob the Nutria is a foreigner who found a new home in Lake Como. Tourists love feeding him, he loves them back.",Character card description
+UI_CHAR_ADA_DESC,UI,"Ada l'airone ha il nido sul tetto di una casa abbandonata. Il tramonto da lassù è incredibile.","Ada the Heron has her nest on the top of an abandoned house. Sunset is incredible from there.",Character card description
 UI_SKIP_HOLD,UI,"Tieni premuto B per saltare","Hold B to skip",Intro and tutorial: hold B (a short press repeats the instruction)
 UI_NIGHT_REPLAY,UI,"La notte del Lario","The night of the Lario",Lake map: moon marker that replays the night interlude (after the first viewing)
 UI_STAND_BOAT,UI,"La barca · Lecco","The boat · Lecco",Feast stand sign
