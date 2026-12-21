@@ -9742,6 +9742,14 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4283714570
       objectReference: {fileID: 0}
+    - target: {fileID: 7631311802095630161, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.311
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631311802095630161, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.94
+      objectReference: {fileID: 0}
     - target: {fileID: 8095029114860822461, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
       propertyPath: m_fontSize
       value: 24
