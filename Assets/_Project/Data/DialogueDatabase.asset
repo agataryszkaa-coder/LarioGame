@@ -20,6 +20,12 @@ MonoBehaviour:
   - speaker: Narrator
     displayName: 
     color: {r: 1, g: 1, b: 1, a: 1}
+  - speaker: Narrator
+    displayName: 
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - speaker: Narrator
+    displayName: 
+    color: {r: 1, g: 1, b: 1, a: 1}
   voiceClips:
   - lineId: CARD_CERAMIC_MUG
     language: 0
@@ -603,3 +609,33 @@ MonoBehaviour:
   - lineId: UI_THANKS
     language: 1
     clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_END_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_FAILHINT_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_LARIO_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_MID_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_MINUTE_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_START_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_START_02
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_TREASURE_01
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_TREASURE_02
+    language: 1
+    clip: {fileID: 8300000, guid: 19da35958038f485fa59df13739a2999, type: 3}
+  - lineId: SEB_L1_TREASURE_03
+    language: 1
+    clip: {fileID: 8300000, guid: 1026b765ddb9f45338cfcd25cd666ba9, type: 3}
