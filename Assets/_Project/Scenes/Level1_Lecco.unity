@@ -5683,7 +5683,7 @@ Transform:
   m_GameObject: {fileID: 323292725}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.5241946, z: -0, w: 0.85159856}
-  m_LocalPosition: {x: -23.747036, y: 0.22, z: -8.267677}
+  m_LocalPosition: {x: -23.747036, y: -3.8, z: -8.267677}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -29391,6 +29391,14 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 1721399212362213870, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 1721399212362213870, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2046223473838936707, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
       propertyPath: m_fontSize
       value: 24
@@ -29583,6 +29591,18 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4283714570
       objectReference: {fileID: 0}
+    - target: {fileID: 7094726150373505134, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+    - target: {fileID: 7094726150373505134, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: m_RenderMode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7094726150373505134, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -7674923503234155378, guid: df46d84e480080b49a9e6e3533854204, type: 3}
     - target: {fileID: 7593517898932029815, guid: 3f61f96edea22b9d592237c5c3fcb148, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4283714570
@@ -52085,7 +52105,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bb851501f9563694095e46cc6af3546b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.03868726
+      value: 0.36
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bb851501f9563694095e46cc6af3546b, type: 3}
       propertyPath: m_LocalPosition.z
