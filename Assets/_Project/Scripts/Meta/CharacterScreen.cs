@@ -39,6 +39,21 @@ namespace CleanWaters.Meta
         [SerializeField] WorldButton actionButton;
         [SerializeField] WorldButton popupClose;
 
+        [Header("Pop-up page (new design, optional)")]
+        [Tooltip("Hidden while the pop-up page is open (e.g. the screen title and its X), so only one page shows.")]
+        [SerializeField] GameObject[] hideWhilePopup;
+        [Tooltip("'Lvl 1/6' texts.")]
+        [SerializeField] TMP_Text speedLevelText;
+        [SerializeField] TMP_Text overviewLevelText;
+        [Tooltip("Grey picture of the action button when the character is already in use. Empty = colour only.")]
+        [SerializeField] Sprite actionInUseSprite;
+        [Tooltip("On: upgrade buttons show only the price (the arrow is in the picture).")]
+        [SerializeField] bool compactUpgradeLabels;
+        [Tooltip("Every 3D model is scaled to this height on the stand (stand units). 0 = keep the model's own size.")]
+        [SerializeField, Min(0f)] float modelHeight;
+
+        Sprite actionNormal, actionHover;
+        bool actionSpritesKnown;
         bool kayakWasFrozen;
         bool[] hiddenWereActive;
         GameObject model;
@@ -134,7 +149,9 @@ namespace CleanWaters.Meta
             if (character.previewModel != null)
                 model = Instantiate(character.previewModel, modelStand, false);
             tilesRoot.SetActive(false);
+            SetHiddenForPopup(true);
             popup.SetActive(true);
+            if (model != null) FitModel(model);
             Refresh();
         }
 
@@ -144,7 +161,37 @@ namespace CleanWaters.Meta
             model = null;
             PopupCharacter = null;
             popup.SetActive(false);
+            SetHiddenForPopup(false);
             tilesRoot.SetActive(true);
+        }
+
+        void SetHiddenForPopup(bool hidden)
+        {
+            if (hideWhilePopup == null) return;
+            foreach (var go in hideWhilePopup)
+                if (go != null) go.SetActive(!hidden);
+        }
+
+        /// <summary>Scale the model to modelHeight and stand it on the stand, centred (models come in any size).</summary>
+        void FitModel(GameObject m)
+        {
+            if (modelHeight <= 0f) return;
+            var renderers = m.GetComponentsInChildren<Renderer>();
+            if (renderers.Length == 0) return;
+            var b = GetBounds(renderers);
+            float height = b.size.y / Mathf.Max(0.0001f, modelStand.lossyScale.y);
+            if (height < 0.0001f) return;
+            float scale = PopupCharacter != null ? PopupCharacter.previewScale : 1f;
+            m.transform.localScale *= modelHeight * scale / height;
+            b = GetBounds(renderers);
+            m.transform.position += modelStand.position - new Vector3(b.center.x, b.min.y, b.center.z);
+        }
+
+        static Bounds GetBounds(Renderer[] renderers)
+        {
+            var b = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
+            return b;
         }
 
         public void BuyOrChoose()
@@ -193,8 +240,17 @@ namespace CleanWaters.Meta
             int overview = GameSession.GetStat(c, GameSession.Stat.Overview);
             speedBar.SetValue(speed);
             overviewBar.SetValue(overview);
-            SetUpgradeButton(speedUpgrade, owned, speed >= c.maxLevel, c.upgradeCost);
-            SetUpgradeButton(overviewUpgrade, owned, overview >= c.maxLevel, c.upgradeCost);
+            SetUpgradeButton(speedUpgrade, owned, speed >= c.maxLevel, c.upgradeCost, compactUpgradeLabels);
+            SetUpgradeButton(overviewUpgrade, owned, overview >= c.maxLevel, c.upgradeCost, compactUpgradeLabels);
+            if (speedLevelText != null) speedLevelText.text = $"Lvl {speed}/{c.maxLevel}";
+            if (overviewLevelText != null) overviewLevelText.text = $"Lvl {overview}/{c.maxLevel}";
+
+            if (actionInUseSprite != null)
+            {
+                if (!actionSpritesKnown) { actionNormal = actionButton.NormalSprite; actionHover = actionButton.HoverSprite; actionSpritesKnown = true; }
+                bool inUse = owned && c == selected;
+                actionButton.SetSprites(inUse ? actionInUseSprite : actionNormal, inUse ? null : actionHover);
+            }
 
             // Buy (price) / Choose / Chosen. Buy stays pressable without enough coins: Sebastian explains.
             if (!owned)
@@ -214,11 +270,13 @@ namespace CleanWaters.Meta
             }
         }
 
-        static void SetUpgradeButton(WorldButton button, bool owned, bool atMax, int cost)
+        static void SetUpgradeButton(WorldButton button, bool owned, bool atMax, int cost, bool compact)
         {
             button.gameObject.SetActive(owned); // upgrades only for characters you have
             button.Interactable = !atMax;
-            Label(button).text = atMax ? Localization.Get("UI_MAX") : string.Format(Localization.Get("UI_UPGRADE"), cost);
+            Label(button).text = atMax ? Localization.Get("UI_MAX")
+                : compact ? cost.ToString()
+                : string.Format(Localization.Get("UI_UPGRADE"), cost);
         }
 
         static TMP_Text Label(WorldButton button) => button.GetComponentInChildren<TMP_Text>(true);

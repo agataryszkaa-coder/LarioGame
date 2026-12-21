@@ -21,4 +21,8 @@ MonoBehaviour:
   startOverview: 1
   maxLevel: 6
   previewModel: {fileID: 311209938203660599, guid: 31da4b2f38655a8ebbe1f45e20db681f, type: 3}
+  previewScale: 0.75
   color: {r: 0.6, g: 0.42, b: 0.25, a: 1}
+  cardImage: {fileID: 21300000, guid: 84af46d0d5d5e1646bdbeea32afd9602, type: 3}
+  cardHoverImage: {fileID: 21300000, guid: 6f437b285673cad4c920e9953a0fb1f7, type: 3}
+  descriptionLineId: UI_CHAR_BOB_DESC

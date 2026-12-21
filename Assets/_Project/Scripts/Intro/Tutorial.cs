@@ -23,6 +23,8 @@ namespace CleanWaters.Intro
         [SerializeField] GameObject minimap;
         [SerializeField] KayakMenus menus;
         [SerializeField] ControllerHints hints;
+        [Tooltip("Optional: dimmed hint screens with button animations (after the first line, and before the first trash).")]
+        [SerializeField] TutorialHintScreen hintScreen;
 
         [Header("Tutorial things")]
         [SerializeField] WaterCircle circle;
@@ -135,6 +137,7 @@ namespace CleanWaters.Intro
             circle.Hide();
             hints.Show(ControllerHints.Button.None);
             Narrator?.ClearInstruction();
+            if (hintScreen != null) hintScreen.Close();
         }
 
         // ------------------------------------------------------------------ steps
@@ -143,7 +146,7 @@ namespace CleanWaters.Intro
         IEnumerator PaddleForward()
         {
             hints.Show(ControllerHints.Button.Grip);
-            yield return ReachCircle(0, 0f, forwardCircleDistance, "SEB_TUT_01", "SEB_TUT_01_REPEAT");
+            yield return ReachCircle(0, 0f, forwardCircleDistance, "SEB_TUT_01", "SEB_TUT_01_REPEAT", showPaddleHints: true);
             hints.Show(ControllerHints.Button.None);
         }
 
@@ -165,9 +168,16 @@ namespace CleanWaters.Intro
                 bottle = useTrashSpots
                     ? practice.SpawnAt(firstTrash, firstTrashSpot)
                     : practice.SpawnAround(firstTrash, 0f, firstTrashDistance);
+            if (bottle != null) bottle.StillOnWater = true; // the big tutorial bottle: no bobbing
             Narrator?.Say("SEB_TUT_04");
             Narrator?.SayInstruction("SEB_TUT_05");
             hints.Show(ControllerHints.Button.Trigger);
+            if (hintScreen != null)
+            {
+                yield return WaitForNarrator(); // Sebastian finishes, then the trigger hint
+                if (bottle != null && bottle.CurrentState == TrashItem.State.Floating)
+                    yield return hintScreen.PlayPickup();
+            }
             while (bottle != null && bottle.CurrentState == TrashItem.State.Floating) yield return null;
             hints.Show(ControllerHints.Button.None);
             Narrator?.ClearInstruction();
@@ -214,12 +224,17 @@ namespace CleanWaters.Intro
         /// Show the circle at its spot and wait until the kayak is inside. Without a spot it appears
         /// at an angle from the kayak's nose.
         /// </summary>
-        IEnumerator ReachCircle(int spot, float angleFromBow, float distance, string lineId, string repeatId)
+        IEnumerator ReachCircle(int spot, float angleFromBow, float distance, string lineId, string repeatId, bool showPaddleHints = false)
         {
             var dir = Quaternion.Euler(0f, kayak.transform.eulerAngles.y + angleFromBow, 0f) * Vector3.forward;
             bool hasSpot = circleSpots != null && spot < circleSpots.Length && circleSpots[spot] != null;
             circle.ShowAt(hasSpot ? circleSpots[spot].position : kayak.transform.position + dir * distance);
             Narrator?.SayInstruction(lineId, repeatId);
+            if (showPaddleHints && hintScreen != null)
+            {
+                yield return WaitForNarrator(); // Sebastian finishes the line, then the hint screens
+                yield return hintScreen.PlayPaddle();
+            }
             while (!circle.Contains(kayak.transform.position)) yield return null;
             circle.Hide();
             Narrator?.ClearInstruction();

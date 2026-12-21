@@ -57,6 +57,9 @@ namespace CleanWaters.Trash
         Material[][] warningMaterials;
         Collider[] colliders;
 
+        [Tooltip("On: no bobbing or tilting, the item just sits on the water.")]
+        [SerializeField] bool stillOnWater;
+
         float bobPhase;
         Vector3 floatingPosition;
         Quaternion floatingRotation;
@@ -215,8 +218,16 @@ namespace CleanWaters.Trash
             flightStartLocalRotation = transform.localRotation;
         }
 
+        /// <summary>On: sits still on the surface instead of bobbing (e.g. a scaled-up tutorial item, whose tilt looks huge).</summary>
+        public bool StillOnWater { get => stillOnWater; set => stillOnWater = value; }
+
         void Bob()
         {
+            if (stillOnWater)
+            {
+                transform.SetPositionAndRotation(floatingPosition + Vector3.down * Depth, floatingRotation);
+                return;
+            }
             float t = Time.time * settings.bobSpeed + bobPhase;
             Vector3 p = floatingPosition;
             p.y += Mathf.Sin(t) * settings.bobHeight - Depth;
