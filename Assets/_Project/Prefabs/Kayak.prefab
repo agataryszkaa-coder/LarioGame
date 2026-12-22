@@ -5392,7 +5392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e657b08ae85ee9b2a3ac2de234134a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CleanWaters::CleanWaters.Core.MusicPlayer
-  sceneClip: {fileID: 0}
+  sceneClip: {fileID: 8300000, guid: 782d506ad78ca49728282a068f52c3bf, type: 3}
   volume: 0.5
   duckTo: 0.35
   duckSeconds: 0.4
@@ -23153,7 +23153,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 90c16e69da69542efab9e258aa7f49f6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

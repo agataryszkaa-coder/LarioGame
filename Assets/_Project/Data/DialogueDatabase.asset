@@ -99,6 +99,12 @@ MonoBehaviour:
   - lineId: MAP_L4_STORY
     language: 1
     clip: {fileID: 8300000, guid: d491845c44ab3437b8da863a6df0f1e5, type: 3}
+  - lineId: MAP_LOCKED
+    language: 0
+    clip: {fileID: 8300000, guid: a452fd4aee87bb0459e47932eb559212, type: 3}
+  - lineId: MAP_LOCKED
+    language: 1
+    clip: {fileID: 8300000, guid: f8c34811af4611e43a5c52a698b2ca0a, type: 3}
   - lineId: NAR_LANG_01
     language: 0
     clip: {fileID: 8300000, guid: 67f52bea93bb543c98a2023a9fc398c4, type: 3}
@@ -273,6 +279,9 @@ MonoBehaviour:
   - lineId: SEB_L1_LARIO_01
     language: 1
     clip: {fileID: 8300000, guid: 1026b765ddb9f45338cfcd25cd666ba9, type: 3}
+  - lineId: SEB_L1_MID_01
+    language: 0
+    clip: {fileID: 8300000, guid: 49156d0b4ff26554faef730ee08c95f4, type: 3}
   - lineId: SEB_L1_MID_01
     language: 1
     clip: {fileID: 8300000, guid: 29f5345978ada40d394cb0a4d7cf2ed1, type: 3}
