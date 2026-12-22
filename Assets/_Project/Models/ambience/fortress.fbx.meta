@@ -3,7 +3,27 @@ guid: a750b4071b623e0408efd99ecc82055a
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_0.003
+    second: {fileID: 2100000, guid: 6ec44deca2403d540bc13943c7a10dbe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pale limestone edge
+    second: {fileID: 2100000, guid: 94c6ae9a41bece244a10b2edc9d03ac0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sunlit stone edge
+    second: {fileID: 2100000, guid: 65efb553a16e2a44bb6330514aaf5adc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Weathered stone edge
+    second: {fileID: 2100000, guid: 23cc3c5ebaf681d4fbc7a9394e0dc805, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
