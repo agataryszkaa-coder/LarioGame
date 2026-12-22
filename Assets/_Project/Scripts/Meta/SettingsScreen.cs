@@ -54,6 +54,9 @@ namespace CleanWaters.Meta
         [Header("Language: Italiano, English")]
         [SerializeField] WorldButton[] languageButtons;
         [SerializeField] GameObject[] languageMarks;
+        [Tooltip("Optional ITA/ENG switch (new design): one button that flips the language. Its On Mark shows while English.")]
+        [SerializeField] WorldButton languageSwitch;
+        [SerializeField] GameObject languageSwitchOnMark;
 
         static readonly string[] DefaultMenuBindings =
         {
@@ -108,8 +111,10 @@ namespace CleanWaters.Meta
                 volumeDown[i].Clicked += () => GameSettings.StepVolume(channel, -1);
                 volumeUp[i].Clicked += () => GameSettings.StepVolume(channel, +1);
             }
-            languageButtons[0].Clicked += () => Localization.SetLanguage(Language.Italian);
-            languageButtons[1].Clicked += () => Localization.SetLanguage(Language.English);
+            if (languageButtons.Length > 0 && languageButtons[0] != null) languageButtons[0].Clicked += () => Localization.SetLanguage(Language.Italian);
+            if (languageButtons.Length > 1 && languageButtons[1] != null) languageButtons[1].Clicked += () => Localization.SetLanguage(Language.English);
+            if (languageSwitch != null)
+                languageSwitch.Clicked += () => Localization.SetLanguage(Localization.IsItalian ? Language.English : Language.Italian);
         }
 
         static void Bind(Toggle toggle, System.Action flip) => toggle.button.Clicked += () => flip();
@@ -209,8 +214,9 @@ namespace CleanWaters.Meta
                 volumeDown[i].Interactable = step > 0;
                 volumeUp[i].Interactable = step < GameSettings.VolumeSteps;
             }
-            languageMarks[0].SetActive(Localization.IsItalian);
-            languageMarks[1].SetActive(!Localization.IsItalian);
+            if (languageMarks.Length > 0 && languageMarks[0] != null) languageMarks[0].SetActive(Localization.IsItalian);
+            if (languageMarks.Length > 1 && languageMarks[1] != null) languageMarks[1].SetActive(!Localization.IsItalian);
+            if (languageSwitchOnMark != null) languageSwitchOnMark.SetActive(!Localization.IsItalian);
         }
 
         static void Show(Toggle toggle, bool on)
